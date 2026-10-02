@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100;300;400;500;700;900&display=swap');
+
+:root {
+  --primary: #ee0000;
+  --dark: #151515;
+  --text-light: #a0a0a0;
+}
+
+html { background: var(--dark); }
+
+body {
+  width: 720pt;
+  height: 405pt;
+  margin: 0;
+  padding: 0;
+  font-family: 'Noto Sans KR', sans-serif;
+  box-sizing: border-box;
+  background: var(--dark);
+  color: #ffffff;
+  position: relative;
+}
+
+/* 왼쪽 빨간 세로 바 */
+.left-bar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 8pt;
+  height: 100%;
+  background: var(--primary);
+}
+
+/* 메인 콘텐츠 영역 */
+.content {
+  padding: 45pt 50pt 36pt 40pt;
+  margin-left: 8pt;
+  height: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 서비스 레이블 */
+.service-label {
+  font-size: 12pt;
+  font-weight: 700;
+  color: var(--primary);
+  letter-spacing: 0.5pt;
+  margin-bottom: 20pt;
+}
+
+/* 메인 타이틀 */
+.main-title {
+  font-size: 56pt;
+  font-weight: 900;
+  line-height: 1.05;
+  margin-bottom: 24pt;
+  letter-spacing: -1pt;
+}
+
+/* 언더라인 (제목 아래) */
+.title-underline {
+  width: 100pt;
+  height: 3pt;
+  background: var(--primary);
+  margin-bottom: 22pt;
+}
+
+/* 한글 부제목 */
+.subtitle-kr {
+  font-size: 22pt;
+  font-weight: 700;
+  margin-bottom: 14pt;
+  color: #ffffff;
+}
+
+/* 설명 텍스트 */
+.description {
+  font-size: 12pt;
+  font-weight: 400;
+  color: var(--text-light);
+  line-height: 1.6;
+  max-width: 550pt;
+}
+
+/* 하단 영역 */
+.footer {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 20pt;
+  padding-top: 20pt;
+  border-top: 1pt solid #333333;
+}
+
+/* 상태 뱃지 */
+.status-badge {
+  background: var(--primary);
+  color: #ffffff;
+  font-size: 14pt;
+  font-weight: 700;
+  padding: 8pt 20pt;
+  border-radius: 4pt;
+}
+
+/* 메타 정보 */
+.meta-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2pt;
+}
+
+.meta-label {
+  font-size: 9pt;
+  font-weight: 500;
+  color: #666666;
+  text-transform: uppercase;
+  letter-spacing: 0.5pt;
+}
+
+.meta-value {
+  font-size: 14pt;
+  font-weight: 500;
+  color: #ffffff;
+}
+</style>
+</head>
+<body>
+  <div class="left-bar"></div>
+
+  <div class="content">
+    <div class="service-label">RED HAT AI 서비스</div>
+
+    <div class="main-title">Inference<br>at Scale</div>
+
+    <div class="title-underline"></div>
+
+    <div class="subtitle-kr">모델 추론/서빙 최적화 서비스</div>
+
+    <div class="description">대규모 트래픽 환경에서 AI 모델의 성능과 비용을 최적화하고, 안정적인 운영 체계를 구축합니다.</div>
+
+    <div class="footer">
+      <div class="status-badge">Incubating</div>
+      <div class="meta-info">
+        <div class="meta-label">DURATION</div>
+        <div class="meta-value">4 ~ 8 Weeks</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

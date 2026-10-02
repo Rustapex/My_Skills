@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap');
+
+:root {
+  --primary: #ee0000;
+  --text: #151515;
+  --text-secondary: #4d4d4d;
+  --background: #ffffff;
+  --card-bg: #fafafa;
+  --card-border: #e8e8e8;
+}
+
+html { background: var(--background); }
+
+body {
+  width: 720pt;
+  height: 405pt;
+  margin: 0;
+  padding: 25pt 35pt 45pt 35pt;
+  font-family: 'Noto Sans KR', sans-serif;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+h1 {
+  color: var(--text);
+  font-size: 22pt;
+  font-weight: 700;
+  margin: 0 0 5pt 0;
+}
+
+.subtitle {
+  color: var(--text-secondary);
+  font-size: 11pt;
+  margin: 0 0 15pt 0;
+}
+
+.cards-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20pt;
+  flex: 1;
+}
+
+.card {
+  background: var(--card-bg);
+  border: 1pt solid var(--card-border);
+  border-radius: 8pt;
+  padding: 20pt 18pt;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.card-icon {
+  width: 50pt;
+  height: 50pt;
+  background: #fff0f0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 15pt;
+}
+
+.card-icon img {
+  width: 26pt;
+  height: 26pt;
+}
+
+.card-title {
+  font-size: 13pt;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0 0 5pt 0;
+}
+
+.card-subtitle {
+  font-size: 10pt;
+  font-weight: 500;
+  color: var(--primary);
+  margin: 0 0 15pt 0;
+}
+
+.card-items {
+  display: flex;
+  flex-direction: column;
+  gap: 10pt;
+  width: 100%;
+  text-align: left;
+}
+
+.card-item {
+  background: white;
+  padding: 10pt 12pt;
+  border-radius: 4pt;
+  border-left: 3pt solid var(--card-border);
+}
+
+.card-item p {
+  font-size: 8.5pt;
+  color: var(--text-secondary);
+  line-height: 1.4;
+  margin: 0;
+}
+</style>
+</head>
+<body>
+  <h1>3대 목표</h1>
+  <p class="subtitle">AI Assessment의 핵심 가치 제공</p>
+
+  <div class="cards-container">
+    <div class="card">
+      <div class="card-icon">
+        <img src="../../redhat/icons/fa/check-circle.png">
+      </div>
+      <p class="card-title">AI Readiness Assessment</p>
+      <p class="card-subtitle">(AI 역량 진단)</p>
+      <div class="card-items">
+        <div class="card-item">
+          <p>조직/프로세스/데이터/기술/운영 5대 축으로 현재 수준 구조화</p>
+        </div>
+        <div class="card-item">
+          <p>AI 도입에 영향을 주는 제약과 리스크를 조기에 식별</p>
+        </div>
+        <div class="card-item">
+          <p>투자 우선순위 및 다음 단계 판단 근거 확보</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">
+        <img src="../../redhat/icons/fa/filter.png">
+      </div>
+      <p class="card-title">Use Case Discovery</p>
+      <p class="card-subtitle">(Use Case 발굴 및 우선순위화)</p>
+      <div class="card-items">
+        <div class="card-item">
+          <p>프로세스 매핑 기반으로 자동화 및 Agent 적용 가능 지점 발굴</p>
+        </div>
+        <div class="card-item">
+          <p>비즈니스 가치와 실현가능성 기준으로 우선순위 확정</p>
+        </div>
+        <div class="card-item">
+          <p>Quick Win 후보 압축 및 조직 내 합의(Alignment) 촉진</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">
+        <img src="../../redhat/icons/fa/users.png">
+      </div>
+      <p class="card-title">AI Roadmap Development</p>
+      <p class="card-subtitle">(1년 이내 AI 로드맵 수립)</p>
+      <div class="card-items">
+        <div class="card-item">
+          <p>0~90일 Quick Start 및 3~12개월 실행 로드맵 단계별 계획</p>
+        </div>
+        <div class="card-item">
+          <p>선행조건, 의존성, 리스크 및 의사결정 포인트 명확화</p>
+        </div>
+        <div class="card-item">
+          <p>1년 이내 실현 가능한 구체적 실행 계획 제공</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

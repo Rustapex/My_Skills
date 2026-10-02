@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100;300;400;500;700;900&display=swap');
+
+:root {
+  --primary: #ee0000;
+  --text: #151515;
+  --text-light: #666666;
+  --bg: #ffffff;
+  --card-bg: #f8f8f8;
+  --border: #e0e0e0;
+}
+
+html { background: var(--bg); }
+
+body {
+  width: 720pt;
+  height: 405pt;
+  margin: 0;
+  padding: 18pt 22pt;
+  font-family: 'Noto Sans KR', sans-serif;
+  box-sizing: border-box;
+  background: var(--bg);
+  display: flex;
+  gap: 20pt;
+}
+
+.left-panel {
+  width: 200pt;
+  display: flex;
+  flex-direction: column;
+}
+
+.big-title {
+  font-size: 32pt;
+  font-weight: 900;
+  color: var(--text);
+  line-height: 1.1;
+  margin-bottom: 10pt;
+}
+
+.subtitle {
+  font-size: 11pt;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 6pt;
+}
+
+.description {
+  font-size: 9pt;
+  color: var(--text-light);
+  line-height: 1.5;
+  margin-bottom: 12pt;
+}
+
+.info-box {
+  border-left: 3pt solid var(--primary);
+  padding-left: 10pt;
+  margin-top: auto;
+}
+
+.info-box-title {
+  font-size: 10pt;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 6pt;
+}
+
+.info-box-item {
+  font-size: 8pt;
+  color: var(--text-light);
+  margin-bottom: 3pt;
+}
+
+.right-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12pt;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 6pt;
+  margin-bottom: 8pt;
+}
+
+.section-number {
+  font-size: 10pt;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.section-title {
+  font-size: 10pt;
+  font-weight: 700;
+  color: var(--text);
+  text-transform: uppercase;
+  letter-spacing: 0.5pt;
+}
+
+.tracks-row {
+  display: flex;
+  gap: 8pt;
+}
+
+.track-card {
+  flex: 1;
+  background: var(--card-bg);
+  padding: 10pt;
+  border-radius: 4pt;
+  position: relative;
+}
+
+.track-card.recommended {
+  border-top: 2pt solid var(--primary);
+}
+
+.recommended-badge {
+  position: absolute;
+  top: -10pt;
+  right: 8pt;
+  background: var(--primary);
+  color: white;
+  font-size: 7pt;
+  font-weight: 700;
+  padding: 2pt 6pt;
+  border-radius: 2pt;
+  text-transform: uppercase;
+}
+
+.track-name {
+  font-size: 10pt;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 2pt;
+}
+
+.track-duration {
+  font-size: 9pt;
+  color: var(--primary);
+  margin-bottom: 6pt;
+}
+
+.track-item {
+  font-size: 7.5pt;
+  color: var(--text-light);
+  margin-bottom: 2pt;
+}
+
+.milestones-row {
+  display: flex;
+  border: 1pt solid var(--border);
+  border-radius: 4pt;
+  overflow: hidden;
+  flex: 1;
+}
+
+.milestone {
+  flex: 1;
+  border-right: 1pt solid var(--border);
+  display: flex;
+  flex-direction: column;
+}
+
+.milestone:last-child {
+  border-right: none;
+}
+
+.milestone-header {
+  background: var(--card-bg);
+  padding: 6pt 8pt;
+  border-bottom: 1pt solid var(--border);
+}
+
+.milestone-week {
+  font-size: 8pt;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.milestone-phase {
+  font-size: 8pt;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.milestone-content {
+  padding: 6pt 8pt;
+  flex: 1;
+}
+
+.milestone-item {
+  font-size: 7pt;
+  color: var(--text-light);
+  line-height: 1.4;
+}
+</style>
+</head>
+<body>
+  <div class="left-panel">
+    <div class="big-title">4~12주<br>수행 일정</div>
+    <div class="subtitle">기간별 Track 및<br>주요 마일스톤</div>
+    <div class="description">고객의 요구사항 복잡도와 연동 시스템 규모에 따라 3가지 Track으로 유연하게 운영되며, Standard Track 기준 약 6~8주가 소요됩니다.</div>
+
+    <div class="info-box">
+      <div class="info-box-title">Standard Track 추천 대상</div>
+      <div class="info-box-item">• 요구사항 분석이 필요한 고객</div>
+      <div class="info-box-item">• 3~5개 내외의 Tool 통합</div>
+      <div class="info-box-item">• 일부 복잡한 비즈니스 로직 포함</div>
+    </div>
+  </div>
+
+  <div class="right-panel">
+    <div class="section">
+      <div class="section-header">
+        <span class="section-number">01</span>
+        <span class="section-title">Service Tracks</span>
+      </div>
+      <div class="tracks-row">
+        <div class="track-card">
+          <div class="track-name">Short Track</div>
+          <div class="track-duration">4~6 Weeks</div>
+          <div class="track-item">• 단순 Prototype</div>
+          <div class="track-item">• 요구사항 명확</div>
+          <div class="track-item">• Tool 1~3개 통합</div>
+          <div class="track-item">• 내부 서비스 규모</div>
+        </div>
+        <div class="track-card recommended">
+          <div class="recommended-badge">Recommended</div>
+          <div class="track-name">Standard Track</div>
+          <div class="track-duration">6~8 Weeks</div>
+          <div class="track-item">• 표준 Prototype</div>
+          <div class="track-item">• 요구사항 분석 필요</div>
+          <div class="track-item">• Tool 3~5개 통합</div>
+          <div class="track-item">• 복잡한 비즈니스 로직</div>
+        </div>
+        <div class="track-card">
+          <div class="track-name">Extended Track</div>
+          <div class="track-duration">8~12 Weeks</div>
+          <div class="track-item">• 복잡한 Prototype</div>
+          <div class="track-item">• 상세 분석 필요</div>
+          <div class="track-item">• Tool 5개 이상</div>
+          <div class="track-item">• Vector DB/RAG 최적화</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" style="flex: 1;">
+      <div class="section-header">
+        <span class="section-number">02</span>
+        <span class="section-title">Standard Track Milestones (Example)</span>
+      </div>
+      <div class="milestones-row">
+        <div class="milestone">
+          <div class="milestone-header">
+            <div class="milestone-week">Week 1-1.5 Phase 0:</div>
+            <div class="milestone-phase">분석 및 설계</div>
+          </div>
+          <div class="milestone-content">
+            <div class="milestone-item">•Agent 요구사항분석 •Tool 및 API식별 •아키텍처 및Vector DB 전략</div>
+          </div>
+        </div>
+        <div class="milestone">
+          <div class="milestone-header">
+            <div class="milestone-week">Week 1.5-3 Phase 1:</div>
+            <div class="milestone-phase">개발</div>
+          </div>
+          <div class="milestone-content">
+            <div class="milestone-item">•LLM 엔진 및Tool 통합 •Vector DB 구축Embedding •기본 기능 개발완료</div>
+          </div>
+        </div>
+        <div class="milestone">
+          <div class="milestone-header">
+            <div class="milestone-week">Week 3-5 Phase 2:</div>
+            <div class="milestone-phase">검증</div>
+          </div>
+          <div class="milestone-content">
+            <div class="milestone-item">•실제 데이터테스트 •Vector DB/RAG성능 검증 •Agent 동작최적화</div>
+          </div>
+        </div>
+        <div class="milestone">
+          <div class="milestone-header">
+            <div class="milestone-week">Week 5-6 Phase 3:</div>
+            <div class="milestone-phase">이관</div>
+          </div>
+          <div class="milestone-content">
+            <div class="milestone-item">•최종 검증 및미세조정 •문서 및 가이드작성 •운영팀 교육 및인수인계</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

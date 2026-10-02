@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pattern Gallery - Red Hat Slide Team</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
+    * { box-sizing: border-box; }
+    body { font-family: 'Noto Sans KR', sans-serif; background: #f5f5f5; margin: 0; padding: 20px; color: #151515; }
+    .header { max-width: 1400px; margin: 0 auto 30px; padding: 20px; background: white; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+    .header-top { display: flex; justify-content: space-between; align-items: flex-start; }
+    h1 { margin: 0 0 10px; color: #ee0000; }
+    .subtitle { color: #666; margin: 0; }
+    .header-actions { display: flex; gap: 10px; }
+    .header-btn { padding: 10px 20px; border: 1px solid #ddd; background: white; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 500; transition: all 0.2s; }
+    .header-btn:hover { background: #ee0000; color: white; border-color: #ee0000; }
+    .stats { display: flex; gap: 30px; margin-top: 15px; padding-top: 15px; border-top: 1px solid #eee; }
+    .stat { text-align: center; }
+    .stat-value { font-size: 28px; font-weight: 700; color: #ee0000; }
+    .stat-label { font-size: 12px; color: #888; }
+    .filter-bar { max-width: 1400px; margin: 0 auto 20px; display: flex; gap: 10px; flex-wrap: wrap; }
+    .filter-btn { padding: 8px 16px; border: 1px solid #ddd; background: white; border-radius: 20px; cursor: pointer; font-size: 13px; transition: all 0.2s; }
+    .filter-btn:hover, .filter-btn.active { background: #ee0000; color: white; border-color: #ee0000; }
+    .gallery { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(400px, 1fr)); gap: 20px; }
+    .pattern-card { background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: transform 0.2s, box-shadow 0.2s; }
+    .pattern-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.15); }
+    .pattern-preview { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+    .preview-container { height: 220px; overflow: hidden; border-bottom: 1px solid #eee; background: #fafafa; cursor: pointer; transition: opacity 0.2s; display: flex; align-items: center; justify-content: center; }
+    .preview-container:hover { opacity: 0.9; }
+    .preview-placeholder { color: #888; text-align: center; padding: 20px; }
+    .pattern-info { padding: 15px; }
+    .pattern-name { font-size: 16px; font-weight: 700; margin: 0 0 5px; color: #151515; }
+    .pattern-id { font-size: 11px; color: #888; margin: 0 0 8px; font-family: monospace; background: #f5f5f5; padding: 2px 6px; border-radius: 3px; display: inline-block; }
+    .pattern-desc { font-size: 13px; color: #666; margin: 0 0 10px; line-height: 1.5; }
+    .pattern-meta { font-size: 11px; color: #888; margin: 0 0 10px; }
+    .pattern-meta span { margin-right: 12px; }
+    .pattern-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    .tag { font-size: 11px; padding: 3px 8px; background: #f0f0f0; border-radius: 3px; color: #666; }
+    .tag.complexity-low { background: #e8f5e9; color: #2e7d32; }
+    .tag.complexity-medium { background: #fff3e0; color: #ef6c00; }
+    .tag.complexity-high { background: #ffebee; color: #c62828; }
+    .tag.category { background: #e3f2fd; color: #1565c0; }
+    .pattern-keywords { font-size: 10px; color: #aaa; margin: 0; }
+    .pattern-actions { display: flex; gap: 10px; margin-top: 12px; padding-top: 12px; border-top: 1px solid #eee; }
+    .action-btn { flex: 1; padding: 8px; border: 1px solid #ddd; background: white; border-radius: 4px; cursor: pointer; font-size: 12px; transition: all 0.2s; }
+    .action-btn:hover { background: #ee0000; color: white; border-color: #ee0000; }
+    .action-btn:disabled { background: #f5f5f5; color: #aaa; cursor: not-allowed; border-color: #eee; }
+    .modal-overlay { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: center; }
+    .modal-overlay.active { display: flex; }
+    .modal { background: white; border-radius: 12px; width: 90%; max-width: 1000px; max-height: 90vh; display: flex; flex-direction: column; box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+    .modal-header { padding: 20px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; }
+    .modal-header h2 { margin: 0; color: #151515; font-size: 18px; }
+    .modal-close { background: none; border: none; font-size: 24px; cursor: pointer; color: #888; padding: 5px 10px; }
+    .modal-close:hover { color: #ee0000; }
+    .modal-body { padding: 20px; flex: 1; overflow: auto; }
+    .json-editor { width: 100%; height: 500px; font-family: Monaco, Menlo, monospace; font-size: 12px; padding: 15px; border: 1px solid #ddd; border-radius: 8px; resize: vertical; line-height: 1.5; }
+    .modal-footer { padding: 15px 20px; border-top: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; }
+    .modal-footer-left { display: flex; gap: 10px; align-items: center; }
+    .modal-footer-right { display: flex; gap: 10px; }
+    .modal-btn { padding: 10px 20px; border: 1px solid #ddd; background: white; border-radius: 6px; cursor: pointer; font-size: 13px; transition: all 0.2s; }
+    .modal-btn:hover { background: #f5f5f5; }
+    .modal-btn.primary { background: #ee0000; color: white; border-color: #ee0000; }
+    .modal-btn.primary:hover { background: #cc0000; }
+    .json-status { font-size: 12px; padding: 5px 10px; border-radius: 4px; }
+    .json-status.valid { background: #e8f5e9; color: #2e7d32; }
+    .json-status.invalid { background: #ffebee; color: #c62828; }
+    .loading { text-align: center; padding: 60px; color: #888; grid-column: 1 / -1; }
+    .error-msg { text-align: center; padding: 40px; color: #c62828; background: #ffebee; border-radius: 8px; grid-column: 1 / -1; }
+    .error-msg code { display: block; margin-top: 15px; padding: 10px; background: #333; color: #0f0; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="header-top">
+      <div>
+        <h1>Pattern Gallery</h1>
+        <p class="subtitle">Red Hat Slide Team - HTML 슬라이드 패턴 라이브러리</p>
+      </div>
+      <div class="header-actions">
+        <button class="header-btn" onclick="openJsonEditor()">Edit JSON</button>
+        <button class="header-btn" onclick="loadPatterns()">Reload</button>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="stat-value" id="total-count">-</div><div class="stat-label">Total</div></div>
+      <div class="stat"><div class="stat-value" id="low-count">-</div><div class="stat-label">Low</div></div>
+      <div class="stat"><div class="stat-value" id="medium-count">-</div><div class="stat-label">Medium</div></div>
+      <div class="stat"><div class="stat-value" id="high-count">-</div><div class="stat-label">High</div></div>
+    </div>
+  </div>
+  <div class="filter-bar" id="filterBar"></div>
+  <div class="gallery" id="gallery"><div class="loading">Loading patterns...</div></div>
+  <div class="modal-overlay" id="jsonModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalTitle">pattern-index.json</h2>
+        <button class="modal-close" onclick="closeModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <textarea class="json-editor" id="jsonEditor" spellcheck="false"></textarea>
+      </div>
+      <div class="modal-footer">
+        <div class="modal-footer-left">
+          <span class="json-status valid" id="jsonStatus">Valid JSON</span>
+        </div>
+        <div class="modal-footer-right">
+          <button class="modal-btn" onclick="copyJson()">Copy</button>
+          <button class="modal-btn" onclick="downloadJson()">Download</button>
+          <button class="modal-btn primary" onclick="applyJson()">Apply</button>
+        </div>
+      </div>
+    </div>
+  </div>
+<script>
+let patternData = null;
+let currentFilter = 'all';
+let editMode = 'full';
+
+async function loadPatterns() {
+  const gallery = document.getElementById('gallery');
+  gallery.innerHTML = '<div class="loading">Loading...</div>';
+  try {
+    const res = await fetch('pattern-index.json');
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    patternData = await res.json();
+    updateStats();
+    buildFilters();
+    renderPatterns();
+  } catch (e) {
+    gallery.innerHTML = '<div class="error-msg"><h3>Failed to load patterns</h3><p>' + e.message + '</p><p>Run local server:</p><code>cd patterns && python3 -m http.server 8080</code></div>';
+  }
+}
+
+function buildFilters() {
+  const filterBar = document.getElementById('filterBar');
+  const allTypes = new Set();
+  patternData.patterns.forEach(p => {
+    (p.slide_types || []).forEach(t => allTypes.add(t));
+  });
+  const sorted = Array.from(allTypes).sort();
+  filterBar.innerHTML = '<button class="filter-btn active" data-filter="all">All</button>' +
+    sorted.map(t => '<button class="filter-btn" data-filter="' + t + '">' + t.charAt(0).toUpperCase() + t.slice(1) + '</button>').join('');
+  filterBar.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBar.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentFilter = btn.dataset.filter;
+      renderPatterns();
+    });
+  });
+}
+
+function updateStats() {
+  if (!patternData) return;
+  const p = patternData.patterns;
+  document.getElementById('total-count').textContent = p.length;
+  document.getElementById('low-count').textContent = p.filter(x => x.complexity === 'low').length;
+  document.getElementById('medium-count').textContent = p.filter(x => x.complexity === 'medium').length;
+  document.getElementById('high-count').textContent = p.filter(x => x.complexity === 'high').length;
+}
+
+function renderPatterns() {
+  const gallery = document.getElementById('gallery');
+  if (!patternData) return;
+  gallery.innerHTML = '';
+  let list = patternData.patterns;
+  if (currentFilter !== 'all') {
+    list = list.filter(p => {
+      const types = p.slide_types || [];
+      const kw = p.keywords || [];
+      return types.some(t => t.includes(currentFilter)) || kw.some(k => k.includes(currentFilter)) || (p.id && p.id.includes(currentFilter));
+    });
+  }
+  if (list.length === 0) {
+    gallery.innerHTML = '<div class="loading">No patterns found</div>';
+    return;
+  }
+  list.forEach(p => {
+    const hasFile = p.file && p.file !== 'custom';
+    const thumbName = hasFile ? p.file.split('/').pop().replace('.html', '') : ''; const thumb = thumbName ? 'thumbnails/' + thumbName + '.png' : '';
+    const card = document.createElement('div');
+    card.className = 'pattern-card';
+    card.innerHTML = '<div class="preview-container" onclick="' + (hasFile ? "window.open('" + p.file + "','_blank')" : '') + '">' +
+      (thumb ? '<img class="pattern-preview" src="' + thumb + '" alt="' + p.name + '" loading="lazy" onerror="this.outerHTML=\'<div class=preview-placeholder>No thumbnail</div>\'">' : '<div class="preview-placeholder">Custom Pattern<br><small>No HTML file</small></div>') +
+      '</div><div class="pattern-info">' +
+      '<h3 class="pattern-name">' + p.name + '</h3>' +
+      '<span class="pattern-id">' + p.id + '</span>' +
+      '<p class="pattern-desc">' + (p.description || '') + '</p>' +
+      '<div class="pattern-meta"><span>Items: ' + (p.item_count || '-') + '</span><span>For: ' + ((p.best_for || []).slice(0,2).join(', ') || '-') + '</span></div>' +
+      '<div class="pattern-tags"><span class="tag complexity-' + p.complexity + '">' + p.complexity + '</span>' +
+      ((p.slide_types || []).map(t => '<span class="tag category">' + t + '</span>').join('')) + '</div>' +
+      '<p class="pattern-keywords">' + ((p.keywords || []).join(', ')) + '</p>' +
+      '<div class="pattern-actions">' +
+      (hasFile ? '<button class="action-btn" onclick="window.open(\'' + p.file + '\',\'_blank\')">Preview</button>' : '<button class="action-btn" disabled>No Preview</button>') +
+      '<button class="action-btn" onclick="copyId(\'' + p.id + '\')">Copy ID</button>' +
+      '<button class="action-btn" onclick="editPattern(\'' + p.id + '\')">Edit</button>' +
+      '</div></div>';
+    gallery.appendChild(card);
+  });
+}
+
+function copyId(id) {
+  navigator.clipboard.writeText(id);
+  alert('Copied: ' + id);
+}
+
+function openJsonEditor() {
+  editMode = 'full';
+  document.getElementById('modalTitle').textContent = 'pattern-index.json';
+  document.getElementById('jsonEditor').value = JSON.stringify(patternData, null, 2);
+  document.getElementById('jsonModal').classList.add('active');
+  validateJson();
+}
+
+function editPattern(id) {
+  const p = patternData.patterns.find(x => x.id === id);
+  if (!p) return;
+  editMode = id;
+  document.getElementById('modalTitle').textContent = 'Edit: ' + id;
+  document.getElementById('jsonEditor').value = JSON.stringify(p, null, 2);
+  document.getElementById('jsonModal').classList.add('active');
+  validateJson();
+}
+
+function closeModal() {
+  document.getElementById('jsonModal').classList.remove('active');
+}
+
+function fixTrailingCommas(str) {
+  return str.replace(/,(\s*[\]\}])/g, '$1');
+}
+
+function validateJson() {
+  const el = document.getElementById('jsonEditor');
+  const st = document.getElementById('jsonStatus');
+  try {
+    JSON.parse(el.value);
+    st.textContent = 'Valid JSON';
+    st.className = 'json-status valid';
+    return true;
+  } catch (e) {
+    const fixed = fixTrailingCommas(el.value);
+    try {
+      JSON.parse(fixed);
+      st.textContent = 'Has trailing commas (will auto-fix)';
+      st.className = 'json-status valid';
+      return 'fixable';
+    } catch (e2) {
+      st.textContent = 'Invalid: ' + e.message.substring(0, 50);
+      st.className = 'json-status invalid';
+      return false;
+    }
+  }
+}
+
+function copyJson() {
+  navigator.clipboard.writeText(document.getElementById('jsonEditor').value);
+  alert('Copied!\n\nPaste into: patterns/pattern-index.json');
+}
+
+function downloadJson() {
+  const blob = new Blob([document.getElementById('jsonEditor').value], {type: 'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = editMode === 'full' ? 'pattern-index.json' : editMode + '.json';
+  a.click();
+}
+
+async function applyJson() {
+  let jsonStr = document.getElementById('jsonEditor').value;
+  jsonStr = fixTrailingCommas(jsonStr);
+  let data;
+  try {
+    data = JSON.parse(jsonStr);
+  } catch (e) {
+    alert('JSON Error: ' + e.message);
+    return;
+  }
+  document.getElementById('jsonEditor').value = JSON.stringify(data, null, 2);
+  if (editMode === 'full') {
+    patternData = data;
+  } else {
+    const idx = patternData.patterns.findIndex(x => x.id === editMode);
+    if (idx >= 0) patternData.patterns[idx] = data;
+  }
+  updateStats();
+  buildFilters();
+  renderPatterns();
+  closeModal();
+  try {
+    const res = await fetch('/pattern-index.json', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(patternData, null, 2)
+    });
+    if (res.ok) {
+      console.log('Saved to file');
+    } else {
+      alert('Applied in browser.\n\nTo save permanently, use Download button.\n(Server does not support saving)');
+    }
+  } catch (e) {
+    alert('Applied in browser.\n\nTo save permanently, use Download button.\n(Server does not support saving)');
+  }
+}
+
+document.getElementById('jsonEditor').addEventListener('input', validateJson);
+document.getElementById('jsonModal').addEventListener('click', e => { if (e.target.id === 'jsonModal') closeModal(); });
+
+loadPatterns();
+</script>
+</body>
+</html>

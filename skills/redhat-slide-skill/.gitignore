@@ -1,0 +1,55 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Editor / IDE
+.idea/
+.vscode/
+*.swp
+*~
+
+# Obsidian local cache (vault에 의해 관리되는 메타데이터)
+.obsidian/workspace*
+.obsidian/cache
+.obsidian/plugins/*/data.json
+
+# Backup files
+*.bak
+*.backup
+*.orig
+
+# OS / tooling
+Thumbs.db
+ehthumbs.db
+
+# Local scratch / agent runtime artifacts
+.omo/
+.cache/
+__pycache__/
+*.py[cod]
+
+# Gallery runtime files
+gallery/server.log
+gallery/.server.pid
+
+# Node
+node_modules/
+
+# Deck projects (generated build output)
+projects/
+
+# Environment / secrets (API keys, never commit)
+.env
+.env.local
+.env.*.local
+
+# Large media files (use external storage or Git LFS)
+**/recordings/*.wav
+**/recordings/*.mp4
+**/recordings/*.mov
+**/recordings/*.mkv
+*.psd
+**/recordings/*.webm
+**/recordings/*.m4a
+**/resources/**/*.pdf

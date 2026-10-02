@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap');
+
+:root {
+  --primary: #ee0000;
+  --text: #151515;
+  --text-secondary: #4d4d4d;
+  --background: #ffffff;
+  --card-bg: #fafafa;
+  --card-border: #eaeaea;
+}
+
+html { background: var(--background); }
+
+body {
+  width: 720pt;
+  height: 405pt;
+  margin: 0;
+  padding: 25pt 30pt 45pt 30pt;
+  font-family: 'Noto Sans KR', sans-serif;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+h1 {
+  color: var(--text);
+  font-size: 20pt;
+  font-weight: 700;
+  margin: 0 0 5pt 0;
+}
+
+.subtitle {
+  color: var(--text-secondary);
+  font-size: 10pt;
+  margin: 0 0 15pt 0;
+}
+
+.cards-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15pt;
+  flex: 1;
+}
+
+.card {
+  background: var(--card-bg);
+  border: 1pt solid var(--card-border);
+  border-radius: 10pt;
+  padding: 20pt;
+  position: relative;
+}
+
+.card-icons {
+  display: flex;
+  gap: 8pt;
+  margin-bottom: 15pt;
+}
+
+.card-icon {
+  width: 32pt;
+  height: 32pt;
+}
+
+.card-icon.faded {
+  opacity: 0.3;
+}
+
+.card-title {
+  font-size: 14pt;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0 0 15pt 0;
+}
+
+.checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 8pt;
+}
+
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8pt;
+}
+
+.check-icon {
+  color: var(--primary);
+  font-size: 10pt;
+  margin-top: 2pt;
+  flex-shrink: 0;
+}
+
+.check-icon p {
+  margin: 0;
+}
+
+.check-text {
+  font-size: 9pt;
+  color: var(--text-secondary);
+  line-height: 1.4;
+  margin: 0;
+}
+
+.pill-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8pt;
+}
+
+.pill-item {
+  background: white;
+  border: 1pt solid var(--card-border);
+  border-radius: 6pt;
+  padding: 10pt 12pt;
+}
+
+.pill-item p {
+  font-size: 9pt;
+  color: var(--text);
+  margin: 0;
+  text-align: center;
+}
+
+.role-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10pt;
+}
+
+.role-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10pt;
+}
+
+.role-icon {
+  width: 24pt;
+  height: 24pt;
+  flex-shrink: 0;
+}
+
+.role-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2pt;
+}
+
+.role-title {
+  font-size: 10pt;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0;
+}
+
+.role-desc {
+  font-size: 8pt;
+  color: var(--text-secondary);
+  margin: 0;
+}
+</style>
+</head>
+<body>
+  <h1>워크숍 개요</h1>
+  <p class="subtitle">3일 표준 워크숍으로 빠른 합의 도출</p>
+
+  <div class="cards-container">
+    <div class="card">
+      <div class="card-icons">
+        <img src="../../redhat/icons/fa/target.png" class="card-icon">
+        <img src="../../redhat/icons/fa/target.png" class="card-icon faded">
+      </div>
+      <p class="card-title">워크숍 목표</p>
+      <div class="checklist">
+        <div class="check-item">
+          <div class="check-icon"><p>✓</p></div>
+          <p class="check-text">프로세스 가시화 및 기회 발굴</p>
+        </div>
+        <div class="check-item">
+          <div class="check-icon"><p>✓</p></div>
+          <p class="check-text">자동화/Agent 적용 지점 식별</p>
+        </div>
+        <div class="check-item">
+          <div class="check-icon"><p>✓</p></div>
+          <p class="check-text">Use Case 발굴 및 우선순위 확정</p>
+        </div>
+        <div class="check-item">
+          <div class="check-icon"><p>✓</p></div>
+          <p class="check-text">이해관계자 간 빠른 합의 도출</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-icons">
+        <img src="../../redhat/icons/fa/shield-check.png" class="card-icon">
+        <img src="../../redhat/icons/fa/users.png" class="card-icon faded">
+      </div>
+      <p class="card-title">운영 원칙</p>
+      <div class="pill-list">
+        <div class="pill-item">
+          <p>전원 참여 비즈니스/IT/보안 등 전일 참석</p>
+        </div>
+        <div class="pill-item">
+          <p>실시간 합의 세션 내 의사결정 완료</p>
+        </div>
+        <div class="pill-item">
+          <p>일일 회고 합의 사항 및 리스크 매일 정리</p>
+        </div>
+        <div class="pill-item">
+          <p>시각화 포스트잇/보드 활용 협업</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-icons">
+        <img src="../../redhat/icons/fa/users.png" class="card-icon">
+        <img src="../../redhat/icons/fa/users.png" class="card-icon faded">
+      </div>
+      <p class="card-title">참여자 구성</p>
+      <div class="role-list">
+        <div class="role-item">
+          <img src="../../redhat/icons/fa/user-check.png" class="role-icon">
+          <div class="role-content">
+            <p class="role-title">의사결정자 (Sponsor)</p>
+            <p class="role-desc">방향/우선순위 최종 승인</p>
+          </div>
+        </div>
+        <div class="role-item">
+          <img src="../../redhat/icons/fa/building.png" class="role-icon">
+          <div class="role-content">
+            <p class="role-title">비즈니스 오너</p>
+            <p class="role-desc">목표 및 가치 기준 합의</p>
+          </div>
+        </div>
+        <div class="role-item">
+          <img src="../../redhat/icons/fa/users.png" class="role-icon">
+          <div class="role-content">
+            <p class="role-title">현업 담당자 (SME)</p>
+            <p class="role-desc">프로세스/기회지점 제공</p>
+          </div>
+        </div>
+        <div class="role-item">
+          <img src="../../redhat/icons/fa/server.png" class="role-icon">
+          <div class="role-content">
+            <p class="role-title">IT/데이터 담당</p>
+            <p class="role-desc">기술/데이터 제약 제공</p>
+          </div>
+        </div>
+        <div class="role-item">
+          <img src="../../redhat/icons/fa/shield-check.png" class="role-icon">
+          <div class="role-content">
+            <p class="role-title">보안/컴플라이언스</p>
+            <p class="role-desc">정책/규제 요건 공유</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

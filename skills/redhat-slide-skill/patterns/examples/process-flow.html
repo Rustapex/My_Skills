@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap');
+
+:root {
+  --primary: #ee0000;
+  --text: #151515;
+  --background: #ffffff;
+  --font-family: 'Noto Sans KR', sans-serif;
+}
+
+html { background: var(--background); }
+
+body {
+  width: 720pt;
+  height: 405pt;
+  margin: 0;
+  padding: 40pt;
+  font-family: var(--font-family);
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+h1 {
+  color: var(--text);
+  font-size: 28pt;
+  font-weight: 700;
+  margin: 0 0 30pt 0;
+}
+
+.process-flow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15pt;
+  flex: 1;
+}
+
+.step {
+  background: var(--primary);
+  padding: 25pt 35pt;
+  border-radius: 8pt;
+  box-shadow: 2px 2px 8px rgba(0,0,0,0.15);
+}
+
+.step p {
+  color: white;
+  font-weight: 700;
+  font-size: 16pt;
+  margin: 0;
+  text-align: center;
+}
+
+.arrow {
+  color: #666;
+  font-size: 28pt;
+  margin: 0;
+}
+</style>
+</head>
+<body>
+  <h1>프로젝트 진행 단계</h1>
+  <div class="process-flow">
+    <div class="step"><p>기획</p></div>
+    <p class="arrow">→</p>
+    <div class="step"><p>디자인</p></div>
+    <p class="arrow">→</p>
+    <div class="step"><p>개발</p></div>
+    <p class="arrow">→</p>
+    <div class="step"><p>테스트</p></div>
+    <p class="arrow">→</p>
+    <div class="step"><p>배포</p></div>
+  </div>
+</body>
+</html>

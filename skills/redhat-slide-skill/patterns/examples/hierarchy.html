@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap');
+
+:root {
+  --primary: #ee0000;
+  --text: #151515;
+  --background: #ffffff;
+  --font-family: 'Noto Sans KR', sans-serif;
+}
+
+html { background: var(--background); }
+
+body {
+  width: 720pt;
+  height: 405pt;
+  margin: 0;
+  padding: 40pt;
+  font-family: var(--font-family);
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+h1 {
+  color: var(--text);
+  font-size: 28pt;
+  font-weight: 700;
+  margin: 0 0 25pt 0;
+}
+
+.hierarchy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20pt;
+  flex: 1;
+  justify-content: center;
+}
+
+.parent-node {
+  background: var(--text);
+  padding: 20pt 50pt;
+  border-radius: 8pt;
+  text-align: center;
+}
+
+.parent-node .node-title {
+  color: white;
+  font-weight: 700;
+  font-size: 18pt;
+  margin: 0 0 5pt 0;
+}
+
+.parent-node .node-desc {
+  color: rgba(255,255,255,0.8);
+  font-size: 12pt;
+  margin: 0;
+}
+
+.connector {
+  width: 2pt;
+  height: 15pt;
+  background: #999;
+}
+
+.children {
+  display: flex;
+  gap: 25pt;
+}
+
+.child-node {
+  background: #f5f5f5;
+  border-left: 4pt solid var(--primary);
+  padding: 15pt 25pt;
+  min-width: 130pt;
+}
+
+.child-node .node-title {
+  color: var(--text);
+  font-weight: 700;
+  font-size: 14pt;
+  margin: 0 0 5pt 0;
+}
+
+.child-node .node-desc {
+  color: #666;
+  font-size: 11pt;
+  margin: 0;
+}
+</style>
+</head>
+<body>
+  <h1>조직 구조</h1>
+  <div class="hierarchy">
+    <div class="parent-node">
+      <p class="node-title">CEO</p>
+      <p class="node-desc">최고 경영자</p>
+    </div>
+    <div class="connector"></div>
+    <div class="children">
+      <div class="child-node">
+        <p class="node-title">CTO</p>
+        <p class="node-desc">기술 총괄</p>
+      </div>
+      <div class="child-node">
+        <p class="node-title">CFO</p>
+        <p class="node-desc">재무 총괄</p>
+      </div>
+      <div class="child-node">
+        <p class="node-title">COO</p>
+        <p class="node-desc">운영 총괄</p>
+      </div>
+      <div class="child-node">
+        <p class="node-title">CMO</p>
+        <p class="node-desc">마케팅 총괄</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

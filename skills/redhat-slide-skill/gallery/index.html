@@ -1,0 +1,3093 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slide Gallery V2 - Red Hat Slide Team</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary: #ee0000;
+      --primary-dark: #cc0000;
+      --text: #151515;
+      --text-light: #4d4d4d;
+      --bg: #f5f5f5;
+      --card-bg: #ffffff;
+      --border: #e0e0e0;
+    }
+
+    body {
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .header {
+      background: var(--card-bg);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 30px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-content {
+      max-width: 1600px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--primary);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .logo h1 {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .logo h1 span {
+      color: var(--primary);
+    }
+
+    .stats {
+      display: flex;
+      gap: 30px;
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-light);
+    }
+
+    .main {
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 30px;
+      display: flex;
+      gap: 30px;
+    }
+
+    .sidebar {
+      width: 280px;
+      flex-shrink: 0;
+    }
+
+    .sidebar-card {
+      background: var(--card-bg);
+      border-radius: 8px;
+      padding: 15px;
+      margin-bottom: 15px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+
+    .sidebar-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-light);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      letter-spacing: 0.5px;
+    }
+
+    .project-list {
+      list-style: none;
+    }
+
+    .project-item {
+      padding: 10px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s;
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .project-item:hover {
+      background: var(--bg);
+    }
+
+    .project-item.active {
+      background: var(--primary);
+      color: white;
+    }
+
+    .project-item-name {
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .project-item-count {
+      font-size: 11px;
+      background: rgba(0,0,0,0.1);
+      padding: 2px 6px;
+      border-radius: 10px;
+    }
+
+    .project-item.active .project-item-count {
+      background: rgba(255,255,255,0.2);
+    }
+
+    .workspace-group {
+      margin-bottom: 14px;
+    }
+
+    .workspace-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 6px;
+      cursor: pointer;
+      user-select: none;
+      border-radius: 4px;
+      transition: background 0.15s;
+    }
+
+    .workspace-header:hover {
+      background: var(--bg);
+    }
+
+    .workspace-caret {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      transition: transform 0.15s;
+      color: var(--text-light, #4d4d4d);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .workspace-group.collapsed .workspace-caret {
+      transform: rotate(-90deg);
+    }
+
+    .workspace-color-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .workspace-name {
+      flex: 1;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: var(--text-light, #4d4d4d);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .workspace-count {
+      font-size: 10px;
+      color: var(--text-light, #4d4d4d);
+      background: rgba(0, 0, 0, 0.06);
+      padding: 1px 7px;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+
+    .workspace-projects {
+      list-style: none;
+      padding: 4px 0 0 18px;
+      margin: 0;
+      overflow: hidden;
+      transition: max-height 0.2s ease;
+    }
+
+    .workspace-group.collapsed .workspace-projects {
+      display: none;
+    }
+
+    .workspace-projects-empty {
+      font-size: 12px;
+      color: var(--text-light, #4d4d4d);
+      font-style: italic;
+      padding: 4px 12px;
+    }
+
+    .workspace-group.is-empty .workspace-header {
+      opacity: 0.55;
+    }
+
+    .workspace-group.is-empty .workspace-header:hover {
+      opacity: 1;
+    }
+
+    .row-action-btn {
+      width: 22px;
+      height: 22px;
+      padding: 0;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      border-radius: 4px;
+      color: var(--text-light, #4d4d4d);
+      font-size: 16px;
+      line-height: 1;
+      opacity: 0;
+      transition: opacity 0.15s, background 0.15s;
+      flex-shrink: 0;
+    }
+
+    .row-action-btn:hover {
+      background: rgba(0, 0, 0, 0.08);
+      opacity: 1;
+    }
+
+    .workspace-header:hover .row-action-btn,
+    .project-item:hover .row-action-btn {
+      opacity: 0.7;
+    }
+
+    .project-item.active .row-action-btn {
+      color: white;
+      opacity: 0.9;
+    }
+
+    .project-item.active .row-action-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .new-workspace-btn {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px dashed var(--border);
+      background: transparent;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-light, #4d4d4d);
+      transition: all 0.15s;
+      margin-top: 12px;
+    }
+
+    .new-workspace-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .ctx-menu {
+      position: fixed;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+      z-index: 9999;
+      min-width: 200px;
+      max-height: 60vh;
+      overflow-y: auto;
+    }
+
+    .ctx-menu-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      cursor: pointer;
+      font-size: 13px;
+      border-radius: 4px;
+      color: var(--text, #151515);
+    }
+
+    .ctx-menu-item:hover {
+      background: var(--bg);
+    }
+
+    .ctx-menu-item.danger {
+      color: #dc2626;
+    }
+
+    .ctx-menu-item.danger:hover {
+      background: #fef2f2;
+    }
+
+    .ctx-menu-item.disabled {
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    .ctx-menu-section {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: var(--text-light, #4d4d4d);
+      padding: 6px 12px 4px;
+    }
+
+    .ctx-menu-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 4px 0;
+    }
+
+    .ctx-color-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .ws-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10000;
+    }
+
+    .ws-modal-overlay.hidden {
+      display: none;
+    }
+
+    .ws-modal-dialog {
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+      min-width: 420px;
+      max-width: 520px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .ws-modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .ws-modal-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .ws-modal-close {
+      background: transparent;
+      border: none;
+      font-size: 18px;
+      cursor: pointer;
+      color: var(--text-light, #4d4d4d);
+      padding: 4px 8px;
+      border-radius: 4px;
+    }
+
+    .ws-modal-close:hover {
+      background: var(--bg);
+    }
+
+    .ws-modal-body {
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .ws-modal-footer {
+      padding: 12px 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .ws-modal-form-row {
+      margin-bottom: 14px;
+    }
+
+    .ws-modal-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-light, #4d4d4d);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .ws-modal-input {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-size: 14px;
+      font-family: inherit;
+      box-sizing: border-box;
+    }
+
+    .ws-modal-input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .ws-modal-color-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .ws-modal-color-option {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: transform 0.1s;
+    }
+
+    .ws-modal-color-option:hover {
+      transform: scale(1.1);
+    }
+
+    .ws-modal-color-option.selected {
+      border-color: var(--text, #151515);
+      transform: scale(1.1);
+    }
+
+    .ws-modal-color-input {
+      width: 60px;
+      height: 28px;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .ws-modal-error {
+      color: #dc2626;
+      font-size: 12px;
+      margin-top: 4px;
+    }
+
+    .btn-secondary {
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      background: white;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg);
+    }
+
+    .btn-danger {
+      padding: 8px 14px;
+      border: none;
+      background: #dc2626;
+      color: white;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .btn-danger:hover {
+      background: #b91c1c;
+    }
+
+    .content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .project-header {
+      background: var(--card-bg);
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+
+    .project-title {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .project-meta {
+      display: flex;
+      gap: 20px;
+      color: var(--text-light);
+      font-size: 13px;
+      margin-bottom: 15px;
+    }
+
+    .version-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .version-tab {
+      padding: 8px 16px;
+      border: 1px solid var(--border);
+      background: white;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      transition: all 0.15s;
+    }
+
+    .version-tab:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .version-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: white;
+    }
+
+    .module-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .module-tabs-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: var(--text-light, #4d4d4d);
+      text-transform: uppercase;
+      margin-right: 4px;
+    }
+
+    .module-tab {
+      padding: 6px 14px;
+      border: 1px solid var(--border);
+      background: white;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .module-tab .version-count {
+      font-size: 10px;
+      font-weight: 500;
+      opacity: 0.7;
+      background: rgba(0, 0, 0, 0.06);
+      padding: 1px 6px;
+      border-radius: 8px;
+    }
+
+    .module-tab:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .module-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: white;
+    }
+
+    .module-tab.active .version-count {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .version-tabs-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .version-tabs-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: var(--text-light, #4d4d4d);
+      text-transform: uppercase;
+      margin-right: 4px;
+    }
+
+    .version-tab.latest::after {
+      content: 'latest';
+      margin-left: 6px;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      background: rgba(0, 0, 0, 0.08);
+      padding: 1px 5px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+
+    .version-tab.active.latest::after {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .slides-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 20px;
+    }
+
+    .slide-card {
+      background: var(--card-bg);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+    }
+
+    .slide-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    }
+
+    .slide-preview {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-bottom: 1px solid var(--border);
+      background: #ffffff;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide-preview iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 960px;
+      height: 540px;
+      border: none;
+      transform-origin: top left;
+      pointer-events: none;
+    }
+
+    .slide-info {
+      padding: 12px 15px;
+      position: relative;
+    }
+
+    .slide-delete-btn {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      color: #999;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.2s, background 0.2s, color 0.2s;
+    }
+
+    .slide-card:hover .slide-delete-btn {
+      opacity: 1;
+    }
+
+    .slide-delete-btn:hover {
+      background: #fce3e3;
+      color: var(--primary);
+    }
+
+    .slide-number {
+      font-size: 11px;
+      color: var(--primary);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .slide-name {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.85);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal {
+      width: 95vw;
+      max-width: 1200px;
+      max-height: 90vh;
+      background: var(--card-bg);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal:fullscreen,
+    .modal:-webkit-full-screen {
+      width: 100vw;
+      height: 100vh;
+      max-width: 100vw;
+      max-height: 100vh;
+      border-radius: 0;
+    }
+
+    .modal:fullscreen .modal-header,
+    .modal:-webkit-full-screen .modal-header,
+    .modal:fullscreen .modal-footer,
+    .modal:-webkit-full-screen .modal-footer {
+      display: none !important;
+    }
+
+    .modal:fullscreen .modal-body,
+    .modal:-webkit-full-screen .modal-body {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #000;
+      overflow: hidden;
+      padding: 0;
+    }
+
+    .modal:fullscreen .modal-body iframe,
+    .modal:-webkit-full-screen .modal-body iframe {
+      width: 720pt;
+      height: 405pt;
+      box-shadow: none;
+      /* scale is set dynamically by JS fullscreenchange handler */
+    }
+
+    .modal-header {
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      position: relative;
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: 600;
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .modal-nav {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .modal-nav-btn {
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--border);
+      background: white;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+    }
+
+    .modal-nav-btn:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: white;
+    }
+
+    .modal-nav-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 28px;
+      cursor: pointer;
+      color: var(--text-light);
+      padding: 0 5px;
+    }
+
+    .modal-close:hover {
+      color: var(--primary);
+    }
+
+    .modal-body {
+      flex: 1;
+      overflow: auto;
+      background: #1a1a1a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-body iframe {
+      width: 720pt;
+      height: 405pt;
+      border: none;
+      background: white;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+    }
+
+    .modal-footer {
+      padding: 12px 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .modal-footer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-footer-left {
+      font-size: 13px;
+      color: var(--text-light);
+    }
+
+    .modal-footer-right {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn {
+      padding: 8px 16px;
+      border: 1px solid var(--border);
+      background: white;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      transition: all 0.15s;
+    }
+
+    .btn:hover {
+      background: var(--bg);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .loading {
+      text-align: center;
+      padding: 60px;
+      color: var(--text-light);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px;
+      color: var(--text-light);
+    }
+
+    .empty-state h3 {
+      font-size: 18px;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    /* ── Edit Mode styles ── */
+    .edit-toolbar {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .color-swatch {
+      width: 20px;
+      height: 20px;
+      border-radius: 3px;
+      cursor: pointer;
+      border: 1px solid #ddd;
+      flex-shrink: 0;
+      transition: transform 0.1s;
+    }
+
+    .color-swatch:hover { transform: scale(1.2); }
+
+    .color-swatch.active {
+      border: 2px solid #0066cc;
+      box-shadow: 0 0 0 1px white inset;
+    }
+
+    .edit-btn {
+      padding: 5px 10px;
+      border: 1px solid var(--border);
+      background: white;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 500;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+
+    .edit-btn:hover { background: var(--bg); }
+
+    .edit-btn.active {
+      background: #0066cc;
+      color: white;
+      border-color: #0066cc;
+    }
+
+    .edit-btn-save {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    .edit-btn-save:hover {
+      background: var(--primary-dark);
+      border-color: var(--primary-dark);
+    }
+
+    /* ── Property Panel ── */
+    .prop-panel {
+      background: #f9f9f9;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 12px;
+      display: none;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 12px;
+    }
+
+    .prop-panel.visible {
+      display: flex;
+    }
+
+    .prop-panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .prop-panel-tag {
+      font-weight: 700;
+      color: #0066cc;
+      font-family: monospace;
+      font-size: 11px;
+    }
+
+    .prop-panel-type {
+      font-size: 10px;
+      color: var(--text-light);
+      background: #eee;
+      padding: 1px 6px;
+      border-radius: 3px;
+    }
+
+    .prop-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .prop-label {
+      color: var(--text-light);
+      font-weight: 600;
+      width: 84px;
+      flex-shrink: 0;
+    }
+
+    .prop-value {
+      font-weight: 700;
+      min-width: 36px;
+      text-align: center;
+      color: var(--text);
+      font-size: 12px;
+    }
+
+    .prop-btn {
+      height: 22px;
+      padding: 0 6px;
+      border: 1px solid var(--border);
+      background: white;
+      border-radius: 3px;
+      cursor: pointer;
+      font-size: 11px;
+      display: inline-flex;
+      align-items: center;
+      transition: all 0.1s;
+      white-space: nowrap;
+    }
+
+    .prop-btn:hover {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    .text-color-swatch {
+      width: 18px;
+      height: 18px;
+      border-radius: 3px;
+      cursor: pointer;
+      border: 1px solid #ddd;
+      flex-shrink: 0;
+      transition: transform 0.1s;
+    }
+
+    .text-color-swatch:hover { transform: scale(1.2); }
+
+    .text-color-swatch.active {
+      border: 2px solid #0066cc;
+      box-shadow: 0 0 0 1px white inset;
+    }
+
+    .prop-slider {
+      flex: 1;
+      max-width: 100px;
+      cursor: pointer;
+      accent-color: var(--primary);
+      height: 4px;
+    }
+
+    .overflow-warning {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      color: #cc0000;
+      font-weight: 600;
+      font-size: 11px;
+      padding: 4px 8px;
+      background: rgba(238,0,0,0.08);
+      border-radius: 4px;
+      border: 1px solid rgba(238,0,0,0.3);
+    }
+
+    .overflow-warning.visible {
+      display: flex;
+    }
+
+    @media (max-width: 900px) {
+      .main {
+        flex-direction: column;
+      }
+      .sidebar {
+        width: 100%;
+      }
+      .stats {
+        display: none;
+      }
+    }
+
+    .comment-panel {
+      background: #fffbf0;
+      border: 1px solid #f0c060;
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin-top: 10px;
+      font-size: 12px;
+    }
+    .comment-panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #f0c060;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .comment-panel-title { font-weight: 700; color: #b34800; }
+    .comment-panel-hint { font-size: 11px; color: #7a5200; }
+    .comment-panel-hint code {
+      background: #fff3d0;
+      padding: 1px 6px;
+      border-radius: 3px;
+      font-family: ui-monospace, "SF Mono", monospace;
+      font-size: 11px;
+    }
+    .comment-list { display: flex; flex-direction: column; gap: 6px; max-height: 180px; overflow-y: auto; }
+    .comment-empty { font-size: 11px; color: #7a5200; padding: 6px 0; }
+    .comment-item {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      background: #fff;
+      border: 1px solid #f0c060;
+      border-radius: 4px;
+      padding: 6px 8px;
+    }
+    .comment-item-badge {
+      flex: 0 0 22px;
+      height: 22px;
+      background: #ee0000;
+      color: #fff;
+      border-radius: 50%;
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .comment-item-body { flex: 1; min-width: 0; }
+    .comment-item-target { font-family: ui-monospace, "SF Mono", monospace; font-size: 10px; color: #666; }
+    .comment-item-note { font-size: 12px; color: #1a1a1a; margin-top: 2px; word-break: break-word; }
+    .comment-item-meta { font-size: 10px; color: #888; margin-top: 2px; }
+    .comment-item-delete {
+      background: none;
+      border: 1px solid #ddd;
+      color: #888;
+      width: 22px;
+      height: 22px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .comment-item-delete:hover { background: #ee0000; color: #fff; border-color: #ee0000; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-content">
+      <div class="logo">
+        <div class="logo-icon">R</div>
+        <h1>Slide Gallery <span>V2</span></h1>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-value" id="projectCount">-</div>
+          <div class="stat-label">Projects</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value" id="versionCount">-</div>
+          <div class="stat-label">Versions</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value" id="slideCount">-</div>
+          <div class="stat-label">Slides</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <aside class="sidebar">
+      <div class="sidebar-card">
+        <h3 class="sidebar-title">Projects</h3>
+        <ul class="project-list" id="projectList">
+          <li class="loading">Loading...</li>
+        </ul>
+        <button class="new-workspace-btn" id="newWorkspaceBtn" onclick="openWorkspaceModal()">
+          + New Workspace
+        </button>
+      </div>
+    </aside>
+
+    <section class="content" id="content">
+      <div class="empty-state">
+        <h3>Select a Project</h3>
+        <p>Choose a project from the sidebar to view slides</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="ws-modal-overlay hidden" id="wsModal">
+    <div class="ws-modal-dialog">
+      <div class="ws-modal-header">
+        <h2 class="ws-modal-title" id="wsModalTitle">New Workspace</h2>
+        <button class="ws-modal-close" onclick="closeWorkspaceModal()">&times;</button>
+      </div>
+      <div class="ws-modal-body" id="wsModalBody"></div>
+      <div class="ws-modal-footer" id="wsModalFooter"></div>
+    </div>
+  </div>
+
+  <div id="ctxMenu" class="ctx-menu" style="display:none;"></div>
+
+  <div class="modal-overlay" id="modal">
+    <div class="modal">
+      <div class="modal-header">
+        <span class="modal-title" id="modalTitle">Slide</span>
+        <div class="modal-nav">
+          <button class="modal-nav-btn" id="prevSlide" title="Previous (←)">&#8592;</button>
+          <button class="modal-nav-btn" id="nextSlide" title="Next (→)">&#8594;</button>
+          <button class="modal-nav-btn" id="fullscreenBtn" title="Fullscreen (F)" onclick="toggleFullscreen()">&#x26F6;</button>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <button class="edit-btn" id="commentModeBtn" onclick="toggleCommentMode()" title="Toggle Comment Mode">💬 Comment</button>
+          <button class="edit-btn" id="editModeBtn" onclick="toggleEditMode()" title="Toggle Edit Mode">✏️ Edit</button>
+          <button class="modal-close" onclick="closeModal()" title="Close (ESC)">&times;</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <iframe id="modalFrame" src="about:blank"></iframe>
+      </div>
+      <div class="modal-footer">
+        <div class="modal-footer-row">
+          <div class="modal-footer-left" id="modalInfo">-</div>
+          <div class="modal-footer-right">
+            <button id="saveBtn" class="edit-btn edit-btn-save" style="display:none" onclick="saveSlide()">💾 Save</button>
+            <button id="resetBtn" class="edit-btn" style="display:none" onclick="resetSlide()">↩ Reset</button>
+            <button class="btn" onclick="toggleFullscreen()">Fullscreen (F)</button>
+            <button class="btn" onclick="openInNewTab()">Open in New Tab</button>
+          </div>
+        </div>
+        <div class="edit-toolbar" id="editToolbar" style="display:none">
+          <span style="font-size:11px; color:var(--text-light); font-weight:600;">BG Color:</span>
+          <div class="color-swatch" data-color="#ee0000" style="background:#ee0000" onclick="changeBackground('#ee0000')" title="Red Hat Red"></div>
+          <div class="color-swatch" data-color="#a30000" style="background:#a30000" onclick="changeBackground('#a30000')" title="Dark Red"></div>
+          <div class="color-swatch" data-color="#151515" style="background:#151515" onclick="changeBackground('#151515')" title="Near Black"></div>
+          <div class="color-swatch" data-color="#1a1a1a" style="background:#1a1a1a" onclick="changeBackground('#1a1a1a')" title="Dark"></div>
+          <div class="color-swatch" data-color="#4d4d4d" style="background:#4d4d4d" onclick="changeBackground('#4d4d4d')" title="Gray"></div>
+          <div class="color-swatch" data-color="#ffffff" style="background:#ffffff; border-color:#ccc" onclick="changeBackground('#ffffff')" title="White"></div>
+          <div class="color-swatch" data-color="#f7f7f7" style="background:#f7f7f7; border-color:#ccc" onclick="changeBackground('#f7f7f7')" title="Light Gray"></div>
+          <div class="color-swatch" data-color="#3e8635" style="background:#3e8635" onclick="changeBackground('#3e8635')" title="Green"></div>
+          <div class="color-swatch" data-color="#009596" style="background:#009596" onclick="changeBackground('#009596')" title="Teal"></div>
+          <div class="color-swatch" data-color="#0066cc" style="background:#0066cc" onclick="changeBackground('#0066cc')" title="Blue"></div>
+          <div class="color-swatch" data-color="#5e40be" style="background:#5e40be" onclick="changeBackground('#5e40be')" title="Purple"></div>
+          <div class="color-swatch" data-color="#f0ab00" style="background:#f0ab00" onclick="changeBackground('#f0ab00')" title="Yellow"></div>
+          <span style="font-size:11px; color:var(--text-light); font-weight:600; margin-left:8px;">Visibility:</span>
+          <button class="edit-btn" onclick="toggleVisibility()" title="Toggle element visibility">👁 Toggle</button>
+          <span style="font-size:11px; color:var(--text-light); margin-left:8px;">← Click element in slide to select</span>
+        </div>
+        <div class="prop-panel" id="propPanel">
+          <div class="prop-panel-header">
+            <span class="prop-panel-tag" id="propTag">-</span>
+            <span class="prop-panel-type" id="propType">-</span>
+          </div>
+          <div class="prop-row">
+            <span class="prop-label">Font Size:</span>
+            <button class="prop-btn" onclick="changeFontSize(-1)" title="-1pt">▼</button>
+            <span class="prop-value" id="propFontSize">-</span>
+            <button class="prop-btn" onclick="changeFontSize(1)" title="+1pt">▲</button>
+          </div>
+          <div class="prop-row">
+            <span class="prop-label">Text Color:</span>
+            <div style="display:flex; gap:4px; flex-wrap:wrap;">
+              <div class="text-color-swatch" data-tc="#ee0000" style="background:#ee0000" onclick="changeTextColor('#ee0000')" title="Red Hat Red"></div>
+              <div class="text-color-swatch" data-tc="#151515" style="background:#151515" onclick="changeTextColor('#151515')" title="Near Black"></div>
+              <div class="text-color-swatch" data-tc="#4d4d4d" style="background:#4d4d4d" onclick="changeTextColor('#4d4d4d')" title="Gray"></div>
+              <div class="text-color-swatch" data-tc="#ffffff" style="background:#ffffff; border-color:#ccc" onclick="changeTextColor('#ffffff')" title="White"></div>
+              <div class="text-color-swatch" data-tc="#3e8635" style="background:#3e8635" onclick="changeTextColor('#3e8635')" title="Green"></div>
+              <div class="text-color-swatch" data-tc="#009596" style="background:#009596" onclick="changeTextColor('#009596')" title="Teal"></div>
+              <div class="text-color-swatch" data-tc="#0066cc" style="background:#0066cc" onclick="changeTextColor('#0066cc')" title="Blue"></div>
+              <div class="text-color-swatch" data-tc="#5e40be" style="background:#5e40be" onclick="changeTextColor('#5e40be')" title="Purple"></div>
+            </div>
+          </div>
+          <div class="prop-row">
+            <span class="prop-label">Border Radius:</span>
+            <input type="range" class="prop-slider" id="propBorderRadius" min="0" max="20" step="1" oninput="changeBorderRadius(this.value)">
+            <span class="prop-value" id="propBorderRadiusVal">0pt</span>
+          </div>
+          <div class="prop-row">
+            <span class="prop-label">Z-Index:</span>
+            <button class="prop-btn" onclick="changeZIndex(-1)">◀ 뒤로</button>
+            <span class="prop-value" id="propZIndex">0</span>
+            <button class="prop-btn" onclick="changeZIndex(1)">앞으로 ▶</button>
+          </div>
+          <div class="overflow-warning" id="overflowWarning">
+            ⚠ Overflow: 요소가 위험 구역(하단 36pt)에 진입했습니다
+          </div>
+        </div>
+        <div class="comment-panel" id="commentPanel" style="display:none">
+          <div class="comment-panel-header">
+            <span class="comment-panel-title">💬 Comments <span id="commentCount">0</span></span>
+            <span class="comment-panel-hint">에이전트 채팅에서 <code>/apply-comments-redhat</code> 실행하여 적용</span>
+          </div>
+          <div class="comment-list" id="commentList">
+            <div class="comment-empty">아직 코멘트가 없습니다. 슬라이드 요소를 클릭해서 추가하세요.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let projects = [];
+    let workspaces = [];
+    let currentProject = null;
+    let currentModule = null;
+    let currentVersion = null;
+    const COLLAPSE_STORAGE_KEY = 'gallery_v2_collapsed_workspaces';
+    let currentSlideIndex = 0;
+    let _restoring = false;
+
+    // ── Edit Mode state ──
+    let editMode = false;
+    let selectedEl = null;
+    let hasUnsavedChanges = false;
+    let resizeHandles = [];
+    let flexLabelEl = null;
+    let dangerZoneEl = null;
+
+    // Multi-module project types share the same module + per-module versioning structure.
+    function isMultiModuleType(type) {
+      return type === 'course' || type === 'workshop';
+    }
+
+    // ── Hash routing ──
+    function updateHash() {
+      if (_restoring) return;
+      let hash = '#/';
+      if (currentProject) {
+        hash = '#/' + currentProject.id;
+        if (isMultiModuleType(currentProject.type)) {
+          if (currentModule) hash += '/' + currentModule.id;
+          if (currentVersion) hash += '/' + currentVersion.name;
+        } else if (currentVersion) {
+          hash += '/' + currentVersion.id;
+        }
+        if (document.getElementById('modal').classList.contains('active')) {
+          hash += '/' + currentSlideIndex;
+        }
+      }
+      history.replaceState(null, '', hash);
+    }
+
+    function findVersionInProject(project, versionRef) {
+      if (!project || !versionRef) return null;
+      return project.versions.find(v => v.id === versionRef || v.name === versionRef);
+    }
+
+    function pickInitialModuleAndVersion(project) {
+      if (!isMultiModuleType(project.type) || !Array.isArray(project.modules) || project.modules.length === 0) {
+        return { module: null, version: project.versions[0] || null };
+      }
+      const firstModule = project.modules[0];
+      const latestName = firstModule.latest;
+      const latestVersion = firstModule.versions.find(v => v.name === latestName) || firstModule.versions[0];
+      return { module: firstModule, version: latestVersion };
+    }
+
+    function restoreFromHash() {
+      const raw = window.location.hash.replace(/^#\/?/, '');
+      if (!raw) return false;
+      const parts = raw.split('/');
+      const projectId = parts[0];
+      if (!projectId) return false;
+      const project = projects.find(p => p.id === projectId);
+      if (!project) return false;
+      _restoring = true;
+      currentProject = project;
+
+      const initial = pickInitialModuleAndVersion(project);
+      currentModule = initial.module;
+      currentVersion = initial.version;
+
+      if (parts[1] && isMultiModuleType(project.type) && Array.isArray(project.modules)) {
+        const requestedModule = project.modules.find(m => m.id === parts[1]);
+        if (requestedModule) {
+          currentModule = requestedModule;
+          const latestName = requestedModule.latest;
+          currentVersion = requestedModule.versions.find(v => v.name === latestName)
+            || requestedModule.versions[0];
+        }
+        if (parts[2]) {
+          const v = currentModule && currentModule.versions.find(v => v.name === parts[2]);
+          if (v) currentVersion = v;
+        }
+      } else if (parts[1]) {
+        const version = findVersionInProject(project, parts[1]);
+        if (version) currentVersion = version;
+      }
+
+      renderProjectList();
+      renderContent();
+
+      const slideIdxStr = isMultiModuleType(project.type) ? parts[3] : parts[2];
+      if (slideIdxStr !== undefined) {
+        const slideIdx = parseInt(slideIdxStr);
+        if (!isNaN(slideIdx) && currentVersion && slideIdx >= 0 && slideIdx < currentVersion.slides.length) {
+          openSlide(slideIdx);
+        }
+      }
+      _restoring = false;
+      return true;
+    }
+
+    async function loadProjects() {
+      try {
+        const [projRes, wsRes] = await Promise.all([
+          fetch('/api/projects'),
+          fetch('/api/workspaces').catch(() => null),
+        ]);
+        const projData = await projRes.json();
+        projects = projData.projects;
+
+        if (wsRes && wsRes.ok) {
+          const wsData = await wsRes.json();
+          workspaces = wsData.workspaces || [];
+        } else {
+          workspaces = [];
+        }
+
+        document.getElementById('projectCount').textContent = projects.length;
+        document.getElementById('versionCount').textContent = projects.reduce((s, p) => s + p.versions.length, 0);
+        document.getElementById('slideCount').textContent = projects.reduce((s, p) =>
+          s + p.versions.reduce((vs, v) => vs + v.slides.length, 0), 0);
+
+        renderProjectList();
+
+        if (!restoreFromHash() && projects.length > 0) {
+          selectProject(projects[0].id);
+        }
+      } catch (e) {
+        document.getElementById('projectList').innerHTML =
+          '<li class="loading">Failed to load projects</li>';
+      }
+    }
+
+    function loadCollapsedSet() {
+      try {
+        const raw = localStorage.getItem(COLLAPSE_STORAGE_KEY);
+        if (!raw) return new Set();
+        const arr = JSON.parse(raw);
+        return new Set(Array.isArray(arr) ? arr : []);
+      } catch {
+        return new Set();
+      }
+    }
+
+    function saveCollapsedSet(set) {
+      try {
+        localStorage.setItem(COLLAPSE_STORAGE_KEY, JSON.stringify(Array.from(set)));
+      } catch {}
+    }
+
+    function toggleWorkspaceCollapsed(workspaceId) {
+      const set = loadCollapsedSet();
+      if (set.has(workspaceId)) {
+        set.delete(workspaceId);
+      } else {
+        set.add(workspaceId);
+      }
+      saveCollapsedSet(set);
+      renderProjectList();
+    }
+
+    function groupProjectsByWorkspace() {
+      const groups = new Map();
+      const sortedWorkspaces = workspaces.slice().sort((a, b) => {
+        const oa = a.order ?? 999;
+        const ob = b.order ?? 999;
+        if (oa !== ob) return oa - ob;
+        return (a.name || '').localeCompare(b.name || '');
+      });
+      for (const w of sortedWorkspaces) {
+        groups.set(w.id, { workspace: w, projects: [] });
+      }
+      if (!groups.has('uncategorized')) {
+        groups.set('uncategorized', {
+          workspace: { id: 'uncategorized', name: 'Uncategorized', color: '#6b7280', order: 999, system: true },
+          projects: [],
+        });
+      }
+      for (const p of projects) {
+        const wsId = p.workspace || 'uncategorized';
+        if (!groups.has(wsId)) {
+          groups.set(wsId, {
+            workspace: { id: wsId, name: wsId, color: '#6b7280', order: 998 },
+            projects: [],
+          });
+        }
+        groups.get(wsId).projects.push(p);
+      }
+      for (const g of groups.values()) {
+        g.projects.sort((a, b) => (a.title || '').localeCompare(b.title || ''));
+      }
+      return Array.from(groups.values()).filter(g => g.projects.length > 0 || !g.workspace.system);
+    }
+
+    function escapeHtml(s) {
+      return String(s ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function projectSlideCount(project) {
+      return project.versions.reduce((s, v) => s + v.slides.length, 0);
+    }
+
+    const PRESET_COLORS = ['#0891b2','#dc2626','#16a34a','#d97706','#a855f7','#0ea5e9','#ec4899','#6b7280','#1a1a1a'];
+
+    function closeContextMenu() {
+      const menu = document.getElementById('ctxMenu');
+      menu.style.display = 'none';
+      menu.innerHTML = '';
+    }
+
+    function showContextMenu(event, items) {
+      const menu = document.getElementById('ctxMenu');
+      menu.innerHTML = items.map(it => {
+        if (it.type === 'section') return `<div class="ctx-menu-section">${escapeHtml(it.label)}</div>`;
+        if (it.type === 'divider') return `<div class="ctx-menu-divider"></div>`;
+        const cls = ['ctx-menu-item'];
+        if (it.danger) cls.push('danger');
+        if (it.disabled) cls.push('disabled');
+        const swatch = it.color ? `<span class="ctx-color-swatch" style="background:${it.color}"></span>` : '';
+        return `<div class="${cls.join(' ')}" data-action-id="${it.id}">${swatch}${escapeHtml(it.label)}</div>`;
+      }).join('');
+
+      menu.style.display = 'block';
+      menu.style.visibility = 'hidden';
+      const rect = menu.getBoundingClientRect();
+      const x = Math.min(event.clientX, window.innerWidth - rect.width - 8);
+      const y = Math.min(event.clientY, window.innerHeight - rect.height - 8);
+      menu.style.left = x + 'px';
+      menu.style.top = y + 'px';
+      menu.style.visibility = 'visible';
+
+      menu.querySelectorAll('.ctx-menu-item').forEach(el => {
+        el.addEventListener('click', () => {
+          const id = el.dataset.actionId;
+          const item = items.find(i => i.id === id);
+          closeContextMenu();
+          if (item && item.onClick) item.onClick();
+        });
+      });
+    }
+
+    document.addEventListener('click', (e) => {
+      const menu = document.getElementById('ctxMenu');
+      if (menu && menu.style.display === 'block' && !menu.contains(e.target)) {
+        closeContextMenu();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeContextMenu();
+        const wm = document.getElementById('wsModal');
+        if (wm && !wm.classList.contains('hidden')) closeWorkspaceModal();
+      }
+    });
+
+    function openProjectMenu(event, projectId) {
+      const project = projects.find(p => p.id === projectId);
+      if (!project) return;
+      const currentWs = project.workspace || 'uncategorized';
+
+      const items = [{ type: 'section', label: 'Move to workspace' }];
+      const targets = workspaces.slice().sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
+      for (const w of targets) {
+        items.push({
+          id: `move:${w.id}`,
+          label: w.name + (w.id === currentWs ? '  (current)' : ''),
+          color: w.color,
+          disabled: w.id === currentWs,
+          onClick: () => moveProjectToWorkspace(projectId, w.id),
+        });
+      }
+      items.push({ type: 'divider' });
+      items.push({
+        id: 'delete',
+        label: '🗑  Delete project…',
+        danger: true,
+        onClick: () => confirmDeleteProject(projectId),
+      });
+      showContextMenu(event, items);
+    }
+
+    function confirmDeleteProject(projectId) {
+      const project = projects.find(p => p.id === projectId);
+      if (!project) return;
+      const slideCount = projectSlideCount(project);
+      const msg =
+        `Delete project "${project.title}" (${projectId})?\n\n` +
+        `${slideCount} slide(s) will be permanently removed.\n` +
+        `The folder projects/${projectId}/ will be deleted.\n\n` +
+        `This cannot be undone.`;
+      if (!confirm(msg)) return;
+      deleteProject(projectId);
+    }
+
+    async function deleteProject(projectId) {
+      try {
+        const res = await fetch(`/api/projects/${encodeURIComponent(projectId)}`, {
+          method: 'DELETE',
+        });
+        const data = await res.json();
+        if (!res.ok || data.status !== 'ok') {
+          alert('Failed to delete: ' + (data.message || 'unknown error'));
+          return;
+        }
+        if (currentProject && currentProject.id === projectId) {
+          currentProject = null;
+          currentModule = null;
+          currentVersion = null;
+          history.replaceState(null, '', '#/');
+        }
+        await loadProjects();
+        if (!currentProject && projects.length > 0) {
+          selectProject(projects[0].id);
+        } else if (projects.length === 0) {
+          document.getElementById('content').innerHTML = `
+            <div class="empty-state">
+              <h3>Select a Project</h3>
+              <p>Choose a project from the sidebar to view slides</p>
+            </div>
+          `;
+        }
+      } catch (err) {
+        alert('Failed to delete: ' + err.message);
+      }
+    }
+
+    async function moveProjectToWorkspace(projectId, workspaceId) {
+      try {
+        const res = await fetch(`/api/projects/${encodeURIComponent(projectId)}/workspace`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ workspace: workspaceId }),
+        });
+        const data = await res.json();
+        if (!res.ok || data.status !== 'ok') {
+          alert('Failed to move: ' + (data.message || 'unknown error'));
+          return;
+        }
+        await loadProjects();
+      } catch (err) {
+        alert('Failed to move: ' + err.message);
+      }
+    }
+
+    function openWorkspaceMenu(event, workspaceId) {
+      const w = workspaces.find(x => x.id === workspaceId);
+      if (!w || w.system) return;
+
+      const items = [
+        { id: 'edit', label: '✏️  Edit workspace…', onClick: () => openWorkspaceModal(workspaceId) },
+        { type: 'divider' },
+        { id: 'delete', label: '🗑  Delete workspace…', danger: true, onClick: () => confirmDeleteWorkspace(workspaceId) },
+      ];
+      showContextMenu(event, items);
+    }
+
+    function openWorkspaceModal(workspaceId) {
+      const isEdit = !!workspaceId;
+      const existing = isEdit ? workspaces.find(w => w.id === workspaceId) : null;
+
+      const initialName = existing?.name || '';
+      const initialColor = existing?.color || PRESET_COLORS[0];
+      const initialDescription = existing?.description || '';
+
+      document.getElementById('wsModalTitle').textContent = isEdit ? 'Edit Workspace' : 'New Workspace';
+      const body = document.getElementById('wsModalBody');
+      body.innerHTML = `
+        <div class="ws-modal-form-row">
+          <label class="ws-modal-label" for="wsName">Name</label>
+          <input class="ws-modal-input" id="wsName" type="text" value="${escapeHtml(initialName)}" placeholder="e.g. AI 강의">
+        </div>
+        <div class="ws-modal-form-row">
+          <label class="ws-modal-label">Color</label>
+          <div class="ws-modal-color-row" id="wsColorRow">
+            ${PRESET_COLORS.map(c => `<button type="button" class="ws-modal-color-option ${c === initialColor ? 'selected' : ''}" data-color="${c}" style="background:${c}"></button>`).join('')}
+            <input type="color" class="ws-modal-color-input" id="wsColorInput" value="${initialColor}">
+          </div>
+        </div>
+        <div class="ws-modal-form-row">
+          <label class="ws-modal-label" for="wsDescription">Description (optional)</label>
+          <input class="ws-modal-input" id="wsDescription" type="text" value="${escapeHtml(initialDescription)}">
+        </div>
+        <div class="ws-modal-error" id="wsModalError" style="display:none;"></div>
+      `;
+
+      document.getElementById('wsModalFooter').innerHTML = `
+        <button class="btn-secondary" onclick="closeWorkspaceModal()">Cancel</button>
+        <button class="btn btn-primary" id="wsSaveBtn">${isEdit ? 'Save' : 'Create'}</button>
+      `;
+
+      let selectedColor = initialColor;
+      const colorRow = document.getElementById('wsColorRow');
+      const colorInput = document.getElementById('wsColorInput');
+
+      colorRow.querySelectorAll('.ws-modal-color-option').forEach(opt => {
+        opt.addEventListener('click', () => {
+          selectedColor = opt.dataset.color;
+          colorRow.querySelectorAll('.ws-modal-color-option').forEach(o => o.classList.remove('selected'));
+          opt.classList.add('selected');
+          colorInput.value = selectedColor;
+        });
+      });
+      colorInput.addEventListener('input', () => {
+        selectedColor = colorInput.value;
+        colorRow.querySelectorAll('.ws-modal-color-option').forEach(o => o.classList.remove('selected'));
+      });
+
+      document.getElementById('wsSaveBtn').addEventListener('click', async () => {
+        const name = document.getElementById('wsName').value.trim();
+        const description = document.getElementById('wsDescription').value.trim();
+        const errBox = document.getElementById('wsModalError');
+        errBox.style.display = 'none';
+        if (!name) {
+          errBox.textContent = 'Name is required';
+          errBox.style.display = 'block';
+          return;
+        }
+        try {
+          let res;
+          if (isEdit) {
+            res = await fetch(`/api/workspaces/${encodeURIComponent(workspaceId)}`, {
+              method: 'PATCH',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ name, color: selectedColor, description }),
+            });
+          } else {
+            res = await fetch('/api/workspaces', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ name, color: selectedColor, description }),
+            });
+          }
+          const data = await res.json();
+          if (!res.ok || data.status !== 'ok') {
+            errBox.textContent = data.message || 'Failed';
+            errBox.style.display = 'block';
+            return;
+          }
+          closeWorkspaceModal();
+          await loadProjects();
+        } catch (err) {
+          errBox.textContent = err.message;
+          errBox.style.display = 'block';
+        }
+      });
+
+      document.getElementById('wsModal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('wsName').focus(), 50);
+    }
+
+    function closeWorkspaceModal() {
+      document.getElementById('wsModal').classList.add('hidden');
+    }
+
+    function confirmDeleteWorkspace(workspaceId) {
+      const w = workspaces.find(x => x.id === workspaceId);
+      if (!w) return;
+      const projectsHere = projects.filter(p => (p.workspace || 'uncategorized') === workspaceId);
+      const msg = projectsHere.length > 0
+        ? `Delete workspace "${w.name}"?\n\n${projectsHere.length} project(s) will be moved to "Uncategorized".`
+        : `Delete workspace "${w.name}"?`;
+      if (!confirm(msg)) return;
+      deleteWorkspace(workspaceId);
+    }
+
+    async function deleteWorkspace(workspaceId) {
+      try {
+        const res = await fetch(`/api/workspaces/${encodeURIComponent(workspaceId)}`, {
+          method: 'DELETE',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ reassignTo: 'uncategorized' }),
+        });
+        const data = await res.json();
+        if (!res.ok || data.status !== 'ok') {
+          alert('Failed to delete: ' + (data.message || 'unknown error'));
+          return;
+        }
+        await loadProjects();
+      } catch (err) {
+        alert('Failed to delete: ' + err.message);
+      }
+    }
+
+    function renderProjectList() {
+      const list = document.getElementById('projectList');
+      const useGroups = workspaces.length > 0;
+
+      if (!useGroups) {
+        list.innerHTML = projects.map(p => `
+          <li class="project-item ${currentProject?.id === p.id ? 'active' : ''}"
+              onclick="selectProject('${p.id}')">
+            <span class="project-item-name">${escapeHtml(p.title)}</span>
+            <span class="project-item-count">${projectSlideCount(p)}</span>
+          </li>
+        `).join('');
+        return;
+      }
+
+      const groups = groupProjectsByWorkspace();
+      const collapsed = loadCollapsedSet();
+
+      list.innerHTML = groups.map(g => {
+        const w = g.workspace;
+        const isCollapsed = collapsed.has(w.id);
+        const items = g.projects.map(p => `
+          <li class="project-item ${currentProject?.id === p.id ? 'active' : ''}"
+              onclick="selectProject('${p.id}')">
+            <span class="project-item-name">${escapeHtml(p.title)}</span>
+            <span class="project-item-count">${projectSlideCount(p)}</span>
+            <button class="row-action-btn" title="More actions"
+              onclick="event.stopPropagation(); openProjectMenu(event, '${p.id}')">⋯</button>
+          </li>
+        `).join('') || `<li class="workspace-projects-empty">(empty)</li>`;
+
+        const isEmpty = g.projects.length === 0;
+        const wsActionBtn = w.system
+          ? ''
+          : `<button class="row-action-btn" title="Workspace actions"
+               onclick="event.stopPropagation(); openWorkspaceMenu(event, '${w.id}')">⋯</button>`;
+        return `
+          <li class="workspace-group ${isCollapsed ? 'collapsed' : ''} ${isEmpty ? 'is-empty' : ''}" data-workspace-id="${w.id}">
+            <div class="workspace-header" onclick="toggleWorkspaceCollapsed('${w.id}')">
+              <span class="workspace-caret">▾</span>
+              <span class="workspace-color-dot" style="background:${w.color || '#6b7280'}"></span>
+              <span class="workspace-name">${escapeHtml(w.name)}</span>
+              <span class="workspace-count">${g.projects.length}</span>
+              ${wsActionBtn}
+            </div>
+            <ul class="workspace-projects">${items}</ul>
+          </li>
+        `;
+      }).join('');
+    }
+
+    function selectProject(projectId) {
+      currentProject = projects.find(p => p.id === projectId);
+      if (!currentProject) return;
+      const initial = pickInitialModuleAndVersion(currentProject);
+      currentModule = initial.module;
+      currentVersion = initial.version;
+      renderProjectList();
+      renderContent();
+      updateHash();
+    }
+
+    function selectModule(moduleId) {
+      if (!currentProject || !isMultiModuleType(currentProject.type)) return;
+      const mod = (currentProject.modules || []).find(m => m.id === moduleId);
+      if (!mod) return;
+      currentModule = mod;
+      const latestName = mod.latest;
+      currentVersion = mod.versions.find(v => v.name === latestName) || mod.versions[0];
+      renderContent();
+      updateHash();
+    }
+
+    function selectVersion(versionId) {
+      if (currentProject && isMultiModuleType(currentProject.type) && currentModule) {
+        const v = currentModule.versions.find(v => v.id === versionId || v.name === versionId);
+        if (v) currentVersion = v;
+      } else if (currentProject) {
+        const v = currentProject.versions.find(v => v.id === versionId);
+        if (v) currentVersion = v;
+      }
+      renderContent();
+      updateHash();
+    }
+
+    function renderModuleVersionTabs() {
+      const isMultiModule = isMultiModuleType(currentProject.type) && Array.isArray(currentProject.modules) && currentProject.modules.length > 0;
+
+      if (!isMultiModule) {
+        return `
+          <div class="version-tabs">
+            ${currentProject.versions.map(v => `
+              <button class="version-tab ${v.id === currentVersion.id ? 'active' : ''}"
+                      onclick="selectVersion('${v.id}')">
+                ${v.id}
+              </button>
+            `).join('')}
+            ${renderActionsRight()}
+          </div>
+        `;
+      }
+
+      const moduleChips = currentProject.modules.map(m => `
+        <button class="module-tab ${currentModule && m.id === currentModule.id ? 'active' : ''}"
+                onclick="selectModule('${m.id}')"
+                title="${(m.title || m.id).replace(/"/g, '&quot;')}">
+          ${m.title || m.id}
+          <span class="version-count">${m.versions.length}</span>
+        </button>
+      `).join('');
+
+      const versionChips = (currentModule ? currentModule.versions : []).map(v => {
+        const isLatest = currentModule.latest === v.name;
+        return `
+          <button class="version-tab ${v.id === currentVersion.id ? 'active' : ''} ${isLatest ? 'latest' : ''}"
+                  onclick="selectVersion('${v.id}')">
+            ${v.name}
+          </button>
+        `;
+      }).join('');
+
+      return `
+        <div class="module-tabs">
+          <span class="module-tabs-label">Modules</span>
+          ${moduleChips}
+        </div>
+        <div class="version-tabs-row">
+          <span class="version-tabs-label">Versions${currentModule ? ' · ' + (currentModule.title || currentModule.id) : ''}</span>
+          ${versionChips}
+          ${renderActionsRight()}
+        </div>
+      `;
+    }
+
+    function renderActionsRight() {
+      const v = currentVersion;
+      const editorUrl = buildEditorUrl();
+      return `
+        <div style="margin-left:auto; display:flex; gap:8px; align-items:center;">
+          ${editorUrl ? `<a href="${editorUrl}" class="btn btn-primary" style="text-decoration:none;">✏️ Open Editor</a>` : ''}
+          <button class="btn" onclick="exportPDF()" id="exportPdfBtn">📄 Export PDF</button>
+          ${v && v.hasPptx ? `
+            <a href="${v.pptxPath}" class="btn btn-primary" style="text-decoration:none;">
+              ⬇️ Download PPTX
+            </a>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function buildEditorUrl() {
+      if (!currentProject || !currentVersion) return '';
+      const projectId = encodeURIComponent(currentProject.id);
+      const versionName = encodeURIComponent(currentVersion.name || currentVersion.id);
+      if (isMultiModuleType(currentProject.type) && currentModule) {
+        return `/edit/${projectId}/${encodeURIComponent(currentModule.id)}/${versionName}`;
+      }
+      return `/edit/${projectId}/${versionName}`;
+    }
+
+    function renderContent() {
+      if (!currentProject || !currentVersion) return;
+
+      const content = document.getElementById('content');
+      const meta = currentVersion.metadata || {};
+
+      content.innerHTML = `
+        <div class="project-header">
+          <h2 class="project-title">${currentProject.title}</h2>
+          <div class="project-meta">
+            <span>${meta.author || 'Red Hat Korea'}</span>
+            <span>${currentVersion.slides.length} slides</span>
+            ${isMultiModuleType(currentProject.type) && currentModule ? `<span>Module: ${currentModule.title || currentModule.id}</span>` : ''}
+            ${meta.status ? `<span>Status: ${meta.status}</span>` : ''}
+            ${meta.updated ? `<span>Updated: ${meta.updated}</span>` : ''}
+          </div>
+          ${renderModuleVersionTabs()}
+        </div>
+
+        <div class="slides-grid">
+          ${currentVersion.slides.map((slide, idx) => `
+            <div class="slide-card" onclick="openSlide(${idx})">
+              <div class="slide-preview">
+                <iframe src="${slide.path}" loading="lazy"></iframe>
+              </div>
+              <div class="slide-info">
+                <div class="slide-number">Slide ${idx + 1}</div>
+                <div class="slide-name">${slide.name}</div>
+                <button class="slide-delete-btn" title="Delete slide" onclick="event.stopPropagation(); deleteSlideFromGrid('${slide.path}', '${slide.name}')">🗑</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      requestAnimationFrame(() => {
+        document.querySelectorAll('.slide-preview').forEach(preview => {
+          const iframe = preview.querySelector('iframe');
+          if (iframe) {
+            const scale = preview.clientWidth / 960;
+            iframe.style.transform = 'scale(' + scale + ')';
+          }
+        });
+      });
+    }
+
+    // ── Slide modal ──
+    async function deleteSlideFromGrid(slidePath, slideName) {
+      if (!confirm('슬라이드를 삭제하시겠습니까?\n\n' + slideName + '\n\n이 작업은 되돌릴 수 없습니다.')) return;
+      try {
+        const res = await fetch('/api/delete-slide', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ path: slidePath.replace(/^\//, '') })
+        });
+        const data = await res.json();
+        if (data.status === 'ok') {
+          currentVersion.slides = currentVersion.slides.filter(s => s.path !== slidePath);
+          renderSlides();
+        } else {
+          alert('삭제 실패: ' + data.message);
+        }
+      } catch(e) {
+        alert('삭제 실패: ' + e.message);
+      }
+    }
+
+    function openSlide(index) {
+      // Guard against losing unsaved edits when navigating
+      if (editMode && hasUnsavedChanges) {
+        if (!confirm('저장되지 않은 변경사항이 있습니다. 계속하시겠습니까?')) return;
+        hasUnsavedChanges = false;
+      }
+      if (editMode) clearSelection();
+
+      currentSlideIndex = index;
+      const slide = currentVersion.slides[index];
+
+      document.getElementById('modalTitle').textContent = `Slide ${index + 1}: ${slide.name}`;
+      document.getElementById('modalInfo').textContent =
+        `${currentProject.title} / ${currentVersion.id} / ${slide.file}`;
+      document.getElementById('modal').classList.add('active');
+
+      const frame = document.getElementById('modalFrame');
+      frame.onload = () => {
+        if (editMode) {
+          clearSelection();
+          initEditHandlers(frame);
+          addDangerZone(frame);
+        }
+      };
+      frame.src = slide.path;
+
+      updateNavButtons();
+      document.body.style.overflow = 'hidden';
+      updateHash();
+    }
+
+    function closeModal() {
+      if (editMode && hasUnsavedChanges) {
+        if (!confirm('저장되지 않은 변경사항이 있습니다. 닫으시겠습니까?')) return;
+      }
+      if (editMode) deactivateEditMode();
+
+      document.getElementById('modal').classList.remove('active');
+      document.getElementById('modalFrame').src = 'about:blank';
+      document.body.style.overflow = '';
+      updateHash();
+    }
+
+    function updateNavButtons() {
+      document.getElementById('prevSlide').disabled = currentSlideIndex === 0;
+      document.getElementById('nextSlide').disabled = currentSlideIndex === currentVersion.slides.length - 1;
+    }
+
+    document.getElementById('prevSlide').onclick = () => {
+      if (currentSlideIndex > 0) openSlide(currentSlideIndex - 1);
+    };
+
+    document.getElementById('nextSlide').onclick = () => {
+      if (currentSlideIndex < currentVersion.slides.length - 1) openSlide(currentSlideIndex + 1);
+    };
+
+    function openInNewTab() {
+      const slide = currentVersion.slides[currentSlideIndex];
+      window.open(slide.path, '_blank');
+    }
+
+    function toggleFullscreen() {
+      const modal = document.querySelector('.modal');
+      if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+        if (modal.requestFullscreen) {
+          modal.requestFullscreen();
+        } else if (modal.webkitRequestFullscreen) {
+          modal.webkitRequestFullscreen();
+        }
+      } else {
+        if (document.exitFullscreen) {
+          document.exitFullscreen();
+        } else if (document.webkitExitFullscreen) {
+          document.webkitExitFullscreen();
+        }
+      }
+    }
+
+    // Dynamically scale iframe to fit fullscreen
+    document.addEventListener('fullscreenchange', handleFullscreenScale);
+    document.addEventListener('webkitfullscreenchange', handleFullscreenScale);
+
+    function handleFullscreenScale() {
+      const iframe = document.getElementById('modalFrame');
+      if (!iframe) return;
+
+      if (document.fullscreenElement || document.webkitFullscreenElement) {
+        // Entering fullscreen — header/footer hidden, full screen available
+        const availW = window.innerWidth;
+        const availH = window.innerHeight;
+        const slideW = 960;  // 720pt in px
+        const slideH = 540;  // 405pt in px
+        const scale = Math.min(availW / slideW, availH / slideH) * 0.98;
+        iframe.style.transform = 'scale(' + scale + ')';
+        iframe.style.transformOrigin = 'center center';
+      } else {
+        // Exiting fullscreen — reset scale
+        iframe.style.transform = '';
+        iframe.style.transformOrigin = '';
+      }
+    }
+
+    // ── PDF Export ──
+    async function exportPDF() {
+      const btn = document.getElementById('exportPdfBtn');
+      if (!btn) return;
+      btn.textContent = '⏳ Generating...';
+      btn.disabled = true;
+      try {
+        const res = await fetch('/api/export-pdf', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ projectId: currentProject.id, versionId: currentVersion.id })
+        });
+        if (!res.ok) {
+          const errData = await res.json().catch(() => ({}));
+          throw new Error(errData.message || res.statusText);
+        }
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${currentProject.id}-${currentVersion.id}.pdf`;
+        a.click();
+        URL.revokeObjectURL(url);
+      } catch(e) {
+        alert('PDF export failed: ' + e.message);
+      } finally {
+        btn.textContent = '📄 Export PDF';
+        btn.disabled = false;
+      }
+    }
+
+    // ── Edit Mode ──
+    let commentMode = false;
+    const commentRequests = new Map();
+    let commentReqSeq = 0;
+
+    function commentIframe() {
+      return document.getElementById('modalFrame');
+    }
+
+    function postToOverlay(payload) {
+      const iframe = commentIframe();
+      if (!iframe || !iframe.contentWindow) return;
+      try { iframe.contentWindow.postMessage(payload, '*'); } catch (_) {}
+    }
+
+    function requestCommentList() {
+      const reqId = 'r' + (++commentReqSeq);
+      return new Promise((resolve) => {
+        commentRequests.set(reqId, resolve);
+        postToOverlay({ type: 'rh-comment-list', reqId });
+        setTimeout(() => {
+          if (commentRequests.has(reqId)) { commentRequests.delete(reqId); resolve([]); }
+        }, 1500);
+      });
+    }
+
+    async function refreshComments() {
+      const list = await requestCommentList();
+      renderComments(list);
+    }
+
+    function renderComments(list) {
+      const panel = document.getElementById('commentPanel');
+      const count = document.getElementById('commentCount');
+      const ul = document.getElementById('commentList');
+      if (!panel || !ul || !count) return;
+      count.textContent = String(list.length);
+      if (list.length === 0) {
+        ul.innerHTML = '<div class="comment-empty">아직 코멘트가 없습니다. 슬라이드 요소를 클릭해서 추가하세요.</div>';
+        return;
+      }
+      ul.innerHTML = '';
+      list.forEach((c, idx) => {
+        const item = document.createElement('div');
+        item.className = 'comment-item';
+        item.innerHTML = `
+          <div class="comment-item-badge">${idx + 1}</div>
+          <div class="comment-item-body">
+            <div class="comment-item-target">${escapeHtml(c.target || '')}</div>
+            <div class="comment-item-note">${escapeHtml(c.note || '')}</div>
+            <div class="comment-item-meta">${escapeHtml(c.id)} · ${escapeHtml((c.ts || '').replace('T',' ').slice(0,16))}</div>
+          </div>
+          <button class="comment-item-delete" title="Delete comment" data-id="${escapeHtml(c.id)}">×</button>
+        `;
+        item.querySelector('.comment-item-delete').addEventListener('click', () => deleteCommentById(c.id));
+        ul.appendChild(item);
+      });
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, (ch) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    }
+
+    function deleteCommentById(id) {
+      if (!confirm('코멘트 ' + id + ' 삭제?')) return;
+      const reqId = 'r' + (++commentReqSeq);
+      postToOverlay({ type: 'rh-comment-delete', reqId, id });
+    }
+
+    function toggleCommentMode() {
+      if (editMode) {
+        alert('Edit Mode를 먼저 종료해주세요.');
+        return;
+      }
+      if (commentMode) {
+        commentMode = false;
+        document.getElementById('commentModeBtn').classList.remove('active');
+        document.getElementById('commentPanel').style.display = 'none';
+        postToOverlay({ type: 'rh-comment-mode-off' });
+      } else {
+        commentMode = true;
+        document.getElementById('commentModeBtn').classList.add('active');
+        document.getElementById('commentPanel').style.display = '';
+        postToOverlay({ type: 'rh-comment-mode-on' });
+        refreshComments();
+      }
+    }
+
+    window.addEventListener('message', (e) => {
+      if (!e.data || typeof e.data !== 'object') return;
+      const { type, reqId } = e.data;
+      if (type === 'rh-comment-overlay-ready') {
+        if (Array.isArray(e.data.comments)) renderComments(e.data.comments);
+        return;
+      }
+      if (reqId && commentRequests.has(reqId)) {
+        const resolve = commentRequests.get(reqId);
+        commentRequests.delete(reqId);
+        if (type === 'rh-comment-list-result') resolve(e.data.comments || []);
+      }
+    });
+
+    function toggleEditMode() {
+      if (commentMode) {
+        alert('Comment Mode를 먼저 종료해주세요.');
+        return;
+      }
+      if (editMode) {
+        if (hasUnsavedChanges) {
+          if (!confirm('저장되지 않은 변경사항이 있습니다. Edit Mode를 종료하시겠습니까?')) return;
+        }
+        deactivateEditMode();
+      } else {
+        activateEditMode();
+      }
+    }
+
+    function activateEditMode() {
+      editMode = true;
+      document.getElementById('editModeBtn').classList.add('active');
+      document.getElementById('editToolbar').style.display = 'flex';
+      document.getElementById('saveBtn').style.display = '';
+      document.getElementById('resetBtn').style.display = '';
+      document.querySelector('.modal-body').style.overflow = 'hidden';
+
+      const iframe = document.getElementById('modalFrame');
+      try {
+        if (iframe.contentDocument && iframe.contentDocument.body && iframe.src !== 'about:blank') {
+          initEditHandlers(iframe);
+          addDangerZone(iframe);
+        }
+      } catch(e) {}
+    }
+
+    function deactivateEditMode() {
+      editMode = false;
+      hasUnsavedChanges = false;
+      clearSelection();
+
+      document.getElementById('editModeBtn').classList.remove('active');
+      document.getElementById('editToolbar').style.display = 'none';
+      document.getElementById('saveBtn').style.display = 'none';
+      document.getElementById('resetBtn').style.display = 'none';
+      document.querySelector('.modal-body').style.overflow = 'auto';
+
+      const iframe = document.getElementById('modalFrame');
+      removeEditHandlers(iframe);
+      removeDangerZone(iframe);
+    }
+
+    function initEditHandlers(iframe) {
+      try {
+        const doc = iframe.contentDocument;
+        if (!doc || !doc.body) return;
+
+        // Remove any previous handler
+        if (doc._editClickHandler) {
+          doc.removeEventListener('click', doc._editClickHandler, true);
+        }
+
+        doc._editClickHandler = (e) => {
+          if (e.target && e.target.dataset && e.target.dataset.resizeHandle) return;
+          e.stopPropagation();
+
+          if (e.metaKey || e.ctrlKey) {
+            const allEls = Array.from(doc.elementsFromPoint(e.clientX, e.clientY))
+              .filter(el => !el.dataset || !el.dataset.resizeHandle);
+            if (selectedEl && allEls.length > 1) {
+              const idx = allEls.indexOf(selectedEl);
+              const nextEl = (idx >= 0 && idx < allEls.length - 1) ? allEls[idx + 1] : allEls[0];
+              if (nextEl && nextEl !== doc.documentElement && nextEl.tagName !== 'HTML' && nextEl.tagName !== 'BODY') {
+                clearSelection();
+                selectElement(nextEl);
+                return;
+              }
+            }
+          }
+
+          clearSelection();
+          selectElement(e.target);
+        };
+
+        doc.addEventListener('click', doc._editClickHandler, true);
+
+        if (doc._editKeyHandler) {
+          doc.removeEventListener('keydown', doc._editKeyHandler);
+        }
+        doc._editKeyHandler = (e) => {
+          if (!editMode || !selectedEl) return;
+
+          const arrows = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'];
+          if (arrows.includes(e.key)) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+
+            const step = e.shiftKey ? 10 : 1;
+            const isHorizontal = (e.key === 'ArrowLeft' || e.key === 'ArrowRight');
+            const isPositive = (e.key === 'ArrowRight' || e.key === 'ArrowDown');
+            const cs = doc.defaultView.getComputedStyle(selectedEl);
+            const isAbsolute = cs.position === 'absolute';
+
+            if (isHorizontal) {
+              if (isAbsolute) {
+                const cur = parseFloat(cs.left) || 0;
+                selectedEl.style.left = (cur + (isPositive ? step : -step)) + 'px';
+              } else {
+                const cur = parseFloat(cs.marginLeft) || 0;
+                selectedEl.style.marginLeft = (cur + (isPositive ? step : -step)) + 'px';
+              }
+            } else {
+              if (isAbsolute) {
+                const cur = parseFloat(cs.top) || 0;
+                selectedEl.style.top = (cur + (isPositive ? step : -step)) + 'px';
+              } else {
+                const cur = parseFloat(cs.marginTop) || 0;
+                selectedEl.style.marginTop = (cur + (isPositive ? step : -step)) + 'px';
+              }
+            }
+            hasUnsavedChanges = true;
+            repositionHandles();
+            checkOverflow();
+            return;
+          }
+
+          if (e.key === 'Delete' || e.key === 'Backspace') {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            const tag = selectedEl.tagName.toLowerCase();
+            const cls = selectedEl.className ? '.' + String(selectedEl.className).split(' ')[0] : '';
+            if (confirm('선택한 요소를 삭제하시겠습니까?\n\n<' + tag + cls + '>')) {
+              removeResizeHandles();
+              selectedEl.parentNode.removeChild(selectedEl);
+              selectedEl = null;
+              hasUnsavedChanges = true;
+              const pp = document.getElementById('propPanel');
+              if (pp) pp.style.display = 'none';
+            }
+          }
+        };
+        doc.addEventListener('keydown', doc._editKeyHandler, true);
+      } catch(e) {
+        console.warn('initEditHandlers error:', e);
+      }
+    }
+
+    function removeEditHandlers(iframe) {
+      try {
+        const doc = iframe.contentDocument;
+        if (!doc) return;
+        if (doc._editClickHandler) {
+          doc.removeEventListener('click', doc._editClickHandler, true);
+          doc._editClickHandler = null;
+        }
+        if (doc._editKeyHandler) {
+          doc.removeEventListener('keydown', doc._editKeyHandler, true);
+          doc._editKeyHandler = null;
+        }
+      } catch(e) {}
+    }
+
+    // ── Element selection ──
+    function selectElement(el) {
+      if (!el || el === document.getElementById('modalFrame').contentDocument.documentElement) return;
+      if (!el.tagName || el.tagName === 'HTML') return;
+
+      selectedEl = el;
+      el.style.outline = '2px solid #0066cc';
+      el.style.outlineOffset = '2px';
+
+      const iframeWin = document.getElementById('modalFrame').contentWindow || window;
+      const parentDisplay = el.parentElement
+        ? iframeWin.getComputedStyle(el.parentElement).display
+        : 'block';
+      const isFlexChild = parentDisplay === 'flex' || parentDisplay === 'grid';
+
+      if (!isFlexChild) {
+        enableDrag(el);
+      } else {
+        showFlexLabel(el);
+      }
+
+      addResizeHandles(el);
+      updateColorSwatchActive(null);
+      updatePropertyPanel();
+    }
+
+    function clearSelection() {
+      if (selectedEl) {
+        selectedEl.style.outline = '';
+        selectedEl.style.outlineOffset = '';
+        disableDrag(selectedEl);
+        selectedEl = null;
+      }
+      hideFlexLabel();
+      removeResizeHandles();
+      document.getElementById('propPanel').classList.remove('visible');
+      document.getElementById('overflowWarning').classList.remove('visible');
+    }
+
+    function showFlexLabel(el) {}
+    function hideFlexLabel() {
+      if (flexLabelEl && flexLabelEl.parentNode) {
+        flexLabelEl.parentNode.removeChild(flexLabelEl);
+      }
+      flexLabelEl = null;
+    }
+
+    // ── Drag (absolute elements) ──
+    function enableDrag(el) {
+      try {
+        const doc = document.getElementById('modalFrame').contentDocument;
+        if (!doc) return;
+
+        el._dragMouseDown = (e) => {
+          if (e.target && e.target.dataset && e.target.dataset.resizeHandle) return;
+          e.preventDefault();
+          e.stopPropagation();
+
+          const startMouseX = e.clientX;
+          const startMouseY = e.clientY;
+          const rect = el.getBoundingClientRect();
+          const docRect = doc.documentElement.getBoundingClientRect();
+
+          const startElemLeft = rect.left - docRect.left;
+          const startElemTop  = rect.top  - docRect.top;
+
+          // Force absolute positioning
+          el.style.position = 'absolute';
+          el.style.left = startElemLeft + 'px';
+          el.style.top  = startElemTop  + 'px';
+
+          const onMouseMove = (ev) => {
+            const dx = ev.clientX - startMouseX;
+            const dy = ev.clientY - startMouseY;
+
+            let newLeft = startElemLeft + dx;
+            let newTop  = startElemTop  + dy;
+
+            // Boundary: 0 ~ 960px (720pt) × 0 ~ 540px (405pt)
+            const slideW = docRect.width  || 960;
+            const slideH = docRect.height || 540;
+            newLeft = Math.max(0, Math.min(slideW - el.offsetWidth,  newLeft));
+            newTop  = Math.max(0, Math.min(slideH - el.offsetHeight, newTop));
+
+            el.style.left = newLeft + 'px';
+            el.style.top  = newTop  + 'px';
+
+            hasUnsavedChanges = true;
+            repositionHandles();
+            checkOverflow();
+          };
+
+          const onMouseUp = () => {
+            doc.removeEventListener('mousemove', onMouseMove);
+            doc.removeEventListener('mouseup',   onMouseUp);
+          };
+
+          doc.addEventListener('mousemove', onMouseMove);
+          doc.addEventListener('mouseup',   onMouseUp);
+        };
+
+        el.addEventListener('mousedown', el._dragMouseDown);
+      } catch(e) {}
+    }
+
+    function disableDrag(el) {
+      if (el && el._dragMouseDown) {
+        el.removeEventListener('mousedown', el._dragMouseDown);
+        el._dragMouseDown = null;
+      }
+    }
+
+    // ── Resize handles ──
+    function addResizeHandles(el) {
+      removeResizeHandles();
+      try {
+        const doc = document.getElementById('modalFrame').contentDocument;
+        if (!doc) return;
+
+        const handleDefs = [
+          { x: 'left',   y: 'top',    cursor: 'nw-resize', dx: -1, dy: -1 },
+          { x: 'center', y: 'top',    cursor: 'n-resize',  dx:  0, dy: -1 },
+          { x: 'right',  y: 'top',    cursor: 'ne-resize', dx:  1, dy: -1 },
+          { x: 'right',  y: 'center', cursor: 'e-resize',  dx:  1, dy:  0 },
+          { x: 'right',  y: 'bottom', cursor: 'se-resize', dx:  1, dy:  1 },
+          { x: 'center', y: 'bottom', cursor: 's-resize',  dx:  0, dy:  1 },
+          { x: 'left',   y: 'bottom', cursor: 'sw-resize', dx: -1, dy:  1 },
+          { x: 'left',   y: 'center', cursor: 'w-resize',  dx: -1, dy:  0 },
+        ];
+
+        handleDefs.forEach(hd => {
+          const handle = doc.createElement('div');
+          handle.dataset.resizeHandle = '1';
+          handle.style.cssText = [
+            'position:fixed', 'width:8px', 'height:8px',
+            'background:#0066cc', 'border:1px solid white',
+            'border-radius:1px', 'z-index:99999', `cursor:${hd.cursor}`,
+            'pointer-events:auto'
+          ].join(';');
+
+          doc.body.appendChild(handle);
+          resizeHandles.push({ el: handle, hd });
+
+          handle.addEventListener('mousedown', (e) => {
+            e.stopPropagation();
+            e.preventDefault();
+
+            const startX = e.clientX;
+            const startY = e.clientY;
+            const rect   = el.getBoundingClientRect();
+            const docRect = doc.documentElement.getBoundingClientRect();
+
+            const startW    = rect.width;
+            const startH    = rect.height;
+            const startLeft = rect.left - docRect.left;
+            const startTop  = rect.top  - docRect.top;
+
+            const iwin = doc.defaultView || window;
+            if (iwin.getComputedStyle(el).position !== 'absolute') {
+              el.style.position = 'absolute';
+              el.style.left = startLeft + 'px';
+              el.style.top  = startTop  + 'px';
+            }
+
+            const onMouseMove = (ev) => {
+              const dxRaw = ev.clientX - startX;
+              const dyRaw = ev.clientY - startY;
+
+              let newW    = startW;
+              let newH    = startH;
+              let newLeft = startLeft;
+              let newTop  = startTop;
+
+              if (hd.dx ===  1) { newW = Math.max(20, startW + dxRaw); }
+              if (hd.dx === -1) { newW = Math.max(20, startW - dxRaw); newLeft = startLeft + (startW - newW); }
+              if (hd.dy ===  1) { newH = Math.max(20, startH + dyRaw); }
+              if (hd.dy === -1) { newH = Math.max(20, startH - dyRaw); newTop  = startTop  + (startH - newH); }
+
+              el.style.width  = newW    + 'px';
+              el.style.height = newH    + 'px';
+              el.style.left   = newLeft + 'px';
+              el.style.top    = newTop  + 'px';
+
+              hasUnsavedChanges = true;
+              repositionHandles();
+              checkOverflow();
+            };
+
+            const onMouseUp = () => {
+              doc.removeEventListener('mousemove', onMouseMove);
+              doc.removeEventListener('mouseup',   onMouseUp);
+            };
+
+            doc.addEventListener('mousemove', onMouseMove);
+            doc.addEventListener('mouseup',   onMouseUp);
+          });
+        });
+
+        repositionHandles();
+      } catch(e) {}
+    }
+
+    function repositionHandles() {
+      if (!selectedEl || resizeHandles.length === 0) return;
+      try {
+        const rect = selectedEl.getBoundingClientRect();
+        const xPos = {
+          left:   rect.left - 4,
+          center: rect.left + rect.width  / 2 - 4,
+          right:  rect.left + rect.width  - 4,
+        };
+        const yPos = {
+          top:    rect.top  - 4,
+          center: rect.top  + rect.height / 2 - 4,
+          bottom: rect.top  + rect.height - 4,
+        };
+        resizeHandles.forEach(({ el: handle, hd }) => {
+          handle.style.left = xPos[hd.x] + 'px';
+          handle.style.top  = yPos[hd.y] + 'px';
+        });
+      } catch(e) {}
+    }
+
+    function removeResizeHandles() {
+      resizeHandles.forEach(({ el }) => {
+        try { if (el.parentNode) el.parentNode.removeChild(el); } catch(e) {}
+      });
+      resizeHandles = [];
+    }
+
+    // ── Background color & visibility ──
+    function changeBackground(color) {
+      if (!selectedEl) { alert('먼저 슬라이드에서 요소를 클릭해 선택하세요.'); return; }
+      selectedEl.style.backgroundColor = color;
+      hasUnsavedChanges = true;
+      updateColorSwatchActive(color);
+    }
+
+    function updateColorSwatchActive(color) {
+      document.querySelectorAll('.color-swatch').forEach(s => {
+        s.classList.toggle('active', !!color && s.dataset.color === color);
+      });
+    }
+
+    function toggleVisibility() {
+      if (!selectedEl) { alert('먼저 슬라이드에서 요소를 클릭해 선택하세요.'); return; }
+      const current = selectedEl.style.visibility;
+      selectedEl.style.visibility = (current === 'hidden') ? 'visible' : 'hidden';
+      hasUnsavedChanges = true;
+    }
+
+    // ── Property Panel ──
+    function updatePropertyPanel() {
+      if (!selectedEl) {
+        document.getElementById('propPanel').classList.remove('visible');
+        return;
+      }
+      try {
+        const doc = document.getElementById('modalFrame').contentDocument;
+        const iwin = doc.defaultView || window;
+        const cs = iwin.getComputedStyle(selectedEl);
+
+        const tag = selectedEl.tagName.toLowerCase();
+        const rawCls = (typeof selectedEl.className === 'string' ? selectedEl.className : '').trim();
+        const cls = rawCls ? '.' + rawCls.split(/\s+/).slice(0,2).join('.') : '';
+        document.getElementById('propTag').textContent = (tag + cls).substring(0, 35);
+        document.getElementById('propType').textContent = cs.position || 'static';
+
+        const fsPx = parseFloat(cs.fontSize) || 16;
+        const fsPt = Math.round(fsPx * 0.75);
+        document.getElementById('propFontSize').textContent = fsPt + 'pt';
+
+        const brRaw = selectedEl.style.borderRadius || cs.borderRadius || '0';
+        const brPx = parseFloat(brRaw) || 0;
+        const brPt = Math.round(brPx * 0.75);
+        document.getElementById('propBorderRadius').value = Math.min(20, brPt);
+        document.getElementById('propBorderRadiusVal').textContent = Math.min(20, brPt) + 'pt';
+
+        const rawZ = selectedEl.style.zIndex || cs.zIndex;
+        const zVal = (rawZ === 'auto' || rawZ === '' || rawZ === undefined) ? 0 : (parseInt(rawZ) || 0);
+        document.getElementById('propZIndex').textContent = zVal;
+
+        const currentColor = selectedEl.style.color || '';
+        updateTextColorSwatchActive(currentColor);
+
+        document.getElementById('propPanel').classList.add('visible');
+        checkOverflow();
+      } catch(e) {}
+    }
+
+    function updateTextColorSwatchActive(color) {
+      document.querySelectorAll('.text-color-swatch').forEach(s => {
+        s.classList.toggle('active', !!color && s.dataset.tc && s.dataset.tc.toLowerCase() === color.toLowerCase());
+      });
+    }
+
+    function changeFontSize(delta) {
+      if (!selectedEl) return;
+      try {
+        const doc = document.getElementById('modalFrame').contentDocument;
+        const iwin = doc.defaultView || window;
+        const cs = iwin.getComputedStyle(selectedEl);
+        const fsPx = parseFloat(cs.fontSize) || 16;
+        const fsPt = Math.round(fsPx * 0.75);
+        const newPt = Math.max(6, fsPt + delta);
+        selectedEl.style.fontSize = newPt + 'pt';
+        document.getElementById('propFontSize').textContent = newPt + 'pt';
+        hasUnsavedChanges = true;
+        checkOverflow();
+      } catch(e) {}
+    }
+
+    function changeTextColor(color) {
+      if (!selectedEl) return;
+      selectedEl.style.color = color;
+      hasUnsavedChanges = true;
+      updateTextColorSwatchActive(color);
+    }
+
+    function changeBorderRadius(val) {
+      if (!selectedEl) return;
+      selectedEl.style.borderRadius = val + 'pt';
+      document.getElementById('propBorderRadiusVal').textContent = val + 'pt';
+      hasUnsavedChanges = true;
+    }
+
+    function changeZIndex(delta) {
+      if (!selectedEl) return;
+      try {
+        const doc = document.getElementById('modalFrame').contentDocument;
+        const iwin = doc.defaultView || window;
+        const cs = iwin.getComputedStyle(selectedEl);
+        const rawZ = selectedEl.style.zIndex || cs.zIndex;
+        const currentZ = (rawZ === 'auto' || rawZ === '' || rawZ === undefined) ? 0 : (parseInt(rawZ) || 0);
+        const newZ = Math.max(0, Math.min(100, currentZ + delta));
+        if (cs.position === 'static') {
+          selectedEl.style.position = 'relative';
+        }
+        selectedEl.style.zIndex = newZ;
+        document.getElementById('propZIndex').textContent = newZ;
+        hasUnsavedChanges = true;
+      } catch(e) {}
+    }
+
+    function checkOverflow() {
+      const warning = document.getElementById('overflowWarning');
+      if (!warning) return;
+      if (!selectedEl) { warning.classList.remove('visible'); return; }
+      try {
+        const rect = selectedEl.getBoundingClientRect();
+        const dangerThreshold = 540 - 48;
+        if (rect.bottom > dangerThreshold) {
+          warning.classList.add('visible');
+          selectedEl.style.outline = '2px solid #ee0000';
+        } else {
+          warning.classList.remove('visible');
+          if (selectedEl.style.outline.includes('#ee0000')) {
+            selectedEl.style.outline = '2px solid #0066cc';
+          }
+        }
+      } catch(e) {}
+    }
+
+    // ── Danger Zone overlay ──
+    function addDangerZone(iframe) {
+      try {
+        const doc = iframe.contentDocument;
+        if (!doc || !doc.body) return;
+        removeDangerZone(iframe);
+        dangerZoneEl = doc.createElement('div');
+        dangerZoneEl.id = '__dangerZone__';
+        dangerZoneEl.style.cssText = 'position:absolute;bottom:0;left:0;right:0;height:48px;background:rgba(238,0,0,0.08);border-top:1px dashed rgba(238,0,0,0.3);pointer-events:none;z-index:99998;';
+        doc.body.appendChild(dangerZoneEl);
+      } catch(e) {}
+    }
+
+    function removeDangerZone(iframe) {
+      try {
+        const doc = iframe.contentDocument;
+        if (!doc) return;
+        const existing = doc.getElementById('__dangerZone__');
+        if (existing && existing.parentNode) existing.parentNode.removeChild(existing);
+        dangerZoneEl = null;
+      } catch(e) {}
+    }
+
+    // ── Save / Reset ──
+    async function saveSlide() {
+      const iframe = document.getElementById('modalFrame');
+      const slide  = currentVersion.slides[currentSlideIndex];
+      const slidePath = slide.path.replace(/^\//, ''); // strip leading /
+
+      try {
+        // ── Clean editor artifacts before saving ──
+        const doc = iframe.contentDocument;
+
+        // 1. Remove resize handles (JS array + any remaining in DOM)
+        removeResizeHandles();
+        doc.querySelectorAll('[data-resize-handle]').forEach(el => el.parentNode.removeChild(el));
+
+        // 2. Remove danger zone overlay
+        const dz = doc.getElementById('__dangerZone__');
+        if (dz) dz.parentNode.removeChild(dz);
+
+        // 3. Remove editor badges/notifications + any injected elements with __ prefix IDs
+        doc.querySelectorAll('[id^="__editor"], [id^="__danger"]').forEach(el => el.parentNode.removeChild(el));
+
+        // 4. Remove ALL outline/outlineOffset/cursor from every element in the document
+        doc.querySelectorAll('*').forEach(el => {
+          if (el.style.outline) el.style.outline = '';
+          if (el.style.outlineOffset) el.style.outlineOffset = '';
+          if (el.style.cursor === 'move' || el.style.cursor === 'pointer') el.style.cursor = '';
+        });
+
+        // 5. Clean up empty style attributes
+        doc.querySelectorAll('[style=""]').forEach(el => el.removeAttribute('style'));
+
+        const content = iframe.contentDocument.documentElement.outerHTML;
+
+        // 7. Restore editor UI after extracting HTML
+        if (selectedEl) {
+          selectedEl.style.outline = '2px solid #0066cc';
+          selectedEl.style.outlineOffset = '2px';
+        }
+        if (editMode) {
+          // Re-inject danger zone
+          dangerZoneEl = doc.createElement('div');
+          dangerZoneEl.id = '__dangerZone__';
+          dangerZoneEl.style.cssText = 'position:absolute;bottom:0;left:0;right:0;height:48px;background:rgba(238,0,0,0.08);border-top:1px dashed rgba(238,0,0,0.3);pointer-events:none;z-index:99998;';
+          doc.body.appendChild(dangerZoneEl);
+        }
+        const res  = await fetch('/api/save-slide', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ path: slidePath, content })
+        });
+        const data = await res.json();
+        if (data.status === 'ok') {
+          hasUnsavedChanges = false;
+          alert('✅ Saved! Backup: ' + (data.backup || ''));
+        } else {
+          alert('Save failed: ' + data.message);
+        }
+      } catch(e) {
+        alert('Save failed: ' + e.message);
+      }
+    }
+
+    async function resetSlide() {
+      if (!confirm('백업 파일로 초기화하시겠습니까? 현재 편집 내용은 사라집니다.')) return;
+
+      const slide     = currentVersion.slides[currentSlideIndex];
+      const slidePath = slide.path.replace(/^\//, '');
+
+      try {
+        const res  = await fetch('/api/reset-slide', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ path: slidePath })
+        });
+        const data = await res.json();
+        if (data.status === 'ok') {
+          hasUnsavedChanges = false;
+          clearSelection();
+          // Reload iframe
+          const frame = document.getElementById('modalFrame');
+          frame.onload = () => {
+            if (editMode) {
+              initEditHandlers(frame);
+              addDangerZone(frame);
+            }
+          };
+          frame.src = slide.path;
+          alert('↩ Reset to backup successfully.');
+        } else {
+          alert('Reset failed: ' + data.message);
+        }
+      } catch(e) {
+        alert('Reset failed: ' + e.message);
+      }
+    }
+
+    // ── Keyboard shortcuts ──
+    document.addEventListener('keydown', (e) => {
+      if (!document.getElementById('modal').classList.contains('active')) return;
+
+      // Edit mode: arrow keys move selected element, Delete removes it
+      if (editMode && selectedEl) {
+        const step = e.shiftKey ? 10 : 1; // Shift = 10pt jump
+        const isAbsolute = window.getComputedStyle(selectedEl).position === 'absolute';
+
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          if (isAbsolute) {
+            const cur = parseFloat(selectedEl.style.left) || selectedEl.offsetLeft;
+            selectedEl.style.left = Math.max(0, cur - step) + 'pt';
+          } else {
+            const cur = parseFloat(selectedEl.style.marginLeft) || 0;
+            selectedEl.style.marginLeft = (cur - step) + 'pt';
+          }
+          hasUnsavedChanges = true;
+          repositionHandles();
+          checkOverflow(selectedEl);
+          return;
+        }
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          if (isAbsolute) {
+            const cur = parseFloat(selectedEl.style.left) || selectedEl.offsetLeft;
+            selectedEl.style.left = (cur + step) + 'pt';
+          } else {
+            const cur = parseFloat(selectedEl.style.marginLeft) || 0;
+            selectedEl.style.marginLeft = (cur + step) + 'pt';
+          }
+          hasUnsavedChanges = true;
+          repositionHandles();
+          checkOverflow(selectedEl);
+          return;
+        }
+        if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          if (isAbsolute) {
+            const cur = parseFloat(selectedEl.style.top) || selectedEl.offsetTop;
+            selectedEl.style.top = Math.max(0, cur - step) + 'pt';
+          } else {
+            const cur = parseFloat(selectedEl.style.marginTop) || 0;
+            selectedEl.style.marginTop = (cur - step) + 'pt';
+          }
+          hasUnsavedChanges = true;
+          repositionHandles();
+          checkOverflow(selectedEl);
+          return;
+        }
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          if (isAbsolute) {
+            const cur = parseFloat(selectedEl.style.top) || selectedEl.offsetTop;
+            selectedEl.style.top = (cur + step) + 'pt';
+          } else {
+            const cur = parseFloat(selectedEl.style.marginTop) || 0;
+            selectedEl.style.marginTop = (cur + step) + 'pt';
+          }
+          hasUnsavedChanges = true;
+          repositionHandles();
+          checkOverflow(selectedEl);
+          return;
+        }
+
+        // Delete / Backspace — remove selected element
+        if (e.key === 'Delete' || e.key === 'Backspace') {
+          e.preventDefault();
+          const tag = selectedEl.tagName.toLowerCase();
+          const cls = selectedEl.className ? '.' + selectedEl.className.split(' ')[0] : '';
+          if (confirm('선택한 요소를 삭제하시겠습니까?\n\n<' + tag + cls + '>')) {
+            removeResizeHandles();
+            selectedEl.parentNode.removeChild(selectedEl);
+            selectedEl = null;
+            hasUnsavedChanges = true;
+            // Hide property panel
+            const pp = document.getElementById('propPanel');
+            if (pp) pp.style.display = 'none';
+          }
+          return;
+        }
+      }
+
+      // Normal mode shortcuts
+      if (e.key === 'Escape') closeModal();
+      if (!editMode) {
+        if (e.key === 'ArrowLeft')  document.getElementById('prevSlide').click();
+        if (e.key === 'ArrowRight') document.getElementById('nextSlide').click();
+      }
+      if (e.key === 'f' || e.key === 'F') toggleFullscreen();
+    });
+
+    document.getElementById('modal').addEventListener('click', (e) => {
+      if (e.target.id === 'modal') closeModal();
+    });
+
+    loadProjects();
+  </script>
+</body>
+</html>

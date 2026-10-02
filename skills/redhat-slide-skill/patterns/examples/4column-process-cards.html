@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100;300;400;500;700;900&display=swap');
+
+:root {
+  --primary: #ee0000;
+  --text: #151515;
+  --text-light: #666666;
+  --card-bg: #f8f8f8;
+  --border: #e0e0e0;
+}
+
+html { background: #ffffff; }
+
+body {
+  width: 720pt;
+  height: 405pt;
+  margin: 0;
+  padding: 22pt 25pt;
+  font-family: 'Noto Sans KR', sans-serif;
+  box-sizing: border-box;
+  background: #ffffff;
+}
+
+/* 헤더 섹션 */
+.header {
+  margin-bottom: 12pt;
+}
+
+.main-title {
+  font-size: 24pt;
+  font-weight: 900;
+  color: var(--primary);
+  margin-bottom: 4pt;
+}
+
+.subtitle {
+  font-size: 11pt;
+  font-weight: 400;
+  color: var(--text-light);
+  margin-bottom: 10pt;
+}
+
+/* 설명 리스트 */
+.desc-list {
+  margin-bottom: 14pt;
+}
+
+.desc-item {
+  font-size: 10pt;
+  color: var(--text);
+  line-height: 1.6;
+  padding-left: 12pt;
+  position: relative;
+  margin-bottom: 3pt;
+}
+
+.desc-item::before {
+  content: "●";
+  position: absolute;
+  left: 0;
+  color: var(--text);
+  font-size: 6pt;
+  top: 3pt;
+}
+
+/* 4열 카드 컨테이너 */
+.cards-container {
+  display: flex;
+  gap: 8pt;
+  align-items: stretch;
+}
+
+/* 개별 카드 */
+.card {
+  flex: 1;
+  background: var(--card-bg);
+  border-radius: 6pt;
+  padding: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-left: 3pt solid var(--primary);
+}
+
+/* 카드 상단 (번호 원) */
+.card-header {
+  position: relative;
+  padding: 16pt 12pt 10pt 12pt;
+  text-align: center;
+}
+
+.step-number {
+  position: absolute;
+  top: -10pt;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 22pt;
+  height: 22pt;
+  background: var(--primary);
+  color: #ffffff;
+  border-radius: 50%;
+  font-size: 11pt;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 아이콘 */
+.card-icon {
+  font-size: 20pt;
+  color: var(--primary);
+  margin-bottom: 8pt;
+  margin-top: 6pt;
+}
+
+/* 카드 제목 */
+.card-title-en {
+  font-size: 11pt;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 2pt;
+}
+
+.card-title-kr {
+  font-size: 9pt;
+  font-weight: 400;
+  color: var(--text-light);
+  margin-bottom: 10pt;
+}
+
+/* 카드 콘텐츠 */
+.card-content {
+  padding: 0 10pt 12pt 10pt;
+  flex: 1;
+}
+
+.check-item {
+  font-size: 8.5pt;
+  color: var(--text);
+  line-height: 1.5;
+  margin-bottom: 6pt;
+  padding-left: 14pt;
+  position: relative;
+}
+
+.check-item::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 9pt;
+}
+
+/* 화살표 (카드 사이) */
+.arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #cccccc;
+  font-size: 16pt;
+  font-weight: 300;
+  padding: 0 2pt;
+}
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="main-title">워크숍 주요 아젠다</div>
+    <div class="subtitle">일별 주요 세션 구성 예식 및 핵심 산출물</div>
+  </div>
+
+  <div class="desc-list">
+    <div class="desc-item">프로세스 매핑부터 아이디어 구체화, 우선순위 결정까지 단계별 워크숍 흐름을 통해 실행 가능한 Use Case 도출</div>
+    <div class="desc-item">참여자 투표와 Impact/Effort 기반 평가로 Quick Win 및 핵심 Top Use Case를 합의·확정</div>
+  </div>
+
+  <div class="cards-container">
+    <div class="card">
+      <div class="card-header">
+        <div class="step-number">1</div>
+        <div class="card-icon">⚙</div>
+        <div class="card-title-en">Process Mapping</div>
+        <div class="card-title-kr">프로세스 매핑</div>
+      </div>
+      <div class="card-content">
+        <div class="check-item">현재 업무 프로세스 단계별 가시화</div>
+        <div class="check-item">Pain Point 및 병목 구간 분석</div>
+        <div class="check-item">자동화/Agent 적용 기회 지점 식별</div>
+      </div>
+    </div>
+
+    <div class="arrow">›</div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="step-number">2</div>
+        <div class="card-icon">📊</div>
+        <div class="card-title-en">Vote &amp; Shortlist</div>
+        <div class="card-title-kr">투표 및 후보 압축</div>
+      </div>
+      <div class="card-content">
+        <div class="check-item">참여자 전원 Dot Voting 실시</div>
+        <div class="check-item">상위 후보군 선정 (10개 내외)</div>
+        <div class="check-item">유사 아이디어 그룹핑 및 정리</div>
+      </div>
+    </div>
+
+    <div class="arrow">›</div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="step-number">3</div>
+        <div class="card-icon">✂</div>
+        <div class="card-title-en">Crazy 8s</div>
+        <div class="card-title-kr">아이디어 스케치</div>
+      </div>
+      <div class="card-content">
+        <div class="check-item">Top 3 후보 대상 아이디어 스케치</div>
+        <div class="check-item">구체적인 해결 방안 시각화</div>
+        <div class="check-item">발표, 피드백 수렴 및 아이디어 통합</div>
+      </div>
+    </div>
+
+    <div class="arrow">›</div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="step-number">4</div>
+        <div class="card-icon">📈</div>
+        <div class="card-title-en">Prioritization</div>
+        <div class="card-title-kr">우선순위 확정</div>
+      </div>
+      <div class="card-content">
+        <div class="check-item">Impact/Effort 매트릭스 매핑</div>
+        <div class="check-item">비즈니스 가치 vs 실현 가능성 평가</div>
+        <div class="check-item">Quick Win 식별 및 최종 Top 3-5 확정</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

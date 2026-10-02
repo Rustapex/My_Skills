@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap');
+
+:root {
+  --primary: #ee0000;
+  --text: #151515;
+  --text-secondary: #4d4d4d;
+  --background: #ffffff;
+  --border: #e0e0e0;
+  --highlight-bg: #fff8f8;
+}
+
+html { background: var(--background); }
+
+body {
+  width: 720pt;
+  height: 405pt;
+  margin: 0;
+  padding: 20pt 25pt 40pt 25pt;
+  font-family: 'Noto Sans KR', sans-serif;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+.schedule-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 7pt;
+  flex: 1;
+}
+
+.schedule-table th {
+  background: var(--background);
+  color: var(--text);
+  font-weight: 700;
+  font-size: 8pt;
+  padding: 8pt 6pt;
+  border-bottom: 2pt solid var(--primary);
+  text-align: left;
+}
+
+.schedule-table th:first-child { width: 55pt; }
+.schedule-table th:nth-child(2) { width: 50pt; }
+.schedule-table th:nth-child(3) { width: 280pt; }
+.schedule-table th:nth-child(4) { width: 120pt; text-align: center; }
+.schedule-table th:nth-child(5) { width: 100pt; }
+
+.schedule-table td {
+  padding: 6pt;
+  border-bottom: 1pt solid var(--border);
+  vertical-align: top;
+}
+
+.week-cell {
+  font-weight: 700;
+  font-size: 8pt;
+  color: var(--primary);
+  border-left: 3pt solid var(--primary);
+}
+
+.day-cell {
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.activity-title {
+  font-weight: 700;
+  font-size: 8pt;
+  color: var(--text);
+  margin: 0 0 3pt 0;
+}
+
+.activity-items {
+  margin: 0;
+  padding-left: 10pt;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.touchpoint-cell {
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+.deliverable-cell {
+  color: var(--text-secondary);
+}
+
+.deliverable-cell ul {
+  margin: 0;
+  padding-left: 10pt;
+  line-height: 1.5;
+}
+
+.highlight-row td {
+  background: var(--highlight-bg);
+}
+
+.highlight-row .activity-title {
+  color: var(--primary);
+}
+
+.highlight-row .deliverable-cell {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.milestones {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12pt;
+  padding-top: 10pt;
+  border-top: 1pt solid var(--border);
+}
+
+.milestone {
+  display: flex;
+  align-items: center;
+  gap: 8pt;
+}
+
+.milestone-badge {
+  width: 28pt;
+  height: 28pt;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9pt;
+  font-weight: 700;
+}
+
+.milestone-badge.w1 { background: var(--primary); }
+.milestone-badge.w2 { background: #666; }
+.milestone-badge.w3 { background: #333; }
+
+.milestone-badge p {
+  color: white;
+  margin: 0;
+}
+
+.milestone-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.milestone-label {
+  font-size: 7pt;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.milestone-title {
+  font-size: 9pt;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0;
+}
+</style>
+</head>
+<body>
+  <table class="schedule-table">
+    <thead>
+      <tr>
+        <th><p>Week</p></th>
+        <th><p>Day</p></th>
+        <th><p>주요 활동 (Key Activities)</p></th>
+        <th><p>고객 참여 포인트</p></th>
+        <th><p>주요 산출물</p></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="week-cell" rowspan="2"><p>W1준비</p></td>
+        <td class="day-cell"><p>Day 1-3</p></td>
+        <td>
+          <p class="activity-title">현황 분석 및 사전 미팅</p>
+          <ul class="activity-items">
+            <li>목표/범위 협의</li>
+            <li>익명 내부 설문 및 사전 자료 수집</li>
+          </ul>
+        </td>
+        <td class="touchpoint-cell"><p>설문 응답 / 자료 제공</p></td>
+        <td class="deliverable-cell">
+          <ul>
+            <li>프로젝트 헌장</li>
+            <li>설문 결과 요약</li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <td class="day-cell"><p>Day 4-5</p></td>
+        <td>
+          <p class="activity-title">워크숍 상세 기획</p>
+          <ul class="activity-items">
+            <li>워크숍 참석자(R&R) 확정</li>
+            <li>세션 스코핑 및 아젠다 확정</li>
+          </ul>
+        </td>
+        <td class="touchpoint-cell"><p>참석자/아젠다 승인</p></td>
+        <td class="deliverable-cell">
+          <ul>
+            <li>워크숍 아젠다</li>
+            <li>참석자 명단</li>
+          </ul>
+        </td>
+      </tr>
+      <tr class="highlight-row">
+        <td class="week-cell" rowspan="2"><p>W2워크숍</p></td>
+        <td class="day-cell"><p>Day 1-3</p></td>
+        <td>
+          <p class="activity-title">CORE 3일 집중 워크숍 (Workshop) • 프로세스 매핑 & Use Case 발굴 • 우선순위 확정 및 Top 후보 합의</p>
+        </td>
+        <td class="touchpoint-cell"><p>핵심 관계자 전일 참석</p></td>
+        <td class="deliverable-cell">
+          <ul>
+            <li>프로세스 맵</li>
+            <li>우선순위 매트릭스</li>
+            <li>Top Use Case 후보</li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <td class="day-cell"><p>Day 4-5</p></td>
+        <td>
+          <p class="activity-title">결과 정리 및 캔버스 작성</p>
+          <ul class="activity-items">
+            <li>워크숍 산출물 디지털화</li>
+            <li>Top Use Case 캔버스 초안 작성</li>
+          </ul>
+        </td>
+        <td class="touchpoint-cell"><p>(선택) 중간 피드백</p></td>
+        <td class="deliverable-cell">
+          <ul>
+            <li>Top Use Case 캔버스</li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <td class="week-cell" rowspan="2"><p>W3분석/보고</p></td>
+        <td class="day-cell"><p>Day 1-4</p></td>
+        <td>
+          <p class="activity-title">상세 분석 및 로드맵 수립</p>
+          <ul class="activity-items">
+            <li>AI Readiness 진단 결과 분석</li>
+            <li>Top3 High-level 설계 및 1년 로드맵</li>
+          </ul>
+        </td>
+        <td class="touchpoint-cell"><p>중간 리뷰 참석</p></td>
+        <td class="deliverable-cell">
+          <ul>
+            <li>Top3 설계 문서</li>
+            <li>실행 로드맵</li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <td class="day-cell"><p>Day 5</p></td>
+        <td>
+          <p class="activity-title">최종 결과 보고 (Final Report)</p>
+          <ul class="activity-items">
+            <li>최종 발표 및 의사결정 지원</li>
+            <li>Next Action (Incubating) 합의</li>
+          </ul>
+        </td>
+        <td class="touchpoint-cell"><p>최종 보고 및 의사결정</p></td>
+        <td class="deliverable-cell">
+          <ul>
+            <li>최종 결과 보고서</li>
+            <li>Next Action 합의안</li>
+          </ul>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="milestones">
+    <div class="milestone">
+      <div class="milestone-badge w1"><p>W1</p></div>
+      <div class="milestone-text">
+        <p class="milestone-label">WEEK 1 END</p>
+        <p class="milestone-title">워크숍 준비 완료</p>
+      </div>
+    </div>
+    <div class="milestone">
+      <div class="milestone-badge w2"><p>W2</p></div>
+      <div class="milestone-text">
+        <p class="milestone-label">WEEK 2 END</p>
+        <p class="milestone-title">Use Case 우선순위 합의</p>
+      </div>
+    </div>
+    <div class="milestone">
+      <div class="milestone-badge w3"><p>W3</p></div>
+      <div class="milestone-text">
+        <p class="milestone-label">WEEK 3 END</p>
+        <p class="milestone-title">1년 실행 로드맵 확정</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,1662 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Slide Editor</title>
+<style>
+  :root {
+    --bg: #0e0e0e;
+    --panel: #1a1a1a;
+    --panel-2: #232323;
+    --border: #2a2a2a;
+    --border-strong: #3a3a3a;
+    --text: #f5f5f5;
+    --text-muted: #888;
+    --text-dim: #5a5a5a;
+    --accent: #ee0000;
+    --accent-soft: #ff4444;
+    --success: #3e8635;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Noto Sans KR", "Pretendard", system-ui, -apple-system, sans-serif;
+    font-size: 13px;
+    overflow: hidden;
+    display: grid;
+    grid-template-rows: 56px 1fr;
+    grid-template-columns: 260px 1fr;
+    grid-template-areas: "topbar topbar" "sidebar canvas";
+  }
+
+  .topbar {
+    grid-area: topbar;
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    gap: 12px;
+  }
+  .topbar-left, .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .topbar-center {
+    flex: 1;
+    text-align: center;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--text);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .topbar-center .project-meta {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 400;
+    margin-left: 8px;
+  }
+
+  .back-link {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 18px;
+    padding: 4px 10px;
+    border-radius: 4px;
+  }
+  .back-link:hover { background: var(--panel-2); color: var(--text); }
+
+  .tab-group {
+    display: flex;
+    background: var(--bg);
+    border: 1px solid var(--border-strong);
+    border-radius: 6px;
+    padding: 2px;
+    gap: 2px;
+  }
+  .tab-btn {
+    padding: 5px 14px;
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 4px;
+  }
+  .tab-btn.active {
+    background: var(--accent);
+    color: #fff;
+  }
+
+  .action-btn {
+    padding: 6px 12px;
+    background: var(--panel-2);
+    border: 1px solid var(--border-strong);
+    color: var(--text);
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .action-btn:hover { background: var(--border-strong); }
+  .action-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .action-btn.present {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .action-btn.present:hover { background: var(--accent-soft); }
+
+  .sidebar {
+    grid-area: sidebar;
+    background: var(--panel);
+    border-right: 1px solid var(--border);
+    overflow-y: auto;
+    padding: 14px 12px 80px;
+  }
+  .sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 4px 10px;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .sidebar-list { display: flex; flex-direction: column; gap: 10px; }
+  .thumb-item {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    cursor: pointer;
+    border-radius: 6px;
+    padding: 4px;
+    transition: background 0.1s;
+  }
+  .thumb-item:hover { background: var(--panel-2); }
+  .thumb-item.active {
+    background: rgba(238, 0, 0, 0.10);
+    box-shadow: inset 3px 0 0 var(--accent);
+  }
+  .thumb-num {
+    flex: 0 0 24px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-align: right;
+    padding-top: 4px;
+    font-family: ui-monospace, "SF Mono", monospace;
+  }
+  .thumb-item.active .thumb-num { color: var(--accent); }
+  .thumb-frame {
+    flex: 1;
+    aspect-ratio: 16 / 9;
+    background: #000;
+    border: 1px solid var(--border-strong);
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+  }
+  .thumb-item.active .thumb-frame {
+    border-color: var(--accent);
+  }
+  .thumb-frame iframe {
+    width: 960px;
+    height: 540px;
+    border: 0;
+    transform-origin: top left;
+    pointer-events: none;
+  }
+
+  .canvas-area {
+    grid-area: canvas;
+    background: #050505;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .canvas-frame {
+    background: #000;
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4);
+    aspect-ratio: 720 / 405;
+    width: min(95%, calc((100vh - 56px - 100px) * 720 / 405));
+    max-height: calc(100vh - 56px - 80px);
+    overflow: hidden;
+    position: relative;
+  }
+  .canvas-frame iframe {
+    width: 960px;
+    height: 540px;
+    border: 0;
+    transform-origin: top left;
+  }
+
+  .canvas-status {
+    position: absolute;
+    bottom: 16px;
+    left: 24px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    color: var(--text-muted);
+    font-size: 11px;
+    font-family: ui-monospace, "SF Mono", monospace;
+  }
+  .canvas-status .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--success);
+  }
+
+  body.present-mode {
+    grid-template-rows: 0 1fr;
+    grid-template-columns: 0 1fr;
+  }
+  body.present-mode .topbar,
+  body.present-mode .sidebar,
+  body.present-mode .comment-fab,
+  body.present-mode .comment-panel-fab,
+  body.present-mode .canvas-status { display: none !important; }
+  body.present-mode .canvas-area {
+    padding: 0;
+    background: #000;
+  }
+  body.present-mode .canvas-frame {
+    width: min(100vw, calc(100vh * 16 / 9));
+    max-height: 100vh;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  body.present-mode .present-hint {
+    position: fixed;
+    bottom: 16px;
+    right: 16px;
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 11px;
+    font-family: ui-monospace, monospace;
+    pointer-events: none;
+    animation: presentHintFade 4s forwards;
+  }
+  @keyframes presentHintFade {
+    0%, 60% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+
+  .comment-fab {
+    position: fixed;
+    bottom: 20px;
+    right: 24px;
+    background: var(--panel);
+    border: 1px solid var(--border-strong);
+    color: var(--text);
+    padding: 10px 16px;
+    border-radius: 999px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .comment-fab:hover { background: var(--panel-2); }
+  .comment-fab.has-comments { border-color: var(--accent); color: var(--accent-soft); }
+  .comment-fab .count-badge {
+    background: var(--accent);
+    color: #fff;
+    min-width: 20px;
+    height: 20px;
+    border-radius: 10px;
+    padding: 0 6px;
+    font-size: 11px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .comment-panel-fab {
+    position: fixed;
+    right: 24px;
+    bottom: 70px;
+    width: 380px;
+    max-height: 60vh;
+    background: var(--panel);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .comment-panel-fab.open { display: flex; }
+  .comment-panel-fab-header {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .comment-panel-fab-title { font-weight: 700; font-size: 13px; }
+  .comment-panel-fab-hint {
+    padding: 8px 14px;
+    background: var(--panel-2);
+    font-size: 11px;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border);
+  }
+  .comment-panel-fab-hint code {
+    background: var(--bg);
+    color: var(--accent-soft);
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-family: ui-monospace, monospace;
+  }
+  .comment-panel-fab-list { padding: 8px; overflow-y: auto; flex: 1; }
+  .comment-row {
+    display: flex;
+    gap: 10px;
+    padding: 8px;
+    border-bottom: 1px solid var(--border);
+    align-items: flex-start;
+  }
+  .comment-row:last-child { border-bottom: 0; }
+  .comment-row-badge {
+    flex: 0 0 22px;
+    height: 22px;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .comment-row-body { flex: 1; min-width: 0; }
+  .comment-row-target {
+    font-family: ui-monospace, monospace;
+    font-size: 10px;
+    color: var(--text-muted);
+  }
+  .comment-row-note {
+    font-size: 12px;
+    color: var(--text);
+    margin: 2px 0;
+    word-break: break-word;
+  }
+  .comment-row-meta { font-size: 10px; color: var(--text-dim); }
+  .comment-row-delete {
+    background: transparent;
+    border: 1px solid var(--border-strong);
+    color: var(--text-muted);
+    width: 22px;
+    height: 22px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+  }
+  .comment-row-delete:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .comment-empty {
+    padding: 24px 16px;
+    text-align: center;
+    color: var(--text-dim);
+    font-size: 12px;
+  }
+
+  .toast {
+    position: fixed;
+    top: 70px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--panel);
+    border: 1px solid var(--border-strong);
+    color: var(--text);
+    padding: 10px 18px;
+    border-radius: 6px;
+    z-index: 9999;
+    font-size: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+  }
+
+  .assets-drawer {
+    position: fixed;
+    top: 56px;
+    right: 0;
+    width: 420px;
+    height: calc(100vh - 56px);
+    background: var(--panel);
+    border-left: 1px solid var(--border-strong);
+    transform: translateX(100%);
+    transition: transform 0.18s ease-out;
+    display: flex;
+    flex-direction: column;
+    z-index: 100;
+  }
+  .assets-drawer.open { transform: translateX(0); }
+  .assets-drawer-header {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .assets-drawer-title { font-weight: 700; font-size: 14px; }
+  .assets-drawer-close {
+    background: transparent;
+    border: 1px solid var(--border-strong);
+    color: var(--text-muted);
+    width: 26px;
+    height: 26px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+  }
+  .assets-drawer-close:hover { background: var(--panel-2); color: var(--text); }
+
+  .assets-drop-zone {
+    margin: 12px 16px;
+    border: 2px dashed var(--border-strong);
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .assets-drop-zone:hover, .assets-drop-zone.dragover {
+    border-color: var(--accent);
+    background: rgba(238, 0, 0, 0.05);
+    color: var(--text);
+  }
+  .assets-drop-zone input { display: none; }
+
+  .assets-toolbar {
+    display: flex;
+    gap: 6px;
+    padding: 0 16px 8px;
+  }
+  .assets-toolbar .action-btn { flex: 1; justify-content: center; padding: 6px 8px; }
+
+  .assets-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 4px 16px 16px;
+  }
+  .asset-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .asset-row:last-child { border-bottom: 0; }
+  .asset-thumb {
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    color: var(--text-muted);
+  }
+  .asset-thumb img { width: 100%; height: 100%; object-fit: contain; }
+  .asset-body { flex: 1; min-width: 0; }
+  .asset-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text);
+    word-break: break-all;
+    margin-bottom: 2px;
+  }
+  .asset-name input {
+    background: var(--bg);
+    border: 1px solid var(--accent);
+    color: var(--text);
+    padding: 2px 6px;
+    font-size: 12px;
+    border-radius: 3px;
+    width: 100%;
+    font-family: inherit;
+  }
+  .asset-meta {
+    font-size: 10px;
+    color: var(--text-dim);
+    font-family: ui-monospace, monospace;
+  }
+  .asset-actions {
+    display: flex;
+    gap: 4px;
+  }
+  .asset-actions button {
+    background: transparent;
+    border: 1px solid var(--border-strong);
+    color: var(--text-muted);
+    width: 24px;
+    height: 24px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+  }
+  .asset-actions button:hover { background: var(--panel-2); color: var(--text); }
+  .asset-actions .delete:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .asset-empty {
+    padding: 32px 16px;
+    text-align: center;
+    color: var(--text-dim);
+    font-size: 12px;
+  }
+
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 200;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal-dialog {
+    background: var(--panel);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    width: min(520px, 90vw);
+    max-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .modal-dialog-header {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .modal-dialog-body { padding: 14px 16px; overflow-y: auto; flex: 1; }
+  .svgl-search-input {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border-strong);
+    color: var(--text);
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-family: inherit;
+    margin-bottom: 12px;
+  }
+  .svgl-search-input:focus { outline: none; border-color: var(--accent); }
+  .svgl-results {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .svgl-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px 8px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.1s;
+  }
+  .svgl-card:hover { border-color: var(--accent); background: var(--panel-2); }
+  .svgl-card-icon {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .svgl-card-icon img, .svgl-card-icon svg { max-width: 100%; max-height: 100%; }
+  .svgl-card-title {
+    font-size: 11px;
+    color: var(--text);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .svgl-card { position: relative; }
+  .svgl-card-source {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    font-size: 9px;
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+  }
+  .svgl-card-source.svgl { background: var(--panel-2); color: var(--text-muted); }
+  .svgl-card-source.si { background: rgba(238, 0, 0, 0.15); color: var(--accent-soft); }
+  .svgl-card.source-simple-icons .svgl-card-icon img { filter: invert(1); }
+  .svgl-empty, .svgl-loading {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: var(--text-dim);
+    font-size: 12px;
+    padding: 16px;
+  }
+
+  .unsplash-results {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .unsplash-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.1s;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .unsplash-card:hover { border-color: var(--accent); }
+  .unsplash-card-img {
+    aspect-ratio: 4 / 3;
+    background: var(--panel-2);
+    overflow: hidden;
+  }
+  .unsplash-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .unsplash-card-meta {
+    padding: 6px 8px;
+    font-size: 10px;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border);
+  }
+  .unsplash-card-meta strong { color: var(--text); font-weight: 600; }
+  .unsplash-card.loading { opacity: 0.5; pointer-events: none; }
+  .unsplash-empty, .unsplash-loading {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: var(--text-dim);
+    font-size: 12px;
+    padding: 24px;
+  }
+  .unsplash-attribution {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    font-size: 10px;
+    color: var(--text-dim);
+    text-align: center;
+  }
+  .unsplash-attribution a { color: var(--text-muted); }
+
+  .unsplash-source-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin: -4px 0 10px;
+    text-align: right;
+    font-family: ui-monospace, monospace;
+  }
+  .unsplash-source-label strong { color: var(--text); }
+  .unsplash-clear-btn {
+    background: transparent;
+    border: 1px solid var(--border-strong);
+    color: var(--text-muted);
+    padding: 1px 8px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 10px;
+    font-family: inherit;
+    margin-left: 6px;
+  }
+  .unsplash-clear-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  .unsplash-setup {
+    grid-column: 1 / -1;
+    padding: 8px 4px;
+  }
+  .unsplash-setup-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 10px;
+  }
+  .unsplash-setup-steps {
+    color: var(--text-muted);
+    font-size: 12px;
+    line-height: 1.7;
+    padding-left: 22px;
+    margin: 0 0 14px;
+  }
+  .unsplash-setup-steps li { margin-bottom: 4px; }
+  .unsplash-setup-steps a { color: var(--accent-soft); }
+  .unsplash-setup-steps strong { color: var(--text); }
+  .unsplash-setup-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .unsplash-setup-actions .action-btn { flex: 1; justify-content: center; }
+  .unsplash-setup-note {
+    margin-top: 14px;
+    padding: 10px 12px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 11px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+  .unsplash-setup-note strong { color: var(--text); }
+  .unsplash-setup-note code {
+    background: var(--panel-2);
+    padding: 1px 5px;
+    border-radius: 3px;
+    color: var(--accent-soft);
+    font-family: ui-monospace, monospace;
+  }
+
+  .loading {
+    grid-column: 1 / -1;
+    grid-row: 2 / 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    font-size: 14px;
+  }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a href="/" class="back-link" title="Back to Gallery">←</a>
+    </div>
+    <div class="topbar-center" id="projectTitle">Loading...</div>
+    <div class="topbar-right">
+      <button class="action-btn" id="assetsBtn" title="Manage assets (A)">📁 Assets</button>
+      <button class="action-btn" id="commentBtn" title="Toggle Comment Mode (C)">💬 Comment</button>
+      <button class="action-btn" id="editBtn" title="Edit (uses gallery editor)" onclick="openInGallery()">✏️ Edit</button>
+      <button class="action-btn" id="downloadBtn" title="Download PPTX">⤓ PPTX</button>
+      <button class="action-btn present" id="presentBtn" title="Present (F)">▶ Present</button>
+    </div>
+  </header>
+
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <span>Pages</span>
+      <span id="slideCount">0</span>
+    </div>
+    <div class="sidebar-list" id="thumbList"></div>
+  </aside>
+
+  <main class="canvas-area">
+    <div class="canvas-frame" id="canvasFrame">
+      <iframe id="canvasIframe" src="about:blank"></iframe>
+    </div>
+    <div class="canvas-status">
+      <span class="dot"></span>
+      <span id="statusText">ready</span>
+    </div>
+  </main>
+
+  <button class="comment-fab" id="commentFab" title="View comments">
+    💬 <span id="commentFabLabel">Comments</span>
+    <span class="count-badge" id="commentCountBadge">0</span>
+  </button>
+
+  <aside class="assets-drawer" id="assetsDrawer">
+    <div class="assets-drawer-header">
+      <div class="assets-drawer-title">📁 Assets <span id="assetsCount" style="color:var(--text-muted);font-weight:400">0</span></div>
+      <button class="assets-drawer-close" onclick="toggleAssetsDrawer(false)" title="Close">×</button>
+    </div>
+    <label class="assets-drop-zone" id="assetsDropZone">
+      <strong>📤 Click or drop files here</strong>
+      <div style="margin-top:4px;font-size:11px">png · jpg · svg · webp · gif · pdf · mp4 · max 10MB</div>
+      <input type="file" id="assetsFileInput" multiple accept=".png,.jpg,.jpeg,.gif,.svg,.webp,.bmp,.ico,.mp4,.webm,.pdf">
+    </label>
+    <div class="assets-toolbar">
+      <button class="action-btn" onclick="openSvglDialog()" style="flex:1.2">🔍 Logos</button>
+      <button class="action-btn" onclick="openUnsplashDialog()" style="flex:1.2">📷 Photos</button>
+      <button class="action-btn" onclick="refreshAssets()">↻</button>
+    </div>
+    <div class="assets-list" id="assetsList">
+      <div class="asset-empty">로딩 중...</div>
+    </div>
+  </aside>
+
+  <div class="modal-overlay" id="svglModal" onclick="if(event.target===this)closeSvglDialog()">
+    <div class="modal-dialog">
+      <div class="modal-dialog-header">
+        <strong>🔍 SVGL · Logo Search</strong>
+        <button class="assets-drawer-close" onclick="closeSvglDialog()">×</button>
+      </div>
+      <div class="modal-dialog-body">
+        <input type="text" class="svgl-search-input" id="svglQuery" placeholder="Search brand logos (e.g. react, github, openai)..." autocomplete="off">
+        <div class="svgl-results" id="svglResults">
+          <div class="svgl-empty">Type to search…</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="unsplashModal" onclick="if(event.target===this)closeUnsplashDialog()">
+    <div class="modal-dialog" style="width:min(720px,92vw)">
+      <div class="modal-dialog-header">
+        <strong>📷 Unsplash · Photo Search</strong>
+        <button class="assets-drawer-close" onclick="closeUnsplashDialog()">×</button>
+      </div>
+      <div class="modal-dialog-body">
+        <input type="text" class="svgl-search-input" id="unsplashQuery" placeholder="Search photos (e.g. mountain, office, abstract)..." autocomplete="off">
+        <div class="unsplash-source-label" id="unsplashSourceLabel" style="display:none"></div>
+        <div class="unsplash-results" id="unsplashResults">
+          <div class="unsplash-empty">Loading…</div>
+        </div>
+        <div class="unsplash-attribution">
+          Photos provided by <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> · attribution to photographer required when used
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="comment-panel-fab" id="commentPanel">
+    <div class="comment-panel-fab-header">
+      <span class="comment-panel-fab-title">Comments</span>
+      <button class="action-btn" onclick="toggleCommentPanel()" style="padding:2px 8px">×</button>
+    </div>
+    <div class="comment-panel-fab-hint">
+      에이전트에 <code>/apply-comments-redhat</code> 실행하여 적용
+    </div>
+    <div class="comment-panel-fab-list" id="commentListFab">
+      <div class="comment-empty">코멘트가 없습니다.</div>
+    </div>
+  </div>
+
+<script>
+  const state = {
+    project: null,
+    module: null,
+    version: null,
+    slides: [],
+    currentIdx: 0,
+    commentMode: false,
+    comments: [],
+    pendingReq: new Map(),
+    reqSeq: 0,
+  };
+
+  function parseEditorPath() {
+    const parts = location.pathname.replace(/^\/edit\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
+    return {
+      projectId: parts[0] || null,
+      a: parts[1] || null,
+      b: parts[2] || null,
+      c: parts[3] || null,
+    };
+  }
+
+  function buildEditorUrl(p) {
+    let path = '/edit/' + encodeURIComponent(p.projectId);
+    if (p.module) path += '/' + encodeURIComponent(p.module);
+    if (p.version) path += '/' + encodeURIComponent(p.version);
+    if (typeof p.slide === 'number') path += '/' + p.slide;
+    return path;
+  }
+
+  async function loadProjects() {
+    const res = await fetch('/api/projects');
+    const data = await res.json();
+    return data.projects || [];
+  }
+
+  function isMultiModule(project) {
+    return project.type === 'course' || project.type === 'workshop';
+  }
+
+  function resolveVersion(project, a, b) {
+    if (isMultiModule(project)) {
+      const module = (project.modules || []).find((m) => m.id === a);
+      if (!module) return null;
+      const versionName = b || module.latest || (module.versions[0] && module.versions[0].name);
+      const version = module.versions.find((v) => v.name === versionName);
+      return version ? { module, version } : null;
+    }
+    const version = (project.versions || []).find((v) => v.id === a || v.name === a) || project.versions[0];
+    return version ? { module: null, version } : null;
+  }
+
+  async function init() {
+    const parsed = parseEditorPath();
+    if (!parsed.projectId) {
+      showToast('No project specified. Use /edit/<project>/<version>');
+      document.getElementById('projectTitle').textContent = 'No project';
+      return;
+    }
+    const projects = await loadProjects();
+    const project = projects.find((p) => p.id === parsed.projectId);
+    if (!project) {
+      showToast('Project not found: ' + parsed.projectId);
+      return;
+    }
+    state.project = project;
+    let resolved, slideStr;
+    if (isMultiModule(project)) {
+      resolved = resolveVersion(project, parsed.a, parsed.b);
+      slideStr = parsed.c;
+    } else {
+      resolved = resolveVersion(project, parsed.a, null);
+      slideStr = parsed.b;
+    }
+    if (!resolved) {
+      showToast('Version not found');
+      return;
+    }
+    state.module = resolved.module;
+    state.version = resolved.version;
+    state.slides = resolved.version.slides || [];
+
+    renderTopbar();
+    renderThumbnails();
+
+    const startIdx = slideStr != null && /^\d+$/.test(slideStr) ? parseInt(slideStr, 10) : 0;
+    const safeIdx = startIdx >= 0 && startIdx < state.slides.length ? startIdx : 0;
+    setSlide(safeIdx);
+  }
+
+  function renderTopbar() {
+    const titleEl = document.getElementById('projectTitle');
+    const moduleLabel = state.module ? ' / ' + state.module.title : '';
+    const versionLabel = state.version.name || state.version.id;
+    titleEl.innerHTML = `${escapeHtml(state.project.title || state.project.id)}${escapeHtml(moduleLabel)}<span class="project-meta">${escapeHtml(versionLabel)}</span>`;
+    document.title = state.project.title + ' · Editor';
+    document.getElementById('slideCount').textContent = String(state.slides.length).padStart(2, '0');
+  }
+
+  function renderThumbnails() {
+    const list = document.getElementById('thumbList');
+    list.innerHTML = '';
+    state.slides.forEach((slide, idx) => {
+      const item = document.createElement('div');
+      item.className = 'thumb-item' + (idx === state.currentIdx ? ' active' : '');
+      item.dataset.idx = idx;
+      item.innerHTML = `
+        <div class="thumb-num">${String(idx + 1).padStart(2, '0')}</div>
+        <div class="thumb-frame">
+          <iframe src="${slide.path}" loading="lazy"></iframe>
+        </div>
+      `;
+      item.addEventListener('click', () => setSlide(idx));
+      list.appendChild(item);
+    });
+    scaleThumbnails();
+  }
+
+  function scaleThumbnails() {
+    requestAnimationFrame(() => {
+      document.querySelectorAll('.thumb-frame').forEach((f) => {
+        const iframe = f.querySelector('iframe');
+        if (!iframe) return;
+        const rect = f.getBoundingClientRect();
+        if (rect.width === 0) return;
+        const scale = rect.width / 960;
+        iframe.style.transform = `scale(${scale})`;
+      });
+    });
+  }
+
+  function setSlide(idx) {
+    if (idx < 0 || idx >= state.slides.length) return;
+    state.currentIdx = idx;
+    const slide = state.slides[idx];
+    const iframe = document.getElementById('canvasIframe');
+    iframe.src = slide.path;
+    document.querySelectorAll('.thumb-item').forEach((el) => {
+      el.classList.toggle('active', Number(el.dataset.idx) === idx);
+    });
+    const active = document.querySelector('.thumb-item.active');
+    if (active) active.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    document.getElementById('statusText').textContent = `${String(idx + 1).padStart(2, '0')}/${String(state.slides.length).padStart(2, '0')} · ${slide.name || slide.file}`;
+    state.comments = [];
+    updateCommentBadge();
+    history.replaceState(null, '', buildEditorUrl({
+      projectId: state.project.id,
+      module: state.module ? state.module.id : null,
+      version: state.version.name || state.version.id,
+      slide: idx,
+    }));
+    scaleCanvas();
+  }
+
+  function scaleCanvas() {
+    requestAnimationFrame(() => {
+      const frame = document.getElementById('canvasFrame');
+      const iframe = document.getElementById('canvasIframe');
+      const rect = frame.getBoundingClientRect();
+      const scale = rect.width / 960;
+      iframe.style.transform = `scale(${scale})`;
+    });
+  }
+
+  function postToCanvas(payload) {
+    const iframe = document.getElementById('canvasIframe');
+    if (!iframe || !iframe.contentWindow) return;
+    try { iframe.contentWindow.postMessage(payload, '*'); } catch (_) {}
+  }
+
+  function toggleCommentMode() {
+    state.commentMode = !state.commentMode;
+    document.getElementById('commentBtn').classList.toggle('active', state.commentMode);
+    postToCanvas({ type: state.commentMode ? 'rh-comment-mode-on' : 'rh-comment-mode-off' });
+    showToast(state.commentMode ? 'Comment Mode ON - 슬라이드 요소를 클릭' : 'Comment Mode OFF');
+    if (state.commentMode) toggleCommentPanel(true);
+  }
+
+  function toggleCommentPanel(forceOpen) {
+    const panel = document.getElementById('commentPanel');
+    if (forceOpen === true) panel.classList.add('open');
+    else if (forceOpen === false) panel.classList.remove('open');
+    else panel.classList.toggle('open');
+  }
+
+  function requestComments() {
+    const reqId = 'r' + (++state.reqSeq);
+    return new Promise((resolve) => {
+      state.pendingReq.set(reqId, resolve);
+      postToCanvas({ type: 'rh-comment-list', reqId });
+      setTimeout(() => {
+        if (state.pendingReq.has(reqId)) {
+          state.pendingReq.delete(reqId);
+          resolve([]);
+        }
+      }, 1500);
+    });
+  }
+
+  function renderComments() {
+    const list = document.getElementById('commentListFab');
+    if (state.comments.length === 0) {
+      list.innerHTML = '<div class="comment-empty">코멘트가 없습니다.<br><br>💬 Comment 버튼 누르고<br>슬라이드 요소를 클릭하세요</div>';
+    } else {
+      list.innerHTML = '';
+      state.comments.forEach((c, idx) => {
+        const row = document.createElement('div');
+        row.className = 'comment-row';
+        row.innerHTML = `
+          <div class="comment-row-badge">${idx + 1}</div>
+          <div class="comment-row-body">
+            <div class="comment-row-target">${escapeHtml(c.target || '')}</div>
+            <div class="comment-row-note">${escapeHtml(c.note || '')}</div>
+            <div class="comment-row-meta">${escapeHtml((c.ts || '').replace('T', ' ').slice(0, 16))}</div>
+          </div>
+          <button class="comment-row-delete" title="Delete">×</button>
+        `;
+        row.querySelector('.comment-row-delete').addEventListener('click', () => deleteComment(c.id));
+        list.appendChild(row);
+      });
+    }
+    updateCommentBadge();
+  }
+
+  function updateCommentBadge() {
+    const fab = document.getElementById('commentFab');
+    const badge = document.getElementById('commentCountBadge');
+    badge.textContent = String(state.comments.length);
+    fab.classList.toggle('has-comments', state.comments.length > 0);
+  }
+
+  function deleteComment(id) {
+    if (!confirm('Delete comment ' + id + '?')) return;
+    postToCanvas({ type: 'rh-comment-delete', id, reqId: 'd' + (++state.reqSeq) });
+  }
+
+  function openInGallery() {
+    const slide = state.slides[state.currentIdx];
+    if (slide) location.href = slide.path;
+  }
+
+  async function downloadPptx() {
+    const project = state.project.id;
+    const version = state.version.name || state.version.id;
+    const moduleSlug = state.module ? state.module.id : '';
+    const pptxPath = moduleSlug
+      ? `/projects/${project}/${moduleSlug}/${version}/slides.pptx`
+      : `/projects/${project}/${version}/slides.pptx`;
+    const res = await fetch(pptxPath, { method: 'HEAD' });
+    if (res.ok) {
+      location.href = pptxPath;
+    } else {
+      showToast('PPTX가 없습니다. 먼저 `npm run build`를 실행하세요');
+    }
+  }
+
+  async function present() {
+    document.body.classList.add('present-mode');
+    showPresentHint();
+    scaleCanvas();
+    try {
+      const el = document.documentElement;
+      const req = el.requestFullscreen || el.webkitRequestFullscreen;
+      if (req) await req.call(el);
+    } catch (e) {
+      showToast('Fullscreen blocked: ' + e.message);
+    }
+  }
+
+  function exitPresent() {
+    document.body.classList.remove('present-mode');
+    scaleCanvas();
+    if (document.fullscreenElement || document.webkitFullscreenElement) {
+      const exit = document.exitFullscreen || document.webkitExitFullscreen;
+      if (exit) exit.call(document);
+    }
+  }
+
+  function showPresentHint() {
+    const existing = document.querySelector('.present-hint');
+    if (existing) existing.remove();
+    const hint = document.createElement('div');
+    hint.className = 'present-hint';
+    hint.textContent = '←/→ navigate · ESC exit';
+    document.body.appendChild(hint);
+    setTimeout(() => hint.remove(), 4500);
+  }
+
+  document.addEventListener('fullscreenchange', () => {
+    if (!document.fullscreenElement && document.body.classList.contains('present-mode')) {
+      exitPresent();
+    }
+  });
+
+  function showToast(msg) {
+    const t = document.createElement('div');
+    t.className = 'toast';
+    t.textContent = msg;
+    document.body.appendChild(t);
+    setTimeout(() => t.remove(), 2200);
+  }
+
+  function escapeHtml(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, (ch) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  }
+
+  window.addEventListener('message', (e) => {
+    if (!e.data || typeof e.data !== 'object') return;
+    const { type, reqId } = e.data;
+    if (type === 'rh-comment-overlay-ready') {
+      state.comments = Array.isArray(e.data.comments) ? e.data.comments : [];
+      renderComments();
+      if (state.commentMode) postToCanvas({ type: 'rh-comment-mode-on' });
+      return;
+    }
+    if (type === 'rh-comment-list-result') {
+      state.comments = e.data.comments || [];
+      renderComments();
+    }
+    if (type === 'rh-comment-delete-result') {
+      if (e.data.ok) showToast('삭제됨: ' + e.data.id);
+      else showToast('삭제 실패: ' + (e.data.message || ''));
+    }
+    if (reqId && state.pendingReq.has(reqId)) {
+      const resolve = state.pendingReq.get(reqId);
+      state.pendingReq.delete(reqId);
+      resolve(e.data.comments || []);
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (document.body.classList.contains('present-mode')) { e.preventDefault(); exitPresent(); return; }
+      if (document.getElementById('unsplashModal').classList.contains('open')) { e.preventDefault(); closeUnsplashDialog(); return; }
+      if (document.getElementById('svglModal').classList.contains('open')) { e.preventDefault(); closeSvglDialog(); return; }
+      if (document.getElementById('assetsDrawer').classList.contains('open')) { e.preventDefault(); toggleAssetsDrawer(false); return; }
+    }
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+    if (e.key === 'ArrowLeft') { e.preventDefault(); setSlide(state.currentIdx - 1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); setSlide(state.currentIdx + 1); }
+    else if (e.key.toLowerCase() === 'f') { e.preventDefault(); present(); }
+    else if (e.key.toLowerCase() === 'c' && !document.body.classList.contains('present-mode')) { e.preventDefault(); toggleCommentMode(); }
+    else if (e.key.toLowerCase() === 'a' && !document.body.classList.contains('present-mode')) { e.preventDefault(); toggleAssetsDrawer(); }
+  });
+
+  window.addEventListener('resize', () => { scaleCanvas(); scaleThumbnails(); });
+
+  document.getElementById('commentBtn').addEventListener('click', toggleCommentMode);
+  document.getElementById('commentFab').addEventListener('click', () => { toggleCommentPanel(); if (!state.commentMode) requestComments().then((c) => { state.comments = c; renderComments(); }); });
+  document.getElementById('downloadBtn').addEventListener('click', downloadPptx);
+  document.getElementById('presentBtn').addEventListener('click', present);
+
+  function assetParams() {
+    const p = new URLSearchParams();
+    p.set('project', state.project.id);
+    p.set('version', state.version.name || state.version.id);
+    if (state.module) p.set('module', state.module.id);
+    return p;
+  }
+
+  function assetBaseUrl() {
+    const base = state.module
+      ? `/projects/${state.project.id}/${state.module.id}/${state.version.name || state.version.id}/assets`
+      : `/projects/${state.project.id}/${state.version.name || state.version.id}/assets`;
+    return base;
+  }
+
+  function isImageExt(name) {
+    const m = /\.([a-z0-9]+)$/i.exec(name);
+    return m && ['png', 'jpg', 'jpeg', 'gif', 'svg', 'webp', 'bmp', 'ico'].includes(m[1].toLowerCase());
+  }
+
+  function fmtBytes(n) {
+    if (n < 1024) return n + ' B';
+    if (n < 1024 * 1024) return (n / 1024).toFixed(1) + ' KB';
+    return (n / 1024 / 1024).toFixed(1) + ' MB';
+  }
+
+  async function refreshAssets() {
+    if (!state.project || !state.version) return;
+    const params = assetParams();
+    try {
+      const res = await fetch('/api/assets?' + params.toString());
+      const data = await res.json();
+      renderAssets(data.assets || []);
+    } catch (e) {
+      showToast('Failed to load assets: ' + e.message);
+    }
+  }
+
+  function renderAssets(assets) {
+    const list = document.getElementById('assetsList');
+    document.getElementById('assetsCount').textContent = String(assets.length);
+    if (assets.length === 0) {
+      list.innerHTML = '<div class="asset-empty">에셋이 없습니다.<br>파일을 드롭하거나 SVGL에서 로고를 가져오세요.</div>';
+      return;
+    }
+    list.innerHTML = '';
+    const base = assetBaseUrl();
+    assets.forEach((a) => {
+      const row = document.createElement('div');
+      row.className = 'asset-row';
+      row.innerHTML = `
+        <div class="asset-thumb">${isImageExt(a.name) ? `<img src="${base}/${encodeURIComponent(a.name)}?t=${a.mtime}" alt="">` : escapeHtml(a.name.split('.').pop())}</div>
+        <div class="asset-body">
+          <div class="asset-name" data-name="${escapeHtml(a.name)}">${escapeHtml(a.name)}</div>
+          <div class="asset-meta">${fmtBytes(a.size)}</div>
+        </div>
+        <div class="asset-actions">
+          <button title="Copy path" data-action="copy">⎘</button>
+          <button title="Rename" data-action="rename">✎</button>
+          <button title="Delete" data-action="delete" class="delete">🗑</button>
+        </div>
+      `;
+      row.querySelector('[data-action=copy]').addEventListener('click', () => copyAssetPath(a.name));
+      row.querySelector('[data-action=rename]').addEventListener('click', () => startRename(row, a.name));
+      row.querySelector('[data-action=delete]').addEventListener('click', () => deleteAsset(a.name));
+      list.appendChild(row);
+    });
+  }
+
+  function copyAssetPath(name) {
+    const rel = 'assets/' + name;
+    navigator.clipboard.writeText(rel).then(() => showToast('Copied: ' + rel));
+  }
+
+  function startRename(row, oldName) {
+    const nameEl = row.querySelector('.asset-name');
+    nameEl.innerHTML = '';
+    const input = document.createElement('input');
+    input.value = oldName;
+    nameEl.appendChild(input);
+    input.focus();
+    input.select();
+    const finish = async (commit) => {
+      const newName = input.value.trim();
+      if (!commit || !newName || newName === oldName) { refreshAssets(); return; }
+      const body = Object.fromEntries(assetParams());
+      body.from = oldName;
+      body.to = newName;
+      const res = await fetch('/api/assets/rename', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      });
+      const data = await res.json();
+      if (data.status === 'ok') showToast('Renamed: ' + newName);
+      else showToast('Rename failed: ' + data.message);
+      refreshAssets();
+    };
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); finish(true); }
+      if (e.key === 'Escape') { e.preventDefault(); finish(false); }
+    });
+    input.addEventListener('blur', () => finish(true));
+  }
+
+  async function deleteAsset(name) {
+    if (!confirm('Delete ' + name + '?')) return;
+    const params = assetParams();
+    params.set('name', name);
+    const res = await fetch('/api/assets?' + params.toString(), { method: 'DELETE' });
+    const data = await res.json();
+    if (data.status === 'ok') showToast('Deleted: ' + name);
+    else showToast('Delete failed: ' + data.message);
+    refreshAssets();
+  }
+
+  async function uploadFile(file, overwrite = false) {
+    if (file.size > 10 * 1024 * 1024) { showToast(file.name + ': too large (>10MB)'); return; }
+    const params = assetParams();
+    params.set('name', file.name);
+    if (overwrite) params.set('overwrite', 'true');
+    const res = await fetch('/api/assets/upload?' + params.toString(), {
+      method: 'POST',
+      headers: { 'Content-Type': file.type || 'application/octet-stream' },
+      body: file,
+    });
+    const data = await res.json();
+    if (res.status === 409) {
+      if (confirm(file.name + ' already exists. Replace?')) return uploadFile(file, true);
+      return;
+    }
+    if (data.status === 'ok') showToast('Uploaded: ' + file.name);
+    else showToast('Upload failed: ' + data.message);
+  }
+
+  async function handleUploadFiles(files) {
+    for (const file of files) await uploadFile(file);
+    refreshAssets();
+  }
+
+  function toggleAssetsDrawer(force) {
+    const drawer = document.getElementById('assetsDrawer');
+    const willOpen = typeof force === 'boolean' ? force : !drawer.classList.contains('open');
+    drawer.classList.toggle('open', willOpen);
+    if (willOpen) refreshAssets();
+  }
+
+  document.getElementById('assetsBtn').addEventListener('click', () => toggleAssetsDrawer());
+  document.getElementById('assetsFileInput').addEventListener('change', (e) => {
+    handleUploadFiles(Array.from(e.target.files));
+    e.target.value = '';
+  });
+  const dropZone = document.getElementById('assetsDropZone');
+  ['dragenter', 'dragover'].forEach((ev) => dropZone.addEventListener(ev, (e) => { e.preventDefault(); dropZone.classList.add('dragover'); }));
+  ['dragleave', 'drop'].forEach((ev) => dropZone.addEventListener(ev, (e) => { e.preventDefault(); dropZone.classList.remove('dragover'); }));
+  dropZone.addEventListener('drop', (e) => {
+    const files = Array.from(e.dataTransfer.files || []);
+    if (files.length) handleUploadFiles(files);
+  });
+
+  let svglDebounce;
+  async function svglSearch(q) {
+    const results = document.getElementById('svglResults');
+    if (!q.trim()) { results.innerHTML = '<div class="svgl-empty">Type to search…</div>'; return; }
+    results.innerHTML = '<div class="svgl-loading">Searching…</div>';
+    try {
+      const res = await fetch('/api/svgl/search?q=' + encodeURIComponent(q));
+      const data = await res.json();
+      const items = data.results || [];
+      if (items.length === 0) { results.innerHTML = '<div class="svgl-empty">No results.</div>'; return; }
+      results.innerHTML = '';
+      items.forEach((it) => {
+        const card = document.createElement('div');
+        card.className = 'svgl-card source-' + (it.source || 'svgl');
+        const sourceBadge = it.source === 'simple-icons'
+          ? `<span class="svgl-card-source si" title="Simple Icons (monochrome, CC0)">SI</span>`
+          : `<span class="svgl-card-source svgl" title="SVGL (full color)">SVGL</span>`;
+        card.innerHTML = `
+          <div class="svgl-card-icon"><img src="${escapeHtml(it.route)}" alt="${escapeHtml(it.title)}"></div>
+          <div class="svgl-card-title" title="${escapeHtml(it.title)}">${escapeHtml(it.title)}</div>
+          ${sourceBadge}
+        `;
+        card.addEventListener('click', () => importSvglLogo(it));
+        results.appendChild(card);
+      });
+    } catch (e) {
+      results.innerHTML = '<div class="svgl-empty">Search failed: ' + escapeHtml(e.message) + '</div>';
+    }
+  }
+
+  async function importSvglLogo(item) {
+    if (!item.route) { showToast('No SVG URL'); return; }
+    try {
+      const svgRes = await fetch(item.route);
+      if (!svgRes.ok) throw new Error('fetch failed');
+      let blob = await svgRes.blob();
+      if (item.source === 'simple-icons' && item.hex) {
+        const text = await blob.text();
+        const colored = text.replace(/<svg\b([^>]*)>/, (_m, attrs) => `<svg${attrs} fill="#${item.hex}">`);
+        blob = new Blob([colored], { type: 'image/svg+xml' });
+      }
+      const safeName = (item.title || 'logo').toLowerCase().replace(/[^a-z0-9.-]/g, '-') + '.svg';
+      const file = new File([blob], safeName, { type: 'image/svg+xml' });
+      await uploadFile(file);
+      refreshAssets();
+      closeSvglDialog();
+    } catch (e) {
+      showToast('Import failed: ' + e.message);
+    }
+  }
+
+  function openSvglDialog() {
+    document.getElementById('svglModal').classList.add('open');
+    setTimeout(() => document.getElementById('svglQuery').focus(), 100);
+  }
+  function closeSvglDialog() {
+    document.getElementById('svglModal').classList.remove('open');
+  }
+  document.getElementById('svglQuery').addEventListener('input', (e) => {
+    clearTimeout(svglDebounce);
+    const q = e.target.value;
+    svglDebounce = setTimeout(() => svglSearch(q), 250);
+  });
+
+  const UNSPLASH_KEY_STORAGE = 'rh_unsplash_access_key';
+  const unsplashState = { hasEnvKey: false, source: 'none' };
+
+  function getBrowserUnsplashKey() {
+    try { return localStorage.getItem(UNSPLASH_KEY_STORAGE) || ''; } catch (_) { return ''; }
+  }
+  function setBrowserUnsplashKey(key) {
+    try { localStorage.setItem(UNSPLASH_KEY_STORAGE, key); } catch (_) {}
+  }
+  function clearBrowserUnsplashKey() {
+    try { localStorage.removeItem(UNSPLASH_KEY_STORAGE); } catch (_) {}
+  }
+  function unsplashFetch(url, options = {}) {
+    const headers = Object.assign({}, options.headers || {});
+    const browserKey = getBrowserUnsplashKey();
+    if (browserKey && !unsplashState.hasEnvKey) headers['X-Unsplash-Key'] = browserKey;
+    return fetch(url, Object.assign({}, options, { headers }));
+  }
+
+  async function refreshUnsplashStatus() {
+    try {
+      const res = await fetch('/api/unsplash/status');
+      const data = await res.json();
+      unsplashState.hasEnvKey = !!data.hasEnvKey;
+    } catch (_) {
+      unsplashState.hasEnvKey = false;
+    }
+    unsplashState.source = unsplashState.hasEnvKey
+      ? 'env'
+      : (getBrowserUnsplashKey() ? 'browser' : 'none');
+  }
+
+  function renderUnsplashSetup() {
+    const results = document.getElementById('unsplashResults');
+    results.innerHTML = `
+      <div class="unsplash-setup">
+        <div class="unsplash-setup-title">🔑 Register your Unsplash Access Key</div>
+        <ol class="unsplash-setup-steps">
+          <li>Open <a href="https://unsplash.com/developers" target="_blank" rel="noopener">unsplash.com/developers</a> → Sign up / Login.</li>
+          <li>Click <strong>New Application</strong>, accept guidelines, fill in name &amp; description.</li>
+          <li>Copy the <strong>Access Key</strong> (NOT Secret Key) from the Keys section.</li>
+          <li>Paste below and choose where to save.</li>
+        </ol>
+        <input type="password" id="unsplashKeyInput" class="svgl-search-input" placeholder="Paste Access Key here..." autocomplete="off">
+        <div class="unsplash-setup-actions">
+          <button class="action-btn" id="unsplashSaveBrowser" title="Saved locally in this browser only">💾 Save to Browser</button>
+          <button class="action-btn" id="unsplashSaveEnv" title="Written to .env file on server">💾 Save to .env</button>
+        </div>
+        <div class="unsplash-setup-note">
+          <strong>Browser</strong>: persists in this browser's localStorage only.<br>
+          <strong>.env</strong>: written to server <code>.env</code> file (mode 0600, gitignored).<br>
+          ⚠️ Never paste your <strong>Secret Key</strong> — only Access Key is needed for search.
+        </div>
+      </div>
+    `;
+    document.getElementById('unsplashKeyInput').focus();
+    document.getElementById('unsplashSaveBrowser').addEventListener('click', () => saveUnsplashKey('browser'));
+    document.getElementById('unsplashSaveEnv').addEventListener('click', () => saveUnsplashKey('env'));
+    document.getElementById('unsplashKeyInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); saveUnsplashKey('browser'); }
+    });
+  }
+
+  async function saveUnsplashKey(target) {
+    const input = document.getElementById('unsplashKeyInput');
+    const key = (input.value || '').trim();
+    if (!key) { showToast('Paste your Access Key first'); input.focus(); return; }
+    if (key.length < 20 || !/^[A-Za-z0-9_-]+$/.test(key)) {
+      showToast('Invalid key format — should be 20+ alphanumeric chars');
+      return;
+    }
+    if (target === 'browser') {
+      setBrowserUnsplashKey(key);
+      unsplashState.source = 'browser';
+      showToast('Saved to browser localStorage');
+    } else {
+      try {
+        const res = await fetch('/api/unsplash/save-env-key', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ key }),
+        });
+        const data = await res.json();
+        if (data.status !== 'ok') { showToast('Save failed: ' + (data.message || '')); return; }
+        unsplashState.hasEnvKey = true;
+        unsplashState.source = 'env';
+        showToast('Saved to .env (mode 0600)');
+      } catch (e) {
+        showToast('Save failed: ' + e.message);
+        return;
+      }
+    }
+    renderUnsplashSearchUI();
+  }
+
+  function renderUnsplashSearchUI() {
+    const queryInput = document.getElementById('unsplashQuery');
+    const sourceLabel = document.getElementById('unsplashSourceLabel');
+    queryInput.style.display = '';
+    queryInput.value = '';
+    queryInput.focus();
+    document.getElementById('unsplashResults').innerHTML = '<div class="unsplash-empty">Type to search Unsplash…</div>';
+    sourceLabel.style.display = '';
+    sourceLabel.innerHTML = unsplashState.hasEnvKey
+      ? `🔑 source: <strong>.env</strong> <button class="unsplash-clear-btn" id="unsplashClearEnv" title="Remove from .env">clear</button>`
+      : `🔑 source: <strong>browser</strong> <button class="unsplash-clear-btn" id="unsplashClearBrowser" title="Remove from localStorage">clear</button>`;
+    const clearBtnEnv = document.getElementById('unsplashClearEnv');
+    const clearBtnBrowser = document.getElementById('unsplashClearBrowser');
+    if (clearBtnEnv) clearBtnEnv.addEventListener('click', clearEnvKey);
+    if (clearBtnBrowser) clearBtnBrowser.addEventListener('click', clearBrowserKey);
+  }
+
+  async function clearEnvKey() {
+    if (!confirm('Remove UNSPLASH_ACCESS_KEY from .env?')) return;
+    const res = await fetch('/api/unsplash/clear-env-key', { method: 'POST' });
+    const data = await res.json();
+    if (data.status === 'ok') {
+      unsplashState.hasEnvKey = false;
+      showToast('Cleared from .env');
+      hydrateUnsplashUI();
+    } else {
+      showToast('Failed: ' + (data.message || ''));
+    }
+  }
+  function clearBrowserKey() {
+    if (!confirm('Remove Unsplash key from this browser?')) return;
+    clearBrowserUnsplashKey();
+    showToast('Cleared from browser');
+    hydrateUnsplashUI();
+  }
+
+  async function hydrateUnsplashUI() {
+    await refreshUnsplashStatus();
+    const queryInput = document.getElementById('unsplashQuery');
+    const sourceLabel = document.getElementById('unsplashSourceLabel');
+    if (unsplashState.source === 'none') {
+      queryInput.style.display = 'none';
+      sourceLabel.style.display = 'none';
+      renderUnsplashSetup();
+    } else {
+      renderUnsplashSearchUI();
+    }
+  }
+
+  let unsplashDebounce;
+  async function unsplashSearch(q) {
+    const results = document.getElementById('unsplashResults');
+    if (!q.trim()) { results.innerHTML = '<div class="unsplash-empty">Type to search Unsplash…</div>'; return; }
+    results.innerHTML = '<div class="unsplash-loading">Searching Unsplash…</div>';
+    try {
+      const res = await unsplashFetch('/api/unsplash/search?q=' + encodeURIComponent(q));
+      const data = await res.json();
+      if (data.code === 'no_key') {
+        await hydrateUnsplashUI();
+        return;
+      }
+      if (data.status !== 'ok') { results.innerHTML = '<div class="unsplash-empty">Error: ' + escapeHtml(data.message || '') + '</div>'; return; }
+      const items = data.results || [];
+      if (items.length === 0) { results.innerHTML = '<div class="unsplash-empty">No results.</div>'; return; }
+      results.innerHTML = '';
+      items.forEach((it) => {
+        const card = document.createElement('div');
+        card.className = 'unsplash-card';
+        card.innerHTML = `
+          <div class="unsplash-card-img" style="background:${escapeHtml(it.color || '#222')}">
+            <img src="${escapeHtml(it.urls.thumb)}" alt="${escapeHtml(it.title)}" loading="lazy">
+          </div>
+          <div class="unsplash-card-meta">
+            <strong>${escapeHtml(it.photographer.name)}</strong> · ${it.width}×${it.height}
+          </div>
+        `;
+        card.addEventListener('click', () => importUnsplashPhoto(it, card));
+        results.appendChild(card);
+      });
+    } catch (e) {
+      results.innerHTML = '<div class="unsplash-empty">Search failed: ' + escapeHtml(e.message) + '</div>';
+    }
+  }
+
+  async function importUnsplashPhoto(item, cardEl) {
+    cardEl && cardEl.classList.add('loading');
+    try {
+      if (item.downloadLocation) {
+        unsplashFetch('/api/unsplash/track-download', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ downloadLocation: item.downloadLocation }),
+        }).catch(() => {});
+      }
+      const imgRes = await fetch(item.urls.regular);
+      if (!imgRes.ok) throw new Error('fetch failed (' + imgRes.status + ')');
+      const blob = await imgRes.blob();
+      const slug = (item.title || 'photo').toLowerCase().replace(/[^a-z0-9가-힣\s-]/g, '').trim().replace(/\s+/g, '-').slice(0, 40) || 'photo';
+      const safeName = `unsplash-${slug}-${item.id}.jpg`;
+      const file = new File([blob], safeName, { type: 'image/jpeg' });
+      await uploadFile(file);
+      refreshAssets();
+      showToast(`Imported by ${item.photographer.name}`);
+      closeUnsplashDialog();
+    } catch (e) {
+      showToast('Import failed: ' + e.message);
+    } finally {
+      cardEl && cardEl.classList.remove('loading');
+    }
+  }
+
+  function openUnsplashDialog() {
+    document.getElementById('unsplashModal').classList.add('open');
+    hydrateUnsplashUI();
+  }
+  function closeUnsplashDialog() {
+    document.getElementById('unsplashModal').classList.remove('open');
+  }
+  document.getElementById('unsplashQuery').addEventListener('input', (e) => {
+    clearTimeout(unsplashDebounce);
+    const q = e.target.value;
+    unsplashDebounce = setTimeout(() => unsplashSearch(q), 350);
+  });
+
+  init();
+</script>
+</body>
+</html>

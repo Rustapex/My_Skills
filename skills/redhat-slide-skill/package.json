@@ -1,0 +1,43 @@
+{
+  "name": "redhat-slide-skill",
+  "version": "2.0.0",
+  "description": "Red Hat Slide Generation System (standalone)",
+  "main": "index.js",
+  "scripts": {
+    "list": "node scripts/list.js",
+    "init": "node scripts/init.js",
+    "chapter": "node scripts/chapter.js",
+    "module": "node scripts/module.js",
+    "version": "node scripts/version.js",
+    "workspace": "node scripts/workspace.js",
+    "build": "node scripts/build.js",
+    "migrate-courses": "node scripts/migrate-chapters-to-modules.js",
+    "gallery": "node gallery/server.js",
+    "live": "node gallery/server.js",
+    "deploy:web": "node scripts/deploy-web.js",
+    "transcribe": "node scripts/transcribe.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "redhat",
+    "slides",
+    "pptx",
+    "presentation",
+    "html-to-pptx"
+  ],
+  "author": "Red Hat Korea",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "js-yaml": "^4.1.1",
+    "openai": "^6.19.0",
+    "pdf-lib": "^1.17.1",
+    "playwright": "^1.57.0",
+    "pptxgenjs": "^4.0.1",
+    "puppeteer": "^24.36.0",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3",
+    "react-icons": "^5.5.0",
+    "sharp": "^0.34.5"
+  }
+}

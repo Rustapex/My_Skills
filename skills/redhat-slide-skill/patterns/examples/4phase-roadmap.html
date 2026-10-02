@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap');
+
+:root {
+  --primary: #ee0000;
+  --text: #151515;
+  --card-bg: #2c2c2c;
+  --background: #ffffff;
+}
+
+html { background: var(--background); }
+
+body {
+  width: 720pt;
+  height: 405pt;
+  margin: 0;
+  padding: 25pt 30pt;
+  font-family: 'Noto Sans KR', sans-serif;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+.roadmap-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15pt;
+  flex: 1;
+}
+
+.phase-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.phase-header {
+  text-align: center;
+  margin-bottom: 8pt;
+}
+
+.phase-number {
+  font-size: 16pt;
+  font-weight: 700;
+  color: var(--primary);
+  margin: 0 0 4pt 0;
+}
+
+.phase-title {
+  font-size: 11pt;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0;
+}
+
+.phase-card {
+  background: var(--card-bg);
+  border-left: 4pt solid var(--primary);
+  border-radius: 6pt;
+  padding: 15pt;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.card-icon-title {
+  display: flex;
+  align-items: center;
+  gap: 8pt;
+  margin-bottom: 12pt;
+}
+
+.card-icon {
+  width: 24pt;
+  height: 24pt;
+  filter: brightness(0) invert(1) sepia(1) saturate(10000%) hue-rotate(-10deg);
+}
+
+.card-title {
+  font-size: 13pt;
+  font-weight: 700;
+  color: white;
+  margin: 0;
+}
+
+.card-content ul {
+  margin: 0;
+  padding-left: 15pt;
+  list-style: none;
+}
+
+.card-content li {
+  font-size: 9pt;
+  line-height: 1.5;
+  color: white;
+  margin-bottom: 6pt;
+  position: relative;
+  padding-left: 8pt;
+}
+
+.card-content li:before {
+  content: "•";
+  position: absolute;
+  left: -8pt;
+  color: white;
+}
+
+.card-footer {
+  margin-top: auto;
+  padding-top: 10pt;
+  border-top: 1pt solid rgba(255, 255, 255, 0.2);
+}
+
+.card-footer p {
+  font-size: 8pt;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0;
+  font-style: italic;
+}
+
+.next-action-card {
+  background: var(--card-bg);
+  border-left: 4pt solid var(--primary);
+}
+
+.next-action-title {
+  font-size: 13pt;
+  font-weight: 700;
+  color: white;
+  margin: 0 0 12pt 0;
+}
+
+.scenario-list {
+  margin: 0 0 10pt 0;
+  padding-left: 0;
+  list-style: none;
+}
+
+.scenario-list li {
+  font-size: 9pt;
+  line-height: 1.5;
+  color: white;
+  margin-bottom: 6pt;
+  padding-left: 0;
+}
+
+.scenario-list li:before {
+  content: none;
+}
+
+.next-action-footer {
+  margin-top: auto;
+  padding-top: 8pt;
+}
+
+.next-action-footer p {
+  font-size: 8pt;
+  color: var(--primary);
+  margin: 0;
+  font-weight: 600;
+}
+
+.connector {
+  position: absolute;
+  right: -19pt;
+  top: 50%;
+  width: 30pt;
+  height: 2pt;
+  background: var(--text);
+  transform: translateY(-50%);
+}
+
+.connector:after {
+  content: "";
+  position: absolute;
+  right: -6pt;
+  top: -4pt;
+  width: 0;
+  height: 0;
+  border-left: 6pt solid var(--text);
+  border-top: 5pt solid transparent;
+  border-bottom: 5pt solid transparent;
+}
+
+.phase-column:last-child .phase-card .connector {
+  display: none;
+}
+</style>
+</head>
+<body>
+  <div class="roadmap-container">
+    <!-- Phase 1 -->
+    <div class="phase-column">
+      <div class="phase-header">
+        <p class="phase-number">Phase 1</p>
+        <p class="phase-title">0~90일 (Quick Start)</p>
+      </div>
+      <div class="phase-card">
+        <div class="card-icon-title">
+          <img src="../../assets/icons/rocket.png" class="card-icon">
+          <p class="card-title">빠른 성과 창출</p>
+        </div>
+        <div class="card-content">
+          <ul>
+            <li>즉시 비즈니스 가치 창출</li>
+            <li>1순위 Use Case 파일럿 구축</li>
+            <li>성과 지표(KPI) 검증</li>
+            <li>90일 후 사업화 결정</li>
+          </ul>
+        </div>
+        <div class="connector"></div>
+      </div>
+    </div>
+
+    <!-- Phase 2 -->
+    <div class="phase-column">
+      <div class="phase-header">
+        <p class="phase-number">Phase 2</p>
+        <p class="phase-title">3~6개월 (Foundation)</p>
+      </div>
+      <div class="phase-card">
+        <div class="card-icon-title">
+          <img src="../../assets/icons/server.png" class="card-icon">
+          <p class="card-title">기반 구축</p>
+        </div>
+        <div class="card-content">
+          <ul>
+            <li>AI 플랫폼 및 거버넌스 정립</li>
+            <li>데이터 품질 개선 활동</li>
+            <li>운영 체계(MLOps) 정의</li>
+            <li>전사 표준 모델 확립</li>
+          </ul>
+        </div>
+        <div class="connector"></div>
+      </div>
+    </div>
+
+    <!-- Phase 3 -->
+    <div class="phase-column">
+      <div class="phase-header">
+        <p class="phase-number">Phase 3</p>
+        <p class="phase-title">6~12개월 (Expansion)</p>
+      </div>
+      <div class="phase-card">
+        <div class="card-icon-title">
+          <img src="../../assets/icons/chart-line.png" class="card-icon">
+          <p class="card-title">확산 및 고도화</p>
+        </div>
+        <div class="card-content">
+          <ul>
+            <li>추가 Use Case 구현</li>
+            <li>AI 모델 고도화 및 최적화</li>
+            <li>조직 내 역량 내재화</li>
+            <li>AI 활용 문화 정착</li>
+          </ul>
+        </div>
+        <div class="connector"></div>
+      </div>
+    </div>
+
+    <!-- Next Action -->
+    <div class="phase-column">
+      <div class="phase-header">
+        <p class="phase-number">Next Action</p>
+        <p class="phase-title">AI Incubating</p>
+      </div>
+      <div class="phase-card next-action-card">
+        <div class="card-icon-title">
+          <img src="../../assets/icons/lightbulb.png" class="card-icon">
+          <p class="next-action-title">후속 실행 제안</p>
+        </div>
+        <div class="card-content">
+          <ul class="scenario-list">
+            <li>A. Quick Win 집중 (4주)</li>
+            <li>B. 기술/보안 검증 (6~8주)</li>
+            <li>C. 플랫폼 정립 (8주)</li>
+          </ul>
+        </div>
+        <div class="next-action-footer">
+          <p>Red Hat 전문가 공동 TF 구성</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

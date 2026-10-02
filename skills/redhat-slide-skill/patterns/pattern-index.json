@@ -1,0 +1,692 @@
+{
+  "patterns": [
+    {
+      "id": "3-column-icon-cards",
+      "name": "3-Column Icon Cards",
+      "file": "patterns/examples/3-column-icon-cards.html",
+      "description": "3 cards with circular icons, titles, subtitles, and detail boxes",
+      "best_for": [
+        "3 key concepts",
+        "service tiers",
+        "capability areas"
+      ],
+      "slide_types": [
+        "cards"
+      ],
+      "item_count": "3",
+      "complexity": "medium",
+      "keywords": [
+        "3-column",
+        "cards",
+        "concepts",
+        "영역",
+        "개념"
+      ]
+    },
+    {
+      "id": "3-column-info-cards",
+      "name": "3-Column Info Cards (Mixed)",
+      "file": "patterns/examples/3-column-info-cards.html",
+      "description": "3 cards with mixed content types (checklist, pills, roles)",
+      "best_for": [
+        "workshop overview",
+        "mixed information",
+        "varied content types"
+      ],
+      "slide_types": [
+        "overview"
+      ],
+      "item_count": "3",
+      "complexity": "medium",
+      "keywords": [
+        "mixed",
+        "overview",
+        "workshop",
+        "워크숍",
+        "개요"
+      ]
+    },
+    {
+      "id": "3-column-numbered",
+      "name": "3-Column Numbered",
+      "file": "patterns/examples/3-column-numbered.html",
+      "description": "3 columns with large numbers (01, 02, 03), icons, Korean/English titles, bullet lists",
+      "best_for": [
+        "key objectives",
+        "3 main goals",
+        "numbered priorities"
+      ],
+      "slide_types": [
+        "objectives",
+        "goals"
+      ],
+      "item_count": "3",
+      "complexity": "medium",
+      "keywords": [
+        "objectives",
+        "goals",
+        "numbered",
+        "목표",
+        "3대",
+        "priorities",
+        "01 02 03"
+      ]
+    },
+    {
+      "id": "3week-schedule-table",
+      "name": "3-Week Schedule Table",
+      "file": "patterns/examples/3week-schedule-table.html",
+      "description": "Detailed table with milestones and highlight rows",
+      "best_for": [
+        "project schedule",
+        "workshop planning",
+        "engagement timeline"
+      ],
+      "slide_types": [
+        "schedule",
+        "planning"
+      ],
+      "item_count": "10-15",
+      "complexity": "high",
+      "keywords": [
+        "schedule",
+        "planning",
+        "milestones",
+        "일정",
+        "계획"
+      ]
+    },
+    {
+      "id": "3week-timeline-table",
+      "name": "3-Week Timeline Table",
+      "file": "patterns/examples/3week-timeline-table.html",
+      "description": "Table with Week/Day/Activities/Touchpoints/Deliverables columns",
+      "best_for": [
+        "project schedule",
+        "workshop timeline",
+        "detailed planning"
+      ],
+      "slide_types": [
+        "schedule",
+        "timeline",
+        "planning"
+      ],
+      "item_count": "10-15",
+      "complexity": "high",
+      "keywords": [
+        "schedule",
+        "timeline",
+        "week",
+        "일정",
+        "주차",
+        "워크숍"
+      ]
+    },
+    {
+      "id": "4phase-roadmap",
+      "name": "4-Phase Roadmap",
+      "file": "patterns/examples/4phase-roadmap.html",
+      "description": "4 columns with phase headers, dark cards, and arrow connectors",
+      "best_for": [
+        "implementation roadmap",
+        "phased delivery",
+        "project phases"
+      ],
+      "slide_types": [
+        "roadmap",
+        "phases",
+        "implementation"
+      ],
+      "item_count": "4",
+      "complexity": "high",
+      "keywords": [
+        "roadmap",
+        "phases",
+        "implementation",
+        "로드맵",
+        "단계별",
+        "구현"
+      ]
+    },
+    {
+      "id": "ai-readiness-5cards",
+      "name": "5-Column Cards",
+      "file": "patterns/examples/ai-readiness-5cards.html",
+      "description": "5 vertical cards with icons, titles, and content sections",
+      "best_for": [
+        "AI readiness assessment",
+        "service components",
+        "capability breakdown"
+      ],
+      "slide_types": [
+        "cards",
+        "assessment",
+        "components"
+      ],
+      "item_count": "5",
+      "complexity": "high",
+      "keywords": [
+        "assessment",
+        "readiness",
+        "components",
+        "평가",
+        "구성요소"
+      ]
+    },
+    {
+      "id": "comparison",
+      "name": "Comparison (Before/After)",
+      "file": "patterns/examples/comparison.html",
+      "description": "Side-by-side comparison with VS divider",
+      "best_for": [
+        "before vs after",
+        "old vs new",
+        "problem vs solution"
+      ],
+      "slide_types": [
+        "comparison",
+        "before-after"
+      ],
+      "item_count": "2",
+      "complexity": "low",
+      "keywords": [
+        "comparison",
+        "before",
+        "after",
+        "vs",
+        "비교",
+        "전후"
+      ]
+    },
+    {
+      "id": "hierarchy",
+      "name": "Hierarchy",
+      "file": "patterns/examples/hierarchy.html",
+      "description": "",
+      "best_for": [],
+      "slide_types": [],
+      "item_count": "",
+      "complexity": "medium",
+      "keywords": []
+    },
+    {
+      "id": "icon-title-with-3benefits",
+      "name": "Icon + Title + 3 Benefits",
+      "file": "patterns/examples/icon-title-with-3benefits.html",
+      "description": "Left panel with large icon and title, right with 3 benefit cards",
+      "best_for": [
+        "service value proposition",
+        "key benefits",
+        "differentiators"
+      ],
+      "slide_types": [
+        "benefits",
+        "value-proposition"
+      ],
+      "item_count": "3",
+      "complexity": "medium",
+      "keywords": [
+        "benefits",
+        "value",
+        "proposition",
+        "차별화",
+        "가치"
+      ]
+    },
+    {
+      "id": "matrix-2x2",
+      "name": "Matrix 2x2",
+      "file": "patterns/examples/matrix-2x2.html",
+      "description": "2x2 matrix for categorization",
+      "best_for": [
+        "priority matrix",
+        "impact vs effort",
+        "quadrant analysis"
+      ],
+      "slide_types": [
+        "matrix",
+        "prioritization"
+      ],
+      "item_count": "4",
+      "complexity": "medium",
+      "keywords": [
+        "matrix",
+        "2x2",
+        "quadrant",
+        "priority",
+        "우선순위",
+        "매트릭스"
+      ]
+    },
+    {
+      "id": "priority-matrix-with-list",
+      "name": "Priority Matrix + List",
+      "file": "patterns/examples/priority-matrix-with-list.html",
+      "description": "2x2 matrix on left, prioritized list with tags on right",
+      "best_for": [
+        "prioritization with details",
+        "use case prioritization"
+      ],
+      "slide_types": [
+        "prioritization",
+        "matrix"
+      ],
+      "item_count": "4-8",
+      "complexity": "high",
+      "keywords": [
+        "priority",
+        "matrix",
+        "list",
+        "우선순위",
+        "목록"
+      ]
+    },
+    {
+      "id": "process-flow",
+      "name": "Process Flow",
+      "file": "patterns/examples/process-flow.html",
+      "description": "",
+      "best_for": [],
+      "slide_types": [],
+      "item_count": "",
+      "complexity": "medium",
+      "keywords": []
+    },
+    {
+      "id": "split-title-usecases",
+      "name": "Split Title + Use Cases",
+      "file": "patterns/examples/split-title-usecases.html",
+      "description": "Left panel with title and benefits, right panel with use case cards",
+      "best_for": [
+        "use cases showcase",
+        "benefits + examples",
+        "feature demonstrations"
+      ],
+      "slide_types": [
+        "usecases",
+        "features"
+      ],
+      "item_count": "3-4",
+      "complexity": "high",
+      "keywords": [
+        "usecase",
+        "benefits",
+        "features",
+        "유스케이스",
+        "사례"
+      ]
+    },
+    {
+      "id": "tech-stack-grid",
+      "name": "Tech Stack Grid",
+      "file": "patterns/examples/tech-stack-grid.html",
+      "description": "Asymmetric grid with large left card, 2 small + 1 wide cards on right, footer bar",
+      "best_for": [
+        "technology overview",
+        "platform components",
+        "product features"
+      ],
+      "slide_types": [
+        "technology",
+        "stack"
+      ],
+      "item_count": "4",
+      "complexity": "high",
+      "keywords": [
+        "tech",
+        "stack",
+        "platform",
+        "기술",
+        "플랫폼",
+        "스택",
+        "infrastructure"
+      ]
+    },
+    {
+      "id": "timeline",
+      "name": "Timeline",
+      "file": "patterns/examples/timeline.html",
+      "description": "",
+      "best_for": [],
+      "slide_types": [],
+      "item_count": "",
+      "complexity": "medium",
+      "keywords": []
+    },
+    {
+      "id": "title-slide-dark",
+      "name": "Title Slide Dark",
+      "file": "patterns/examples/title-slide-dark.html",
+      "description": "다크 배경 타이틀 슬라이드 - 왼쪽 빨간 바, 대형 타이틀, 부제목, 상태 뱃지",
+      "best_for": [
+        "서비스 커버",
+        "프로젝트 타이틀",
+        "AI 서비스 소개"
+      ],
+      "slide_types": [
+        "title"
+      ],
+      "item_count": "1",
+      "complexity": "low",
+      "keywords": [
+        "title",
+        "cover",
+        "dark",
+        "타이틀",
+        "커버",
+        "서비스",
+        "incubating",
+        "인큐베이팅"
+      ]
+    },
+    {
+      "id": "4column-process-cards",
+      "name": "4-Column Process Cards",
+      "file": "patterns/examples/4column-process-cards.html",
+      "description": "4단계 프로세스 카드 - 번호, 아이콘, 체크리스트, 화살표 연결",
+      "best_for": [
+        "워크숍 아젠다",
+        "프로세스 플로우",
+        "단계별 진행"
+      ],
+      "slide_types": [
+        "process",
+        "agenda",
+        "workflow"
+      ],
+      "item_count": "4",
+      "complexity": "high",
+      "keywords": [
+        "4-column",
+        "process",
+        "workshop",
+        "agenda",
+        "flow",
+        "워크숍",
+        "아젠다",
+        "프로세스",
+        "단계"
+      ]
+    },
+    {
+      "id": "impact-effort-matrix-list",
+      "name": "Impact-Effort Matrix with List",
+      "file": "patterns/examples/impact-effort-matrix-list.html",
+      "description": "Impact/Effort 2x2 매트릭스 + 우선순위 리스트 (태그, 타임라인)",
+      "best_for": [
+        "Use Case 우선순위화",
+        "포트폴리오 분석",
+        "의사결정 매트릭스"
+      ],
+      "slide_types": [
+        "matrix",
+        "prioritization",
+        "portfolio"
+      ],
+      "item_count": "5",
+      "complexity": "high",
+      "keywords": [
+        "impact",
+        "effort",
+        "matrix",
+        "priority",
+        "usecase",
+        "우선순위",
+        "매트릭스",
+        "포트폴리오",
+        "quick win"
+      ]
+    },
+    {
+      "id": "service-tracks-timeline",
+      "name": "Service Tracks Timeline",
+      "file": "patterns/examples/service-tracks-timeline.html",
+      "description": "서비스 트랙 3종 비교 + 4단계 마일스톤 타임라인 (좌측 설명 패널)",
+      "best_for": [
+        "프로젝트 일정",
+        "서비스 옵션 비교",
+        "마일스톤 타임라인"
+      ],
+      "slide_types": [
+        "timeline",
+        "schedule",
+        "comparison"
+      ],
+      "item_count": "7",
+      "complexity": "high",
+      "keywords": [
+        "track",
+        "timeline",
+        "milestone",
+        "schedule",
+        "일정",
+        "마일스톤",
+        "트랙",
+        "weeks"
+      ]
+    },
+    {
+      "id": "tech-stack-6grid",
+      "name": "Tech Stack 6-Grid",
+      "file": "patterns/examples/tech-stack-6grid.html",
+      "description": "3x2 기술 스택 그리드 + 사이드 패널 (Enterprise Architecture)",
+      "best_for": [
+        "기술 스택 개요",
+        "아키텍처 구성요소",
+        "플랫폼 기능 소개"
+      ],
+      "slide_types": [
+        "technology",
+        "stack",
+        "architecture"
+      ],
+      "item_count": "6",
+      "complexity": "high",
+      "keywords": [
+        "tech",
+        "stack",
+        "grid",
+        "architecture",
+        "기술",
+        "스택",
+        "아키텍처",
+        "LLM",
+        "agent"
+      ]
+    },
+    {
+      "id": "what-is-this-with-image",
+      "name": "What Is This (with Image)",
+      "file": "patterns/examples/what-is-this-with-image.html",
+      "description": "서비스/제품 소개 - 설명 + 태그 + 3 Core Pillars + 이미지 영역",
+      "best_for": [
+        "서비스 소개",
+        "제품 개요",
+        "What is X 슬라이드"
+      ],
+      "slide_types": [
+        "intro",
+        "overview",
+        "definition"
+      ],
+      "item_count": "6",
+      "complexity": "medium",
+      "keywords": [
+        "what is",
+        "intro",
+        "pillars",
+        "service",
+        "소개",
+        "정의",
+        "핵심기능",
+        "image"
+      ]
+    },
+    {
+      "id": "4column-kpi-metrics",
+      "name": "4-Column KPI Metrics",
+      "file": "patterns/examples/4column-kpi-metrics.html",
+      "description": "4열 KPI 카드 - 메트릭 + 미니 차트 + 설명 bullet",
+      "best_for": [
+        "기대 성과",
+        "KPI 대시보드",
+        "ROI 효과"
+      ],
+      "slide_types": [
+        "metrics",
+        "kpi",
+        "benefits"
+      ],
+      "item_count": "4",
+      "complexity": "high",
+      "keywords": [
+        "kpi",
+        "metrics",
+        "chart",
+        "성과",
+        "효과",
+        "ROI",
+        "before after",
+        "자동화"
+      ]
+    },
+    {
+      "id": "faq-qna-list",
+      "name": "FAQ Q&A List",
+      "file": "patterns/examples/faq-qna-list.html",
+      "description": "좌측 타이틀 패널 + 우측 5개 FAQ 리스트 (Q/A 형식)",
+      "best_for": [
+        "FAQ 슬라이드",
+        "Q&A 섹션",
+        "자주 묻는 질문"
+      ],
+      "slide_types": [
+        "faq",
+        "qna",
+        "closing"
+      ],
+      "item_count": "5",
+      "complexity": "medium",
+      "keywords": [
+        "faq",
+        "qna",
+        "questions",
+        "answers",
+        "질문",
+        "답변",
+        "문의"
+      ]
+    },
+    {
+      "id": "phase-deliverables-2x2",
+      "name": "Phase Deliverables 2x2",
+      "file": "patterns/examples/phase-deliverables-2x2.html",
+      "description": "2x2 그리드 Phase별 산출물 카드 (Phase 뱃지 + 아이콘 + bullet)",
+      "best_for": [
+        "프로젝트 산출물",
+        "Phase별 딜리버러블",
+        "결과물 요약"
+      ],
+      "slide_types": [
+        "deliverables",
+        "phases",
+        "outputs"
+      ],
+      "item_count": "4",
+      "complexity": "medium",
+      "keywords": [
+        "deliverables",
+        "phase",
+        "산출물",
+        "결과물",
+        "outputs",
+        "2x2"
+      ]
+    },
+    {
+      "id": "2x2-icon-list",
+      "name": "2x2 Icon List",
+      "file": "patterns/examples/2x2-icon-list.html",
+      "description": "4개 카드 2x2 그리드 - 아이콘 + 제목 + 3개 설명 항목",
+      "best_for": [
+        "전략 개요",
+        "4가지 핵심 포인트",
+        "기능 비교"
+      ],
+      "slide_types": [
+        "strategy",
+        "features",
+        "overview"
+      ],
+      "item_count": "4",
+      "complexity": "medium",
+      "keywords": [
+        "2x2",
+        "grid",
+        "icon",
+        "list",
+        "전략",
+        "카드",
+        "quadrant"
+      ]
+    },
+    {
+      "id": "2x2-phase-deliverables",
+      "name": "2x2 Phase Deliverables",
+      "file": "patterns/examples/2x2-phase-deliverables.html",
+      "description": "4단계 프로젝트 산출물 - Phase 뱃지, 아이콘, 3개 항목",
+      "best_for": [
+        "프로젝트 산출물",
+        "단계별 결과물",
+        "딜리버리 개요"
+      ],
+      "slide_types": [
+        "phases"
+      ],
+      "item_count": "4",
+      "complexity": "medium",
+      "keywords": [
+        "phase",
+        "deliverables",
+        "산출물",
+        "단계",
+        "2x2",
+        "cards"
+      ]
+    },
+    {
+      "id": "4phase-timeline-schedule",
+      "name": "4-Phase Timeline Schedule",
+      "file": "patterns/examples/4phase-timeline-schedule.html",
+      "description": "4단계 프로젝트 일정 - 아이콘, 기간, 산출물 뱃지, 하단 고려사항",
+      "best_for": [
+        "프로젝트 일정",
+        "수행 일정",
+        "Phase별 타임라인"
+      ],
+      "slide_types": [
+        "schedule",
+        "timeline",
+        "phases"
+      ],
+      "item_count": "4",
+      "complexity": "high",
+      "keywords": [
+        "schedule",
+        "timeline",
+        "phase",
+        "weeks",
+        "일정",
+        "수행",
+        "타임라인",
+        "주차",
+        "deliverables"
+      ]
+    }
+  ],
+  "metadata": {
+    "total_patterns": 28,
+    "version": "2.0.0",
+    "last_updated": "2026-01-30"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "company": "Red Hat",
+  "theme": {
+    "primary": "#ee0000",
+    "secondary": "#a60000",
+    "tertiary": "#5f0000",
+    "text": "#000000",
+    "textSecondary": "#4d4d4d",
+    "background": "#ffffff",
+    "backgroundAlt": "#f2f2f2"
+  },
+  "colors": {
+    "reds": {
+      "red10": "#fce3e3",
+      "red20": "#fbc5c5",
+      "red30": "#f9a8a8",
+      "red40": "#f56e6e",
+      "red50": "#ee0000",
+      "red60": "#a60000",
+      "red70": "#5f0000"
+    },
+    "neutrals": {
+      "white": "#ffffff",
+      "gray20": "#e0e0e0",
+      "gray40": "#a3a3a3",
+      "gray60": "#4d4d4d",
+      "gray80": "#292929",
+      "black": "#000000"
+    },
+    "accents": {
+      "purple70": "#21134d",
+      "purple50": "#5e40be",
+      "orange50": "#f5921b",
+      "orange30": "#fccb8f",
+      "orange10": "#ffe8cc",
+      "teal70": "#004d4d",
+      "teal50": "#37a3a3",
+      "teal30": "#9ad8d8",
+      "teal10": "#daf2f2",
+      "yellow30": "#ffe072",
+      "yellow20": "#ffe072",
+      "yellow10": "#fff4cc"
+    }
+  },
+  "colorCollections": {
+    "collection1": ["#000000", "#5f0000", "#ee0000", "#21134d", "#5e40be", "#f5921b", "#fccb8f", "#ffe8cc"],
+    "collection2": ["#000000", "#5f0000", "#ee0000", "#21134d", "#5e40be", "#37a3a3", "#9ad8d8", "#daf2f2"],
+    "collection3": ["#000000", "#5f0000", "#a60000", "#ee0000", "#ffe072", "#fff4cc", "#004d4d", "#37a3a3"],
+    "collection4": ["#000000", "#5f0000", "#ee0000", "#21134d", "#5e40be", "#ffe072", "#ffe072", "#fff4cc"]
+  },
+  "font": {
+    "family": "Noto Sans KR",
+    "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap"
+  },
+  "slideSize": {
+    "width": 720,
+    "height": 405,
+    "unit": "pt",
+    "ratio": "16:9"
+  },
+  "defaults": {
+    "author": "Red Hat Korea",
+    "copyright": "© Red Hat, Inc."
+  },
+  "paths": {
+    "projects": "./projects",
+    "redhat": "./redhat",
+    "patterns": "./patterns",
+    "engine": "./engine"
+  }
+}

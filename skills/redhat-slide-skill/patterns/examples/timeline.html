@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap');
+
+:root {
+  --primary: #ee0000;
+  --text: #151515;
+  --background: #ffffff;
+  --font-family: 'Noto Sans KR', sans-serif;
+}
+
+html { background: var(--background); }
+
+body {
+  width: 720pt;
+  height: 405pt;
+  margin: 0;
+  padding: 40pt;
+  font-family: var(--font-family);
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+h1 {
+  color: var(--text);
+  font-size: 28pt;
+  font-weight: 700;
+  margin: 0 0 30pt 0;
+}
+
+.timeline-h {
+  position: relative;
+  padding: 50pt 0;
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.timeline-line {
+  position: absolute;
+  top: 50%;
+  left: 30pt;
+  right: 30pt;
+  height: 3pt;
+  background: var(--primary);
+}
+
+.timeline-items {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  width: 100%;
+  padding: 0 30pt;
+}
+
+.timeline-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10pt;
+}
+
+.dot {
+  width: 18pt;
+  height: 18pt;
+  background: var(--primary);
+  border-radius: 50%;
+  border: 4pt solid white;
+  box-shadow: 0 0 0 3pt var(--primary);
+  z-index: 1;
+}
+
+.year {
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 16pt;
+  margin: 0;
+}
+
+.event {
+  color: var(--text);
+  font-size: 13pt;
+  margin: 0;
+  text-align: center;
+  max-width: 100pt;
+}
+
+.event-desc {
+  color: #666;
+  font-size: 11pt;
+  margin: 0;
+  text-align: center;
+  max-width: 100pt;
+}
+</style>
+</head>
+<body>
+  <h1>프로젝트 로드맵</h1>
+  <div class="timeline-h">
+    <div class="timeline-line"></div>
+    <div class="timeline-items">
+      <div class="timeline-item">
+        <div class="dot"></div>
+        <p class="year">2023 Q1</p>
+        <p class="event">프로젝트 시작</p>
+        <p class="event-desc">요구사항 분석</p>
+      </div>
+      <div class="timeline-item">
+        <div class="dot"></div>
+        <p class="year">2023 Q3</p>
+        <p class="event">MVP 개발</p>
+        <p class="event-desc">핵심 기능 구현</p>
+      </div>
+      <div class="timeline-item">
+        <div class="dot"></div>
+        <p class="year">2024 Q1</p>
+        <p class="event">베타 출시</p>
+        <p class="event-desc">사용자 테스트</p>
+      </div>
+      <div class="timeline-item">
+        <div class="dot"></div>
+        <p class="year">2024 Q3</p>
+        <p class="event">정식 런칭</p>
+        <p class="event-desc">마케팅 시작</p>
+      </div>
+      <div class="timeline-item">
+        <div class="dot"></div>
+        <p class="year">2025 Q1</p>
+        <p class="event">글로벌 확장</p>
+        <p class="event-desc">다국어 지원</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

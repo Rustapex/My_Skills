@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100;300;400;500;700;900&display=swap');
+
+:root {
+  --primary: #ee0000;
+  --text: #151515;
+  --text-light: #666666;
+  --bg: #ffffff;
+  --card-bg: #f8f8f8;
+  --border: #e8e8e8;
+}
+
+html { background: var(--bg); }
+
+body {
+  width: 720pt;
+  height: 405pt;
+  margin: 0;
+  padding: 0;
+  font-family: 'Noto Sans KR', sans-serif;
+  box-sizing: border-box;
+  background: var(--bg);
+  display: flex;
+}
+
+.left-panel {
+  width: 180pt;
+  padding: 25pt;
+  display: flex;
+  flex-direction: column;
+  border-right: 1pt solid var(--border);
+}
+
+.main-title {
+  font-size: 42pt;
+  font-weight: 900;
+  color: var(--text);
+  margin-bottom: 6pt;
+}
+
+.title-underline {
+  width: 50pt;
+  height: 3pt;
+  background: var(--primary);
+  margin-bottom: 20pt;
+}
+
+.left-desc {
+  font-size: 11pt;
+  color: var(--text-light);
+  line-height: 1.7;
+}
+
+.right-panel {
+  flex: 1;
+  padding: 18pt 20pt;
+  overflow: hidden;
+}
+
+.faq-header {
+  display: flex;
+  align-items: center;
+  gap: 6pt;
+  margin-bottom: 12pt;
+  color: var(--text-light);
+  font-size: 10pt;
+}
+
+.faq-icon {
+  font-size: 14pt;
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8pt;
+}
+
+.faq-item {
+  background: var(--card-bg);
+  border-radius: 4pt;
+  padding: 10pt 12pt;
+}
+
+.faq-question {
+  display: flex;
+  align-items: flex-start;
+  gap: 8pt;
+  margin-bottom: 6pt;
+}
+
+.q-number {
+  font-size: 11pt;
+  font-weight: 700;
+  color: var(--primary);
+  min-width: 24pt;
+}
+
+.q-text {
+  font-size: 11pt;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.4;
+}
+
+.faq-answer {
+  display: flex;
+  align-items: flex-start;
+  gap: 8pt;
+  padding-left: 0pt;
+}
+
+.a-label {
+  font-size: 10pt;
+  font-weight: 500;
+  color: var(--text-light);
+  min-width: 24pt;
+}
+
+.a-text {
+  font-size: 9pt;
+  color: var(--text-light);
+  line-height: 1.5;
+}
+</style>
+</head>
+<body>
+  <div class="left-panel">
+    <div class="main-title">Q&A</div>
+    <div class="title-underline"></div>
+    <div class="left-desc">성공적인 GPUaaS 구축을 위한 최적의 솔루션을 제안합니다. 추가적인 문의사항은 언제든 연락 주시기 바랍니다.</div>
+  </div>
+
+  <div class="right-panel">
+    <div class="faq-header">
+      <span class="faq-icon">💬</span>
+      <span>자주 묻는 질문 (FAQ)</span>
+    </div>
+
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-question">
+          <span class="q-number">Q1.</span>
+          <span class="q-text">기존 GPU 인프라가 없으면 어떻게 하나요?</span>
+        </div>
+        <div class="faq-answer">
+          <span class="a-label">A.</span>
+          <span class="a-text">먼저 GPU 인프라 구축이 필요합니다. Red Hat은 인프라 구축을 위한 하드웨어 파트너사 연계 및 아키텍처 컨설팅 서비스도 함께 제공합니다.</span>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <span class="q-number">Q2.</span>
+          <span class="q-text">운영 중인 모델들을 중단하지 않고 GPUaaS를 적용할 수 있나요?</span>
+        </div>
+        <div class="faq-answer">
+          <span class="a-label">A.</span>
+          <span class="a-text">네, 가능합니다. Phase 2에서 별도 환경 구성 및 성능 테스트를 충분히 진행한 후, 트래픽을 단계적으로 전환하는 방식으로 무중단 적용을 지원합니다.</span>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <span class="q-number">Q3.</span>
+          <span class="q-text">도입 후 추가 비용이 발생하나요?</span>
+        </div>
+        <div class="faq-answer">
+          <span class="a-label">A.</span>
+          <span class="a-text">서비스 기간(4~12주) 동안의 컨설팅 비용만 청구되며, 구축 완료 후 운영은 고객의 기존 인프라 비용 범위 내에서 이루어집니다. (별도 SW 라이선스 제외)</span>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <span class="q-number">Q4.</span>
+          <span class="q-text">여러 조직의 GPU를 통합할 때 보안은 어떻게 보장하나요?</span>
+        </div>
+        <div class="faq-answer">
+          <span class="a-label">A.</span>
+          <span class="a-text">Multi-tenant isolation 기술로 조직(Namespace) 간 완전한 리소스 격리를 보장하며, Kubernetes 네이티브 보안 정책(RBAC)을 적용합니다.</span>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <span class="q-number">Q5.</span>
+          <span class="q-text">서비스 완료 후 운영팀만으로 독립적으로 관리할 수 있나요?</span>
+        </div>
+        <div class="faq-answer">
+          <span class="a-label">A.</span>
+          <span class="a-text">네, Phase 3에서 운영자 교육과 상세 매뉴얼을 제공하여 자립 운영을 지원합니다. 필요시 별도 유지보수 계약을 통해 지속적인 기술 지원도 가능합니다.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

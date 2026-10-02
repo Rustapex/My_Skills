@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100;300;400;500;700;900&display=swap');
+
+:root {
+  --primary: #ee0000;
+  --text: #151515;
+  --text-light: #666666;
+  --bg: #ffffff;
+  --card-bg: #f5f5f5;
+}
+
+html { background: var(--bg); }
+
+body {
+  width: 720pt;
+  height: 405pt;
+  margin: 0;
+  padding: 18pt 22pt;
+  font-family: 'Noto Sans KR', sans-serif;
+  box-sizing: border-box;
+  background: var(--bg);
+}
+
+.header {
+  margin-bottom: 12pt;
+}
+
+.main-title {
+  font-size: 28pt;
+  font-weight: 900;
+  color: var(--text);
+  margin-bottom: 2pt;
+}
+
+.subtitle {
+  font-size: 12pt;
+  font-weight: 500;
+  color: var(--primary);
+}
+
+.grid-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 10pt;
+  height: calc(100% - 60pt);
+}
+
+.phase-card {
+  background: var(--card-bg);
+  border-radius: 6pt;
+  padding: 14pt 16pt;
+  position: relative;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 8pt;
+}
+
+.phase-badge {
+  background: var(--primary);
+  color: white;
+  font-size: 9pt;
+  font-weight: 700;
+  padding: 3pt 10pt;
+  border-radius: 12pt;
+}
+
+.card-icon {
+  width: 32pt;
+  height: 32pt;
+  background: #e0e0e0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14pt;
+  color: var(--text-light);
+}
+
+.card-title {
+  font-size: 14pt;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 10pt;
+}
+
+.card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6pt;
+}
+
+.list-item {
+  font-size: 9pt;
+  color: var(--text-light);
+  padding-left: 10pt;
+  position: relative;
+  line-height: 1.4;
+}
+
+.list-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 5pt;
+  width: 4pt;
+  height: 4pt;
+  background: var(--text-light);
+  border-radius: 50%;
+}
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="main-title">산출물</div>
+    <div class="subtitle">Phase별 핵심 산출물 (Deliverables)</div>
+  </div>
+
+  <div class="grid-container">
+    <div class="phase-card">
+      <div class="card-header">
+        <span class="phase-badge">Phase 0</span>
+        <div class="card-icon">🔍</div>
+      </div>
+      <div class="card-title">현황 분석 보고서</div>
+      <div class="card-list">
+        <div class="list-item">기존 GPU 인프라 (CPU, Memory, Network) 분석 결과</div>
+        <div class="list-item">운영 중인 워크로드 특성 및 리소스 패턴 분석</div>
+        <div class="list-item">성능 병목 지점 및 개선 필요 영역 식별</div>
+        <div class="list-item">고객 핵심 요구사항 및 우선순위 정의서</div>
+      </div>
+    </div>
+
+    <div class="phase-card">
+      <div class="card-header">
+        <span class="phase-badge">Phase 1</span>
+        <div class="card-icon">✂</div>
+      </div>
+      <div class="card-title">GPUaaS 설계서</div>
+      <div class="card-list">
+        <div class="list-item">GPUaaS 전체 아키텍처 및 구성도</div>
+        <div class="list-item">멀티테넌트 격리(Isolation) 및 리소스 할당 정책</div>
+        <div class="list-item">우선순위(Priority) 및 쿼터(Quota) 관리 전략</div>
+        <div class="list-item">성능 모니터링 메트릭 및 알림 체계 설계서</div>
+      </div>
+    </div>
+
+    <div class="phase-card">
+      <div class="card-header">
+        <span class="phase-badge">Phase 2</span>
+        <div class="card-icon">⚙</div>
+      </div>
+      <div class="card-title">구현 결과물</div>
+      <div class="card-list">
+        <div class="list-item">Dynamic Accelerator Slicing 구성 환경</div>
+        <div class="list-item">구성 완료된 GPUaaS 플랫폼 및 검증 리포트</div>
+        <div class="list-item">워크로드별 성능 테스트 결과 및 최적화 내역</div>
+        <div class="list-item">리소스 할당 메커니즘 동작 검증서</div>
+      </div>
+    </div>
+
+    <div class="phase-card">
+      <div class="card-header">
+        <span class="phase-badge">Phase 3</span>
+        <div class="card-icon">📖</div>
+      </div>
+      <div class="card-title">운영 이관 자료</div>
+      <div class="card-list">
+        <div class="list-item">운영자 매뉴얼 및 관리자 가이드</div>
+        <div class="list-item">운영팀 교육 자료 및 교육 결과서</div>
+        <div class="list-item">구축된 모니터링 대시보드 (Grafana 등)</div>
+        <div class="list-item">장애 유형별 대응 및 트러블슈팅 가이드</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

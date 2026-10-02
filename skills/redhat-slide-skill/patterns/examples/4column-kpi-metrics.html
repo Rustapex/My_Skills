@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100;300;400;500;700;900&display=swap');
+
+:root {
+  --primary: #ee0000;
+  --text: #151515;
+  --text-light: #666666;
+  --bg: #ffffff;
+  --card-bg: #f8f8f8;
+  --green: #00c853;
+  --yellow: #ffc107;
+  --chart-blue: #4fc3f7;
+}
+
+html { background: var(--bg); }
+
+body {
+  width: 720pt;
+  height: 405pt;
+  margin: 0;
+  padding: 20pt 22pt;
+  font-family: 'Noto Sans KR', sans-serif;
+  box-sizing: border-box;
+  background: var(--bg);
+}
+
+.header {
+  margin-bottom: 14pt;
+}
+
+.main-title {
+  font-size: 24pt;
+  font-weight: 900;
+  color: var(--primary);
+  margin-bottom: 4pt;
+}
+
+.subtitle {
+  font-size: 10pt;
+  color: var(--text-light);
+}
+
+.cards-row {
+  display: flex;
+  gap: 10pt;
+}
+
+.kpi-card {
+  flex: 1;
+  background: var(--card-bg);
+  border-radius: 6pt;
+  padding: 12pt;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8pt;
+}
+
+.card-icon {
+  width: 28pt;
+  height: 28pt;
+  background: var(--primary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 12pt;
+}
+
+.card-metric {
+  font-size: 12pt;
+  font-weight: 700;
+  color: var(--green);
+}
+
+.card-title {
+  font-size: 12pt;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 2pt;
+}
+
+.card-desc {
+  font-size: 8pt;
+  color: var(--text-light);
+  margin-bottom: 10pt;
+}
+
+.chart-area {
+  flex: 1;
+  min-height: 80pt;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  margin-bottom: 10pt;
+}
+
+.bar-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 20pt;
+  height: 70pt;
+}
+
+.bar-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4pt;
+}
+
+.bar {
+  width: 30pt;
+  border-radius: 2pt 2pt 0 0;
+}
+
+.bar.before {
+  background: #1a237e;
+  height: 35pt;
+}
+
+.bar.after {
+  background: var(--primary);
+  height: 60pt;
+}
+
+.bar-label {
+  font-size: 7pt;
+  color: var(--text-light);
+}
+
+.line-chart {
+  width: 100%;
+  height: 60pt;
+  position: relative;
+}
+
+.line-path {
+  fill: none;
+  stroke: var(--chart-blue);
+  stroke-width: 2pt;
+}
+
+.line-area {
+  fill: rgba(79, 195, 247, 0.2);
+}
+
+.wave-chart {
+  width: 100%;
+  height: 60pt;
+  position: relative;
+}
+
+.wave-line {
+  fill: none;
+  stroke: #999;
+  stroke-width: 1.5pt;
+  stroke-dasharray: 4 2;
+}
+
+.stable-line {
+  fill: none;
+  stroke: var(--yellow);
+  stroke-width: 2pt;
+}
+
+.automation-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6pt;
+  width: 100%;
+}
+
+.auto-row {
+  display: flex;
+  gap: 6pt;
+}
+
+.auto-item {
+  flex: 1;
+  background: #1a237e;
+  border-radius: 3pt;
+  padding: 6pt;
+  text-align: center;
+}
+
+.auto-label {
+  font-size: 7pt;
+  color: #aaa;
+}
+
+.auto-value {
+  font-size: 10pt;
+  font-weight: 700;
+  color: white;
+}
+
+.auto-value.green {
+  color: var(--green);
+}
+
+.overhead-box {
+  background: #1a237e;
+  border-radius: 3pt;
+  padding: 8pt;
+  text-align: center;
+}
+
+.overhead-label {
+  font-size: 7pt;
+  color: #aaa;
+  margin-bottom: 4pt;
+}
+
+.overhead-bar {
+  height: 4pt;
+  background: #333;
+  border-radius: 2pt;
+  margin-bottom: 4pt;
+  overflow: hidden;
+}
+
+.overhead-fill {
+  height: 100%;
+  width: 20%;
+  background: var(--green);
+  border-radius: 2pt;
+}
+
+.overhead-value {
+  font-size: 11pt;
+  font-weight: 700;
+  color: var(--green);
+}
+
+.card-bullets {
+  border-top: 1pt solid #e0e0e0;
+  padding-top: 8pt;
+}
+
+.bullet-item {
+  font-size: 7.5pt;
+  color: var(--text-light);
+  margin-bottom: 2pt;
+}
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="main-title">기대 성과</div>
+    <div class="subtitle">GPUaaS 도입을 통한 4가지 핵심 가치 및 예상 효과</div>
+  </div>
+
+  <div class="cards-row">
+    <div class="kpi-card">
+      <div class="card-header">
+        <div class="card-icon">⚙</div>
+        <div class="card-metric">↑ 2.5x</div>
+      </div>
+      <div class="card-title">GPU 리소스 효율화</div>
+      <div class="card-desc">유휴 리소스 제거 및 활용률 극대화</div>
+      <div class="chart-area">
+        <div class="bar-chart">
+          <div class="bar-group">
+            <div class="bar before"></div>
+            <div class="bar-label">Before</div>
+          </div>
+          <div class="bar-group">
+            <div class="bar after"></div>
+            <div class="bar-label">After</div>
+          </div>
+        </div>
+      </div>
+      <div class="card-bullets">
+        <div class="bullet-item">• Dynamic Slicing 적용</div>
+        <div class="bullet-item">• 자산 통합 관리 실현</div>
+      </div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="card-header">
+        <div class="card-icon">📈</div>
+        <div class="card-metric">↓ 40%</div>
+      </div>
+      <div class="card-title">비용 효율성 개선</div>
+      <div class="card-desc">중복 투자 방지 및 TCO 절감</div>
+      <div class="chart-area">
+        <svg class="line-chart" viewBox="0 0 120 60">
+          <path class="line-area" d="M0,15 Q30,20 60,35 T120,50 L120,60 L0,60 Z"/>
+          <path class="line-path" d="M0,15 Q30,20 60,35 T120,50"/>
+        </svg>
+      </div>
+      <div class="card-bullets">
+        <div class="bullet-item">• 인프라 구매 비용 절감</div>
+        <div class="bullet-item">• 사용량 기반 비용 추적</div>
+      </div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="card-header">
+        <div class="card-icon">🛡</div>
+        <div class="card-metric">✓ SLA</div>
+      </div>
+      <div class="card-title">운영 안정성 강화</div>
+      <div class="card-desc">리소스 격리로 간섭 없는 환경 보장</div>
+      <div class="chart-area">
+        <svg class="wave-chart" viewBox="0 0 120 60">
+          <path class="wave-line" d="M0,30 Q15,10 30,30 T60,30 T90,30 T120,30"/>
+          <path class="stable-line" d="M0,35 L120,35"/>
+        </svg>
+      </div>
+      <div class="card-bullets">
+        <div class="bullet-item">• Prod 성능/지연시간 보장</div>
+        <div class="bullet-item">• 워크로드 간 완전 격리</div>
+      </div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="card-header">
+        <div class="card-icon">⚙</div>
+        <div class="card-metric">⚡ Auto</div>
+      </div>
+      <div class="card-title">운영 효율성 증대</div>
+      <div class="card-desc">수동 운영 최소화 및 자동화</div>
+      <div class="chart-area">
+        <div class="automation-box">
+          <div class="auto-row">
+            <div class="auto-item">
+              <div class="auto-label">Provisioning</div>
+              <div class="auto-value">Min</div>
+            </div>
+            <div class="auto-item">
+              <div class="auto-label">Scaling</div>
+              <div class="auto-value green">Auto</div>
+            </div>
+          </div>
+          <div class="overhead-box">
+            <div class="overhead-label">Management Overhead</div>
+            <div class="overhead-bar"><div class="overhead-fill"></div></div>
+            <div class="overhead-value">-80% Reduced</div>
+          </div>
+        </div>
+      </div>
+      <div class="card-bullets">
+        <div class="bullet-item">• 리소스 할당 자동화</div>
+        <div class="bullet-item">• 실시간 모니터링</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

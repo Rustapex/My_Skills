@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap');
+
+:root {
+  --primary: #ee0000;
+  --text: #151515;
+  --text-secondary: #4d4d4d;
+  --background: #ffffff;
+  --background-alt: #f5f5f5;
+}
+
+html { background: var(--background); }
+
+body {
+  width: 720pt;
+  height: 405pt;
+  margin: 0;
+  padding: 30pt 35pt 45pt 35pt;
+  font-family: 'Noto Sans KR', sans-serif;
+  display: flex;
+  gap: 25pt;
+  box-sizing: border-box;
+}
+
+/* 왼쪽 패널: 아이콘 + 타이틀 */
+.left-panel {
+  width: 280pt;
+  background: var(--background-alt);
+  border-left: 6pt solid var(--primary);
+  padding: 30pt 25pt;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-radius: 0 8pt 8pt 0;
+}
+
+.main-icon {
+  width: 60pt;
+  height: 60pt;
+  margin-bottom: 20pt;
+}
+
+.main-title {
+  font-size: 22pt;
+  font-weight: 900;
+  line-height: 1.35;
+  color: var(--text);
+  margin: 0;
+}
+
+.main-title-highlight {
+  color: var(--primary);
+}
+
+.main-subtitle {
+  font-size: 11pt;
+  color: var(--text-secondary);
+  margin: 15pt 0 0 0;
+  line-height: 1.5;
+}
+
+/* 오른쪽 패널: 3개 Benefits */
+.right-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12pt;
+  padding: 10pt 0;
+}
+
+.benefit-card {
+  background: var(--background-alt);
+  border-radius: 8pt;
+  padding: 18pt 20pt;
+  display: flex;
+  align-items: flex-start;
+  gap: 15pt;
+  flex: 1;
+}
+
+.benefit-icon-wrapper {
+  background: var(--primary);
+  width: 45pt;
+  height: 45pt;
+  border-radius: 8pt;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.benefit-icon {
+  width: 26pt;
+  height: 26pt;
+  filter: brightness(0) invert(1);
+}
+
+.benefit-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6pt;
+}
+
+.benefit-number {
+  font-size: 9pt;
+  font-weight: 700;
+  color: var(--primary);
+  margin: 0;
+}
+
+.benefit-title {
+  font-size: 14pt;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0;
+}
+
+.benefit-desc {
+  font-size: 10pt;
+  color: var(--text-secondary);
+  line-height: 1.4;
+  margin: 0;
+}
+</style>
+</head>
+<body>
+  <!-- 왼쪽 패널: 아이콘 + 타이틀 -->
+  <div class="left-panel">
+    <img src="../../assets/icons/redhat/image45.png" class="main-icon">
+    <p class="main-title">
+      단순 컨설팅을 넘어<br>
+      <span class="main-title-highlight">실제 구현까지 연결되는</span><br>
+      통합 파트너
+    </p>
+    <p class="main-subtitle">Assessment에서 끝나지 않고 실행까지 함께하는 Red Hat만의 차별화된 가치</p>
+  </div>
+
+  <!-- 오른쪽 패널: 3개 Benefits -->
+  <div class="right-panel">
+    <div class="benefit-card">
+      <div class="benefit-icon-wrapper">
+        <img src="../../assets/icons/users.png" class="benefit-icon">
+      </div>
+      <div class="benefit-content">
+        <p class="benefit-number">01</p>
+        <p class="benefit-title">Practice 기반 워크숍</p>
+        <p class="benefit-desc">OPL(Open Practice Library) 검증된 방법론으로 다양한 이해관계자 간 빠른 합의 도출</p>
+      </div>
+    </div>
+
+    <div class="benefit-card">
+      <div class="benefit-icon-wrapper">
+        <img src="../../assets/icons/cogs.png" class="benefit-icon">
+      </div>
+      <div class="benefit-content">
+        <p class="benefit-number">02</p>
+        <p class="benefit-title">Top3 High-level 설계</p>
+        <p class="benefit-desc">단순 아이디어가 아닌 아키텍처/데이터 흐름/시스템 통합 관점의 실행 가능한 설계</p>
+      </div>
+    </div>
+
+    <div class="benefit-card">
+      <div class="benefit-icon-wrapper">
+        <img src="../../assets/icons/rocket.png" class="benefit-icon">
+      </div>
+      <div class="benefit-content">
+        <p class="benefit-number">03</p>
+        <p class="benefit-title">완전한 실행 역량</p>
+        <p class="benefit-desc">OpenShift AI, InstructLab, Granite 등 엔터프라이즈급 플랫폼과 AI Incubating 후속 프로그램</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

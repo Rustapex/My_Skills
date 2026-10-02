@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100;300;400;500;700;900&display=swap');
+
+:root {
+  --primary: #ee0000;
+  --text: #151515;
+  --text-light: #666666;
+  --bg: #ffffff;
+  --card-bg: #f8f8f8;
+  --side-bg: #f0f0f0;
+}
+
+html { background: var(--bg); }
+
+body {
+  width: 720pt;
+  height: 405pt;
+  margin: 0;
+  padding: 0;
+  font-family: 'Noto Sans KR', sans-serif;
+  box-sizing: border-box;
+  background: var(--bg);
+  display: flex;
+}
+
+.main-content {
+  flex: 1;
+  padding: 20pt 22pt;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-title {
+  font-size: 22pt;
+  font-weight: 900;
+  color: var(--primary);
+  margin-bottom: 12pt;
+}
+
+.overview-box {
+  border-left: 3pt solid var(--primary);
+  padding-left: 12pt;
+  margin-bottom: 14pt;
+}
+
+.overview-label {
+  font-size: 9pt;
+  font-weight: 700;
+  color: var(--primary);
+  text-transform: uppercase;
+  letter-spacing: 0.5pt;
+  margin-bottom: 4pt;
+}
+
+.overview-text {
+  font-size: 11pt;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 10pt;
+  flex: 1;
+}
+
+.grid-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.grid-header {
+  display: flex;
+  align-items: center;
+  gap: 6pt;
+  padding-bottom: 6pt;
+  border-bottom: 1pt solid var(--primary);
+  margin-bottom: 6pt;
+}
+
+.grid-icon {
+  font-size: 12pt;
+  color: var(--primary);
+}
+
+.grid-title {
+  font-size: 10pt;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.grid-content {
+  flex: 1;
+}
+
+.grid-line {
+  font-size: 8pt;
+  color: var(--text-light);
+  margin-bottom: 3pt;
+  line-height: 1.4;
+}
+
+.side-panel {
+  width: 160pt;
+  background: var(--side-bg);
+  padding: 25pt 18pt;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.side-title {
+  font-size: 24pt;
+  font-weight: 900;
+  color: var(--text);
+  line-height: 1.15;
+  margin-bottom: 16pt;
+}
+
+.side-desc {
+  font-size: 9pt;
+  color: var(--text-light);
+  line-height: 1.6;
+  margin-bottom: 12pt;
+}
+
+.side-highlight {
+  font-size: 9pt;
+  color: var(--text);
+  line-height: 1.6;
+}
+</style>
+</head>
+<body>
+  <div class="main-content">
+    <div class="main-title">구현 전략 - Agent AI 기술 스택</div>
+
+    <div class="overview-box">
+      <div class="overview-label">Tech Stack Overview</div>
+      <div class="overview-text">Red Hat Llama Stack과 MCP 표준을 기반으로, 엔터프라이즈급 안정성과 확장성을 갖춘 최적의 Agent AI 기술 스택을 제공합니다.</div>
+    </div>
+
+    <div class="grid-container">
+      <div class="grid-item">
+        <div class="grid-header">
+          <span class="grid-icon">●</span>
+          <span class="grid-title">LLM 및 추론 엔진</span>
+        </div>
+        <div class="grid-content">
+          <div class="grid-line">Red Hat Llama Stack: Agent 개발 플랫폼</div>
+          <div class="grid-line">Multi-Model: OpenAI, Claude, Llama 지원</div>
+          <div class="grid-line">Engineering: Prompt & CoT 구현</div>
+        </div>
+      </div>
+
+      <div class="grid-item">
+        <div class="grid-header">
+          <span class="grid-icon">✦</span>
+          <span class="grid-title">Tool 통합 및 연동</span>
+        </div>
+        <div class="grid-content">
+          <div class="grid-line">Standard: MCP (Model Context Protocol)</div>
+          <div class="grid-line">Method: Function Calling 기반 구조화</div>
+          <div class="grid-line">Connect: REST API, DB, 내부 시스템</div>
+        </div>
+      </div>
+
+      <div class="grid-item">
+        <div class="grid-header">
+          <span class="grid-icon">≡</span>
+          <span class="grid-title">Vector DB & RAG</span>
+        </div>
+        <div class="grid-content">
+          <div class="grid-line">Vector DB: Milvus, Weaviate, Qdrant</div>
+          <div class="grid-line">Embedding: OpenAI/Llama/OSS 모델</div>
+          <div class="grid-line">Retrieval: 고성능 RAG 파이프라인 구현</div>
+        </div>
+      </div>
+
+      <div class="grid-item">
+        <div class="grid-header">
+          <span class="grid-icon">☰</span>
+          <span class="grid-title">메모리 및 상태</span>
+        </div>
+        <div class="grid-content">
+          <div class="grid-line">Conversation History 관리</div>
+          <div class="grid-line">Long-term Memory 구현</div>
+          <div class="grid-line">Context Window 최적화</div>
+        </div>
+      </div>
+
+      <div class="grid-item">
+        <div class="grid-header">
+          <span class="grid-icon">&lt;/&gt;</span>
+          <span class="grid-title">개발 도구</span>
+        </div>
+        <div class="grid-content">
+          <div class="grid-line">Framework: LangChain / LlamaIndex</div>
+          <div class="grid-line">Backend: FastAPI (Py) / Spring Boot (Java)</div>
+          <div class="grid-line">Python 또는 Java 기반 개발 환경</div>
+        </div>
+      </div>
+
+      <div class="grid-item">
+        <div class="grid-header">
+          <span class="grid-icon">☁</span>
+          <span class="grid-title">배포 및 운영</span>
+        </div>
+        <div class="grid-content">
+          <div class="grid-line">Platform: OpenShift AI 기반 배포</div>
+          <div class="grid-line">Container: Docker / Podman</div>
+          <div class="grid-line">실시간 모니터링 및 로깅 체계</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="side-panel">
+    <div class="side-title">Enterprise<br>Ready<br>Architecture</div>
+    <div class="side-desc">오픈소스의 혁신과<br>엔터프라이즈의 보안성을<br>결합한 표준 아키텍처</div>
+    <div class="side-highlight">검증된 기술 스택으로<br>빠르고 안정적인<br>Agent 개발을 지원합니다.</div>
+  </div>
+</body>
+</html>

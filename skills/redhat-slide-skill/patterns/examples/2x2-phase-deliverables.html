@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap');
+
+:root {
+  --primary: #ee0000;
+  --text: #151515;
+  --text-light: #666;
+  --bg-card: #f9f9f9;
+  --border: #eee;
+}
+
+html { background: #ffffff; }
+
+body {
+  width: 720pt;
+  height: 405pt;
+  margin: 0;
+  padding: 22pt 25pt;
+  font-family: 'Noto Sans KR', sans-serif;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  margin-bottom: 14pt;
+}
+
+.title {
+  font-size: 22pt;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0 0 4pt 0;
+}
+
+.subtitle {
+  font-size: 11pt;
+  color: var(--primary);
+  margin: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 12pt;
+  flex: 1;
+}
+
+.card {
+  background: var(--bg-card);
+  border: 1pt solid var(--border);
+  border-radius: 6pt;
+  padding: 12pt 14pt;
+  position: relative;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 6pt;
+}
+
+.phase-badge {
+  background: var(--primary);
+  color: white;
+  font-size: 8pt;
+  font-weight: 500;
+  padding: 2pt 8pt;
+  border-radius: 3pt;
+}
+
+.card-icon {
+  width: 22pt;
+  height: 22pt;
+  color: var(--primary);
+}
+
+.card-title {
+  font-size: 13pt;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0 0 2pt 0;
+}
+
+.card-subtitle {
+  font-size: 9pt;
+  color: var(--text-light);
+  margin: 0 0 10pt 0;
+}
+
+.card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5pt;
+}
+
+.card-item {
+  font-size: 9pt;
+  color: var(--text);
+  line-height: 1.4;
+  padding-left: 10pt;
+  border-left: 2pt solid var(--border);
+}
+
+.card-item strong {
+  color: var(--text);
+}
+
+.card-item span {
+  color: var(--text-light);
+}
+</style>
+</head>
+<body>
+  <div class="header">
+    <h1 class="title">주요 산출물 (Deliverables)</h1>
+    <p class="subtitle">프로젝트 단계별 제공되는 핵심 문서 및 결과물</p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="card-top">
+        <span class="phase-badge">Phase 0</span>
+        <svg class="card-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></svg>
+      </div>
+      <h3 class="card-title">현황 진단 보고서</h3>
+      <p class="card-subtitle">Current State Assessment</p>
+      <div class="card-list">
+        <div class="card-item"><strong>환경 분석 결과:</strong> <span>현재 모델 배포 환경 및 인프라 구조 분석</span></div>
+        <div class="card-item"><strong>성능/비용 진단:</strong> <span>병목 지점 파악, 리소스 활용률 및 비용 구조 분석</span></div>
+        <div class="card-item"><strong>최적화 기회 식별:</strong> <span>우선순위가 도출된 개선 영역 정의</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <span class="phase-badge">Phase 1</span>
+        <svg class="card-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+      </div>
+      <h3 class="card-title">최적화 설계서</h3>
+      <p class="card-subtitle">Optimization Design</p>
+      <div class="card-list">
+        <div class="card-item"><strong>성능 개선 로드맵:</strong> <span>목표 성능 달성을 위한 단계별 계획</span></div>
+        <div class="card-item"><strong>기술 전략 수립:</strong> <span>모델 경량화(양자화/프루닝) 및 인프라 최적화 방안</span></div>
+        <div class="card-item"><strong>아키텍처 청사진:</strong> <span>모니터링, 배포 파이프라인 등 자동화 아키텍처 설계</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <span class="phase-badge">Phase 2</span>
+        <svg class="card-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-7 12h-2v-2h2v2zm0-4h-2V6h2v4z"/></svg>
+      </div>
+      <h3 class="card-title">구현 결과물</h3>
+      <p class="card-subtitle">Implementation & Validation</p>
+      <div class="card-list">
+        <div class="card-item"><strong>최적화된 추론 서버:</strong> <span>vLLM 기반 배포 환경 및 구성</span></div>
+        <div class="card-item"><strong>자동화 시스템:</strong> <span>Auto-scaling(Kueue/HPA), CI/CD, 모니터링(Grafana)</span></div>
+        <div class="card-item"><strong>검증 리포트:</strong> <span>성능 테스트 결과 및 비용 절감 효과 분석서</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <span class="phase-badge">Phase 3</span>
+        <svg class="card-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/></svg>
+      </div>
+      <h3 class="card-title">운영 매뉴얼 및 교육</h3>
+      <p class="card-subtitle">Handover & Training</p>
+      <div class="card-list">
+        <div class="card-item"><strong>운영 매뉴얼:</strong> <span>배포/롤백 절차, 트러블슈팅, 알람 대응 가이드</span></div>
+        <div class="card-item"><strong>기술 교육 (4~5일):</strong> <span>운영팀 대상 vLLM, OpenShift, 모니터링 실습 교육</span></div>
+        <div class="card-item"><strong>체크리스트:</strong> <span>일상 운영 점검 및 장애 대응 체크리스트</span></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

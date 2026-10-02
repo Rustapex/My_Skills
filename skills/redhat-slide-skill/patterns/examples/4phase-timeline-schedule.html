@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100;300;400;500;700;900&display=swap');
+
+:root {
+  --primary: #ee0000;
+  --primary-light: #fce3e3;
+  --text: #151515;
+  --text-light: #4d4d4d;
+  --text-muted: #6a6a6a;
+  --border: #d2d2d2;
+  --bg-light: #f5f5f5;
+}
+
+html { background: #ffffff; }
+
+body {
+  width: 720pt;
+  height: 405pt;
+  margin: 0;
+  padding: 18pt 22pt;
+  font-family: 'Noto Sans KR', sans-serif;
+  box-sizing: border-box;
+  color: var(--text);
+}
+
+/* Header */
+.header {
+  margin-bottom: 10pt;
+}
+
+.title {
+  font-size: 24pt;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0 0 2pt 0;
+}
+
+.subtitle {
+  font-size: 12pt;
+  color: var(--primary);
+  font-weight: 500;
+  margin: 0 0 8pt 0;
+}
+
+.intro-list {
+  font-size: 9pt;
+  color: var(--text-light);
+  margin: 0;
+  padding-left: 14pt;
+  line-height: 1.5;
+}
+
+.intro-list li {
+  margin-bottom: 2pt;
+}
+
+.highlight {
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* Phase Grid */
+.phase-grid {
+  display: flex;
+  gap: 12pt;
+  margin-bottom: 12pt;
+}
+
+.phase-card {
+  flex: 1;
+  background: var(--bg-light);
+  border-radius: 4pt;
+  padding: 12pt;
+  position: relative;
+}
+
+/* Icon Circle */
+.icon-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 8pt;
+}
+
+.icon-circle {
+  width: 36pt;
+  height: 36pt;
+  border-radius: 50%;
+  border: 2pt solid var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+}
+
+.icon-circle img {
+  width: 18pt;
+  height: 18pt;
+}
+
+/* Phase Header */
+.phase-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 4pt;
+}
+
+.phase-label {
+  font-size: 9pt;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.phase-weeks {
+  font-size: 8pt;
+  color: var(--text-muted);
+}
+
+.phase-title {
+  font-size: 12pt;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 2pt;
+}
+
+.phase-duration {
+  font-size: 8pt;
+  color: var(--text-muted);
+  margin-bottom: 6pt;
+}
+
+/* Phase Items */
+.phase-items {
+  font-size: 8pt;
+  color: var(--text-light);
+  padding-left: 10pt;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.phase-items li {
+  margin-bottom: 2pt;
+}
+
+/* Deliverable Badge */
+.deliverable {
+  margin-top: 8pt;
+  padding: 6pt 10pt;
+  background: white;
+  border-left: 3pt solid var(--primary);
+  border-radius: 2pt;
+  display: flex;
+  align-items: center;
+  gap: 6pt;
+}
+
+.deliverable-icon {
+  width: 10pt;
+  height: 10pt;
+}
+
+.deliverable-text {
+  font-size: 8pt;
+  color: var(--primary);
+  font-weight: 500;
+}
+
+/* Footer Notes */
+.footer-notes {
+  background: var(--bg-light);
+  border-radius: 4pt;
+  padding: 10pt 14pt;
+}
+
+.notes-header {
+  display: flex;
+  align-items: center;
+  gap: 6pt;
+  margin-bottom: 6pt;
+}
+
+.notes-icon {
+  width: 12pt;
+  height: 12pt;
+}
+
+.notes-title {
+  font-size: 10pt;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.notes-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6pt 20pt;
+}
+
+.note-item {
+  font-size: 7.5pt;
+  color: var(--text-light);
+  line-height: 1.4;
+  padding-left: 8pt;
+  position: relative;
+}
+
+.note-item::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: var(--text-muted);
+}
+</style>
+</head>
+<body>
+  <!-- Header -->
+  <div class="header">
+    <h1 class="title">수행 일정</h1>
+    <p class="subtitle">12주 예시 일정</p>
+    <ul class="intro-list">
+      <li>설계 및 구현 단계에서 <span class="highlight">성능 검증과 안정성 확보</span>를 병행합니다.</li>
+      <li>고객 환경과 요구사항에 따라 <span class="highlight">일정은 유연하게 조정 가능</span>합니다.</li>
+    </ul>
+  </div>
+
+  <!-- Phase Grid -->
+  <div class="phase-grid">
+    <!-- Phase 0 -->
+    <div class="phase-card">
+      <div class="icon-wrapper">
+        <div class="icon-circle">
+          <img src="../../redhat/icons/official/icon-rh-icon-clipboard-checklist.svg" alt="icon">
+        </div>
+      </div>
+      <div class="phase-header">
+        <span class="phase-label">PHASE 0</span>
+        <span class="phase-weeks">1 ~ 2주차</span>
+      </div>
+      <div class="phase-title">현황 진단</div>
+      <div class="phase-duration">기간: 2주</div>
+      <ul class="phase-items">
+        <li>현황 분석 및 병목 파악</li>
+        <li>우선순위 정의</li>
+      </ul>
+      <div class="deliverable">
+        <img src="../../redhat/icons/fa/flag.svg" class="deliverable-icon" alt="flag">
+        <span class="deliverable-text">현황 분석 보고서 제출</span>
+      </div>
+    </div>
+
+    <!-- Phase 1 -->
+    <div class="phase-card">
+      <div class="icon-wrapper">
+        <div class="icon-circle">
+          <img src="../../redhat/icons/official/icon-rh-icon-build.svg" alt="icon">
+        </div>
+      </div>
+      <div class="phase-header">
+        <span class="phase-label">PHASE 1</span>
+        <span class="phase-weeks">3 ~ 5주차</span>
+      </div>
+      <div class="phase-title">플랫폼 설계</div>
+      <div class="phase-duration">기간: 3주</div>
+      <ul class="phase-items">
+        <li>아키텍처/정책 설계</li>
+        <li>모니터링 계획 수립</li>
+      </ul>
+      <div class="deliverable">
+        <img src="../../redhat/icons/fa/flag.svg" class="deliverable-icon" alt="flag">
+        <span class="deliverable-text">설계서 검토 및 승인</span>
+      </div>
+    </div>
+
+    <!-- Phase 2 -->
+    <div class="phase-card">
+      <div class="icon-wrapper">
+        <div class="icon-circle">
+          <img src="../../redhat/icons/official/icon-rh-icon-virtual-machines.svg" alt="icon">
+        </div>
+      </div>
+      <div class="phase-header">
+        <span class="phase-label">PHASE 2</span>
+        <span class="phase-weeks">6 ~ 10주차</span>
+      </div>
+      <div class="phase-title">구현 및 검증</div>
+      <div class="phase-duration">기간: 5주</div>
+      <ul class="phase-items">
+        <li>플랫폼 구성 및 구현</li>
+        <li>성능 최적화/테스트</li>
+      </ul>
+      <div class="deliverable">
+        <img src="../../redhat/icons/fa/flag.svg" class="deliverable-icon" alt="flag">
+        <span class="deliverable-text">구현 결과 최종 검증</span>
+      </div>
+    </div>
+
+    <!-- Phase 3 -->
+    <div class="phase-card">
+      <div class="icon-wrapper">
+        <div class="icon-circle">
+          <img src="../../redhat/icons/official/icon-rh-icon-success.svg" alt="icon">
+        </div>
+      </div>
+      <div class="phase-header">
+        <span class="phase-label">PHASE 3</span>
+        <span class="phase-weeks">11 ~ 12주차</span>
+      </div>
+      <div class="phase-title">운영 이관</div>
+      <div class="phase-duration">기간: 2주</div>
+      <ul class="phase-items">
+        <li>운영팀 교육</li>
+        <li>안정화 및 종료</li>
+      </ul>
+      <div class="deliverable">
+        <img src="../../redhat/icons/fa/flag.svg" class="deliverable-icon" alt="flag">
+        <span class="deliverable-text">운영 이관 완료</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer Notes -->
+  <div class="footer-notes">
+    <div class="notes-header">
+      <img src="../../redhat/icons/fa/circle-info.svg" class="notes-icon" alt="info">
+      <span class="notes-title">일정 고려 사항</span>
+    </div>
+    <div class="notes-grid">
+      <div class="note-item">대규모 GPU 인프라 및 복잡한 멀티테넌트 환경의 경우 추가 검증 시간이 필요할 수 있습니다.</div>
+      <div class="note-item">성능 최적화(Phase 2)는 실제 워크로드 특성에 따라 반복적인 튜닝 과정이 필요할 수 있습니다.</div>
+      <div class="note-item">워크로드 분산 정도가 높거나 조직 간 협의가 필요한 경우 Phase 1 기간이 조정될 수 있습니다.</div>
+      <div class="note-item">고객 환경이 단순하거나 사전 준비가 완벽한 경우 전체 기간을 4~8주로 단축 가능합니다.</div>
+    </div>
+  </div>
+</body>
+</html>
