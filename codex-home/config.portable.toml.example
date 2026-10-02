@@ -1,0 +1,16 @@
+# Copy only the settings you want into ~/.codex/config.toml on another machine.
+# Do not overwrite an existing config.toml wholesale: project trust records,
+# desktop settings, MCP servers, and credentials are intentionally excluded.
+
+model_reasoning_effort = "high"
+model = "gpt-5.6-terra"
+service_tier = "default"
+sandbox_mode = "workspace-write"
+approval_policy = "on-request"
+
+[features]
+multi_agent = true
+child_agents_md = true
+hooks = false
+goals = true
+js_repl = false
